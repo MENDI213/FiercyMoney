@@ -1,0 +1,28 @@
+modLoader="javafml"
+loaderVersion="[4,)"
+
+license="All Rights Reserved"
+
+[[mods]]
+modId="russianmoneymod"
+version="1.0.0"
+displayName="FiercyMoney"
+description='''
+Russian Money Mod for NeoForge 1.21.1.
+Adds rubles, bank system, police, jail, casino, factions and more!
+'''
+authors="Mendi"
+
+[[dependencies.russianmoneymod]]
+    modId="neoforge"
+    type="required"
+    versionRange="[21.1.228,)"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.russianmoneymod]]
+    modId="minecraft"
+    type="required"
+    versionRange="[1.21.1,1.22)"
+    ordering="NONE"
+    side="BOTH"

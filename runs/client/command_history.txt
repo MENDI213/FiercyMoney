@@ -1,0 +1,45 @@
+/policeinfo
+/police setchief Dev
+/police join Dev
+/police setchief Dev
+/police track
+/police track Dev
+/su Dev 6 ggg
+/jailadmin createcell 1 1
+/jailadmin jail Dev 1 1
+/issuecard Dev
+/paydaymode normal
+/coinflip
+/coinflip 1 1
+/paydaymode
+/paydaymode normal
+/paydaymode test
+/paydaymode normal
+/weather clear
+/sell
+/give @s russianmoneymod:mined_diamond
+/sell
+/give @s russianmoneymod:mining_spot
+/advancement grant Dev everything
+/give @s russianmoneymod:mined_gold
+/give @s russianmoneymod:mined_iron
+/give @s russianmoneymod:mined_diamond
+/sell
+/give @s russianmoneymod:mined_iron
+/sell
+/give @s russianmoneymod:mined_gold
+/sell
+/spawnminer
+/sell
+/money
+/bank balance
+/sell
+/bank balance
+/time set day
+/sell
+/effect clear @s
+/time set day
+/difficulty peaceful
+/sell
+/sellw
+/sell

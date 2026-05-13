@@ -1,0 +1,7 @@
+# Не загружаем папку .gradle
+.gradle/
+
+# Не загружаем папку build, НО кроме build/libs
+build/
+!build/libs/
+!build/libs/**
