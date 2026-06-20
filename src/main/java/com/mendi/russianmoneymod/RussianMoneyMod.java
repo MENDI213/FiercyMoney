@@ -123,6 +123,8 @@ public class RussianMoneyMod {
         PayDayCommand.register(event.getDispatcher());
         PoliceSpawnCommand.register(event.getDispatcher());
         SellCommand.register(event.getDispatcher());
+        AdventCalendarCommand.register(event.getDispatcher());
+        AdventCalendarAdminCommand.register(event.getDispatcher());
     }
 
     @SubscribeEvent

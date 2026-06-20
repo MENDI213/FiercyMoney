@@ -20,5 +20,8 @@ public class PacketHandler {
         registrar.playToServer(ATMOperationPacket.TYPE, ATMOperationPacket.STREAM_CODEC, ATMOperationPacket::handle);
         registrar.playToClient(WantedSyncPacket.TYPE, WantedSyncPacket.STREAM_CODEC, WantedSyncPacket::handle);
         registrar.playToServer(WantedRequestPacket.TYPE, WantedRequestPacket.STREAM_CODEC, WantedRequestPacket::handle);
+        registrar.playToServer(AdventCalendarOpenPacket.TYPE, AdventCalendarOpenPacket.STREAM_CODEC, AdventCalendarOpenPacket::handle);
+        registrar.playToClient(AdventCalendarSyncPacket.TYPE, AdventCalendarSyncPacket.STREAM_CODEC, AdventCalendarSyncPacket::handle);
+        registrar.playToClient(OpenAdventScreenPacket.TYPE, OpenAdventScreenPacket.STREAM_CODEC, OpenAdventScreenPacket::handle);
     }
 }

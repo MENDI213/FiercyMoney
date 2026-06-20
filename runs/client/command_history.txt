@@ -1,18 +1,3 @@
-/policeinfo
-/police setchief Dev
-/police join Dev
-/police setchief Dev
-/police track
-/police track Dev
-/su Dev 6 ggg
-/jailadmin createcell 1 1
-/jailadmin jail Dev 1 1
-/issuecard Dev
-/paydaymode normal
-/coinflip
-/coinflip 1 1
-/paydaymode
-/paydaymode normal
 /paydaymode test
 /paydaymode normal
 /weather clear
@@ -43,3 +28,23 @@
 /sell
 /sellw
 /sell
+/advent
+/adventadmin
+/adventadmin give
+/adventadmin give @s
+/adventadmin give Dev
+/adventadmin give Dev 1
+/adventadmin give Dev 2
+/adventadmin give Dev 30
+/adventadmin reload
+/adventadmin setday Dev 1
+/adventadmin reset
+/adventadmin reset Dev
+/adventadmin
+/adventadmin give
+/adventadmin give Dev 1
+/advent
+/adventadmin give Dev 1
+/adventadmin give Dev 30
+/adventadmin setday Dev 1
+/adventadmin setday Dev 5

@@ -1,127 +1,252 @@
-[13мая2026 17:51:51.118] [main/INFO] [cpw.mods.modlauncher.Launcher/MODLAUNCHER]: ModLauncher running: args [--launchTarget, forgeclientdev, --version, 21.1.228, --assetIndex, asset-index, --assetsDir, C:\Users\kosty\.gradle\caches\minecraft\assets, --gameDir, ., --fml.fmlVersion, 4.0.42, --fml.mcVersion, 1.21.1, --fml.neoForgeVersion, 21.1.228, --fml.neoFormVersion, 20240808.144430]
-[13мая2026 17:51:51.121] [main/INFO] [cpw.mods.modlauncher.Launcher/MODLAUNCHER]: JVM identified as Eclipse Adoptium OpenJDK 64-Bit Server VM 21.0.10+7-LTS
-[13мая2026 17:51:51.123] [main/INFO] [cpw.mods.modlauncher.Launcher/MODLAUNCHER]: ModLauncher 11.0.5+main.901c6ea8 starting: java version 21.0.10 by Eclipse Adoptium; OS Windows 11 arch amd64 version 10.0
-[13мая2026 17:51:51.253] [main/INFO] [net.neoforged.fml.loading.ImmediateWindowHandler/]: Loading ImmediateWindowProvider fmlearlywindow
-[13мая2026 17:51:51.421] [main/INFO] [EARLYDISPLAY/]: Trying GL version 4.6
-[13мая2026 17:51:51.569] [main/INFO] [EARLYDISPLAY/]: Requested GL version 4.6 got version 4.6
-[13мая2026 17:51:51.661] [main/INFO] [mixin/]: SpongePowered MIXIN Subsystem Version=0.8.7 Source=union:/C:/Users/kosty/.gradle/caches/modules-2/files-2.1/net.fabricmc/sponge-mixin/0.15.2+mixin.0.8.7/2af2f021d8e02a0220dc27a7a72b4666d66d44ca/sponge-mixin-0.15.2+mixin.0.8.7.jar%23142!/ Service=ModLauncher Env=CLIENT
-[13мая2026 17:51:51.759] [main/INFO] [net.neoforged.fml.loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "neoforge-21.1.228.jar" [locator: neoforge devenv provider ([C:\Users\kosty\OneDrive\Desktop\my-mods\FiercyMoney-1.21.1-NeoForge\.gradle\repositories\ng_dummy_ng\net\neoforged\neoforge\21.1.228\neoforge-21.1.228.jar])]
-[13мая2026 17:51:51.778] [pool-2-thread-1/INFO] [EARLYDISPLAY/]: GL info: NVIDIA GeForce RTX 3060/PCIe/SSE2 GL version 4.6.0 NVIDIA 596.21, NVIDIA Corporation
-[13мая2026 17:51:51.780] [main/INFO] [net.neoforged.fml.loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "neoforge-21.1.228.jar" [locator: neoforge devenv provider ([C:\Users\kosty\OneDrive\Desktop\my-mods\FiercyMoney-1.21.1-NeoForge\.gradle\repositories\ng_dummy_ng\net\neoforged\neoforge\21.1.228\neoforge-21.1.228.jar])]
-[13мая2026 17:51:51.796] [main/INFO] [net.neoforged.fml.loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "main" [locator: userdev mods and services, reader: mod manifest]
-[13мая2026 17:51:51.804] [main/INFO] [net.neoforged.fml.loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "neoforge-21.1.228.jar" [locator: userdev mods and services, reader: mod manifest]
-[13мая2026 17:51:51.854] [main/INFO] [net.neoforged.fml.loading.moddiscovery.ModDiscoverer/SCAN]: Found gamelibrary file "mixinextras-neoforge-0.5.3.jar" [locator: userdev mods and services, reader: mod manifest]
-[13мая2026 17:51:52.056] [main/WARN] [net.neoforged.jarjar.selection.JarSelector/]: Attempted to select a dependency jar for JarJar which was passed in as source: library:mixinextras.neoforge. Using Mod File: C:\Users\kosty\.gradle\caches\modules-2\files-2.1\io.github.llamalad7\mixinextras-neoforge\0.5.3\a0919957808de97707c5fb4ce073e66aeef3e187\mixinextras-neoforge-0.5.3.jar
-[13мая2026 17:51:52.057] [main/INFO] [net.neoforged.fml.loading.moddiscovery.locators.JarInJarDependencyLocator/]: Found 1 dependencies adding them to mods collection
-[13мая2026 17:51:52.057] [main/INFO] [net.neoforged.fml.loading.moddiscovery.ModDiscoverer/SCAN]: Found library file "net.neoforged.neoforge-coremods-21.1.228.jar" [parent: neoforge-21.1.228.jar, locator: jarinjar, reader: mod manifest]
-[13мая2026 17:51:52.061] [main/INFO] [net.neoforged.fml.loading.moddiscovery.ModDiscoverer/]: 
+[13мая2026 19:54:25.362] [main/INFO] [cpw.mods.modlauncher.Launcher/MODLAUNCHER]: ModLauncher running: args [--launchTarget, forgeclientdev, --version, 21.1.228, --assetIndex, asset-index, --assetsDir, C:\Users\kosty\.gradle\caches\minecraft\assets, --gameDir, ., --fml.fmlVersion, 4.0.42, --fml.mcVersion, 1.21.1, --fml.neoForgeVersion, 21.1.228, --fml.neoFormVersion, 20240808.144430]
+[13мая2026 19:54:25.366] [main/INFO] [cpw.mods.modlauncher.Launcher/MODLAUNCHER]: JVM identified as Eclipse Adoptium OpenJDK 64-Bit Server VM 21.0.10+7-LTS
+[13мая2026 19:54:25.367] [main/INFO] [cpw.mods.modlauncher.Launcher/MODLAUNCHER]: ModLauncher 11.0.5+main.901c6ea8 starting: java version 21.0.10 by Eclipse Adoptium; OS Windows 11 arch amd64 version 10.0
+[13мая2026 19:54:25.542] [main/INFO] [net.neoforged.fml.loading.ImmediateWindowHandler/]: Loading ImmediateWindowProvider fmlearlywindow
+[13мая2026 19:54:25.681] [main/INFO] [EARLYDISPLAY/]: Trying GL version 4.6
+[13мая2026 19:54:25.845] [main/INFO] [EARLYDISPLAY/]: Requested GL version 4.6 got version 4.6
+[13мая2026 19:54:25.953] [main/INFO] [mixin/]: SpongePowered MIXIN Subsystem Version=0.8.7 Source=union:/C:/Users/kosty/.gradle/caches/modules-2/files-2.1/net.fabricmc/sponge-mixin/0.15.2+mixin.0.8.7/2af2f021d8e02a0220dc27a7a72b4666d66d44ca/sponge-mixin-0.15.2+mixin.0.8.7.jar%23142!/ Service=ModLauncher Env=CLIENT
+[13мая2026 19:54:26.062] [main/INFO] [net.neoforged.fml.loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "neoforge-21.1.228.jar" [locator: neoforge devenv provider ([C:\Users\kosty\OneDrive\Desktop\my-mods\FiercyMoney-1.21.1-NeoForge\.gradle\repositories\ng_dummy_ng\net\neoforged\neoforge\21.1.228\neoforge-21.1.228.jar])]
+[13мая2026 19:54:26.066] [pool-2-thread-1/INFO] [EARLYDISPLAY/]: GL info: NVIDIA GeForce RTX 3060/PCIe/SSE2 GL version 4.6.0 NVIDIA 596.21, NVIDIA Corporation
+[13мая2026 19:54:26.085] [main/INFO] [net.neoforged.fml.loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "neoforge-21.1.228.jar" [locator: neoforge devenv provider ([C:\Users\kosty\OneDrive\Desktop\my-mods\FiercyMoney-1.21.1-NeoForge\.gradle\repositories\ng_dummy_ng\net\neoforged\neoforge\21.1.228\neoforge-21.1.228.jar])]
+[13мая2026 19:54:26.101] [main/INFO] [net.neoforged.fml.loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "main" [locator: userdev mods and services, reader: mod manifest]
+[13мая2026 19:54:26.112] [main/INFO] [net.neoforged.fml.loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "neoforge-21.1.228.jar" [locator: userdev mods and services, reader: mod manifest]
+[13мая2026 19:54:26.167] [main/INFO] [net.neoforged.fml.loading.moddiscovery.ModDiscoverer/SCAN]: Found gamelibrary file "mixinextras-neoforge-0.5.3.jar" [locator: userdev mods and services, reader: mod manifest]
+[13мая2026 19:54:26.311] [main/WARN] [net.neoforged.jarjar.selection.JarSelector/]: Attempted to select a dependency jar for JarJar which was passed in as source: library:mixinextras.neoforge. Using Mod File: C:\Users\kosty\.gradle\caches\modules-2\files-2.1\io.github.llamalad7\mixinextras-neoforge\0.5.3\a0919957808de97707c5fb4ce073e66aeef3e187\mixinextras-neoforge-0.5.3.jar
+[13мая2026 19:54:26.312] [main/INFO] [net.neoforged.fml.loading.moddiscovery.locators.JarInJarDependencyLocator/]: Found 1 dependencies adding them to mods collection
+[13мая2026 19:54:26.312] [main/INFO] [net.neoforged.fml.loading.moddiscovery.ModDiscoverer/SCAN]: Found library file "net.neoforged.neoforge-coremods-21.1.228.jar" [parent: neoforge-21.1.228.jar, locator: jarinjar, reader: mod manifest]
+[13мая2026 19:54:26.314] [main/INFO] [net.neoforged.fml.loading.moddiscovery.ModDiscoverer/]: 
      Mod List:
 		Name Version (Mod Id)
 
 		FiercyMoney 1.0.0 (russianmoneymod)
 		Minecraft 1.21.1 (minecraft)
 		NeoForge 21.1.228 (neoforge)
-[13мая2026 17:51:52.856] [main/INFO] [cpw.mods.modlauncher.LaunchServiceHandler/MODLAUNCHER]: Launching target 'forgeclientdev' with arguments [--version, 21.1.228, --gameDir, ., --assetsDir, C:\Users\kosty\.gradle\caches\minecraft\assets, --assetIndex, asset-index]
-[13мая2026 17:51:55.211] [Datafixer Bootstrap/INFO] [com.mojang.datafixers.DataFixerBuilder/]: 229 Datafixer optimizations took 261 milliseconds
-[13мая2026 17:51:55.386] [pool-7-thread-1/INFO] [MixinExtras|Service/]: Initializing MixinExtras via com.llamalad7.mixinextras.service.MixinExtrasServiceImpl(version=0.5.3).
-[13мая2026 17:51:59.998] [main/WARN] [net.minecraft.commands.Commands/]: Ambiguity between arguments [teleport, location] and [teleport, destination] with inputs: [0.1 -0.5 .9, 0 0 0]
-[13мая2026 17:51:59.999] [main/WARN] [net.minecraft.commands.Commands/]: Ambiguity between arguments [teleport, location] and [teleport, targets] with inputs: [0.1 -0.5 .9, 0 0 0]
-[13мая2026 17:52:00.003] [main/WARN] [net.minecraft.commands.Commands/]: Ambiguity between arguments [teleport, destination] and [teleport, targets] with inputs: [Player, 0123, @e, dd12be42-52a9-4a91-a8a1-11c01849e498]
-[13мая2026 17:52:00.004] [main/WARN] [net.minecraft.commands.Commands/]: Ambiguity between arguments [teleport, targets] and [teleport, destination] with inputs: [Player, 0123, dd12be42-52a9-4a91-a8a1-11c01849e498]
-[13мая2026 17:52:00.004] [main/WARN] [net.minecraft.commands.Commands/]: Ambiguity between arguments [teleport, targets, location] and [teleport, targets, destination] with inputs: [0.1 -0.5 .9, 0 0 0]
-[13мая2026 17:52:00.109] [Render thread/WARN] [net.minecraft.server.packs.VanillaPackResourcesBuilder/]: Assets URL 'union:/C:/Users/kosty/OneDrive/Desktop/my-mods/FiercyMoney-1.21.1-NeoForge/.gradle/repositories/ng_dummy_ng/net/neoforged/neoforge/21.1.228/neoforge-21.1.228.jar%23195!/assets/.mcassetsroot' uses unexpected schema
-[13мая2026 17:52:00.109] [Render thread/WARN] [net.minecraft.server.packs.VanillaPackResourcesBuilder/]: Assets URL 'union:/C:/Users/kosty/OneDrive/Desktop/my-mods/FiercyMoney-1.21.1-NeoForge/.gradle/repositories/ng_dummy_ng/net/neoforged/neoforge/21.1.228/neoforge-21.1.228.jar%23195!/data/.mcassetsroot' uses unexpected schema
-[13мая2026 17:52:00.148] [Render thread/INFO] [com.mojang.authlib.yggdrasil.YggdrasilAuthenticationService/]: Environment: Environment[sessionHost=https://sessionserver.mojang.com, servicesHost=https://api.minecraftservices.com, name=PROD]
-[13мая2026 17:52:00.155] [Render thread/INFO] [net.minecraft.client.Minecraft/]: Setting user: Dev
-[13мая2026 17:52:00.266] [Render thread/INFO] [net.minecraft.client.Minecraft/]: Backend library: LWJGL version 3.3.3+5
-[13мая2026 17:52:00.471] [modloading-worker-0/INFO] [net.neoforged.neoforge.common.NeoForgeMod/NEOFORGE-MOD]: NeoForge mod loading, version 21.1.228, for MC 1.21.1
-[13мая2026 17:52:00.827] [modloading-sync-worker/INFO] [com.mendi.russianmoneymod.RussianMoneyMod/]: Зарегистрированы атрибуты для PoliceNPC
-[13мая2026 17:52:01.187] [Render thread/INFO] [net.neoforged.neoforge.gametest.GameTestHooks/]: Enabled Gametest Namespaces: [russianmoneymod]
-[13мая2026 17:52:01.311] [Render thread/INFO] [com.mendi.russianmoneymod.RussianMoneyMod/]: Зарегистрирован рендер для PoliceNPC
-[13мая2026 17:52:01.432] [Render thread/INFO] [net.minecraft.server.packs.resources.ReloadableResourceManager/]: Reloading ResourceManager: vanilla, mod_resources, mod/russianmoneymod, mod/neoforge
-[13мая2026 17:52:01.608] [Worker-Main-1/INFO] [net.minecraft.client.gui.font.providers.UnihexProvider/]: Found unifont_all_no_pua-15.1.05.hex, loading
-[13мая2026 17:52:01.681] [Worker-Main-6/INFO] [net.minecraft.client.gui.font.providers.UnihexProvider/]: Found unifont_jp_patch-15.1.05.hex, loading
-[13мая2026 17:52:01.819] [Worker-Main-11/WARN] [net.minecraft.client.renderer.texture.SpriteLoader/]: Texture russianmoneymod:item/doshirakc with size 256x324 limits mip level from 4 to 2
-[13мая2026 17:52:01.820] [Worker-Main-11/WARN] [net.minecraft.client.renderer.texture.SpriteLoader/]: Texture russianmoneymod:item/handcuffs with size 1450x1200 limits mip level from 2 to 1
-[13мая2026 17:52:01.820] [Worker-Main-11/WARN] [net.minecraft.client.renderer.texture.SpriteLoader/]: Texture russianmoneymod:item/ydo_mvd with size 205x200 limits mip level from 1 to 0
-[13мая2026 17:52:02.269] [Worker-Main-15/WARN] [net.minecraft.client.resources.model.ModelBakery/]: Unable to load model: 'russianmoneymod:item/mined_gold' referenced from: russianmoneymod:item/mined_gold: java.io.FileNotFoundException: russianmoneymod:models/item/mined_gold.json
-[13мая2026 17:52:02.270] [Worker-Main-15/WARN] [net.minecraft.client.resources.model.ModelBakery/]: Unable to load model: 'russianmoneymod:item/mined_diamond' referenced from: russianmoneymod:item/mined_diamond: java.io.FileNotFoundException: russianmoneymod:models/item/mined_diamond.json
-[13мая2026 17:52:02.271] [Worker-Main-15/WARN] [net.minecraft.client.resources.model.ModelBakery/]: Unable to load model: 'russianmoneymod:item/mined_iron' referenced from: russianmoneymod:item/mined_iron: java.io.FileNotFoundException: russianmoneymod:models/item/mined_iron.json
-[13мая2026 17:52:03.163] [Render thread/WARN] [net.minecraft.client.sounds.SoundEngine/]: Missing sound for event: minecraft:item.goat_horn.play
-[13мая2026 17:52:03.163] [Render thread/WARN] [net.minecraft.client.sounds.SoundEngine/]: Missing sound for event: minecraft:entity.goat.screaming.horn_break
-[13мая2026 17:52:03.204] [Render thread/INFO] [com.mojang.blaze3d.audio.Library/]: OpenAL initialized on device OpenAL Soft on Динамики (Redragon H386 Gaming Headset)
-[13мая2026 17:52:03.205] [Render thread/INFO] [net.minecraft.client.sounds.SoundEngine/SOUNDS]: Sound engine started
-[13мая2026 17:52:03.284] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 4096x4096x4 minecraft:textures/atlas/blocks.png-atlas
-[13мая2026 17:52:03.314] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 256x256x4 minecraft:textures/atlas/signs.png-atlas
-[13мая2026 17:52:03.314] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 512x512x4 minecraft:textures/atlas/shield_patterns.png-atlas
-[13мая2026 17:52:03.315] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 512x512x4 minecraft:textures/atlas/banner_patterns.png-atlas
-[13мая2026 17:52:03.315] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 1024x1024x4 minecraft:textures/atlas/armor_trims.png-atlas
-[13мая2026 17:52:03.317] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 128x64x4 minecraft:textures/atlas/decorated_pot.png-atlas
-[13мая2026 17:52:03.317] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 256x256x4 minecraft:textures/atlas/chest.png-atlas
-[13мая2026 17:52:03.317] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 512x256x4 minecraft:textures/atlas/shulker_boxes.png-atlas
-[13мая2026 17:52:03.317] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 512x256x4 minecraft:textures/atlas/beds.png-atlas
-[13мая2026 17:52:03.399] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 512x256x0 minecraft:textures/atlas/particles.png-atlas
-[13мая2026 17:52:03.400] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 512x256x0 minecraft:textures/atlas/paintings.png-atlas
-[13мая2026 17:52:03.400] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 256x128x0 minecraft:textures/atlas/mob_effects.png-atlas
-[13мая2026 17:52:03.401] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 64x64x0 minecraft:textures/atlas/map_decorations.png-atlas
-[13мая2026 17:52:03.401] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 1024x512x0 minecraft:textures/atlas/gui.png-atlas
-[13мая2026 17:52:03.424] [Render thread/WARN] [net.minecraft.client.renderer.ShaderInstance/]: Shader rendertype_entity_translucent_emissive could not find sampler named Sampler2 in the specified shader program.
-[13мая2026 17:52:03.489] [Render thread/INFO] [net.neoforged.neoforge.client.entity.animation.json.AnimationLoader/]: Loaded 0 entity animations
-[13мая2026 17:52:43.687] [Render thread/INFO] [net.minecraft.world.item.crafting.RecipeManager/]: Loaded 1300 recipes
-[13мая2026 17:52:43.869] [Render thread/INFO] [net.minecraft.advancements.AdvancementTree/]: Loaded 1399 advancements
-[13мая2026 17:52:44.235] [Server thread/INFO] [net.minecraft.client.server.IntegratedServer/]: Starting integrated minecraft server version 1.21.1
-[13мая2026 17:52:44.235] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Generating keypair
-[13мая2026 17:52:44.292] [Server thread/INFO] [com.mendi.russianmoneymod.RussianMoneyMod/]: Конфиги загружены NeoForge, инициализируем кэш...
-[13мая2026 17:52:44.294] [Server thread/INFO] [com.mendi.russianmoneymod.RussianMoneyMod/]: Конфиги загружены: Премия=500, База=1000
-[13мая2026 17:52:45.100] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Preparing start region for dimension minecraft:overworld
-[13мая2026 17:52:45.384] [progressListener/INFO] [net.minecraft.server.level.progress.LoggerChunkProgressListener/]: Подготовка области возрождения: 0%
-[13мая2026 17:52:45.498] [progressListener/INFO] [net.minecraft.server.level.progress.LoggerChunkProgressListener/]: Time elapsed: 383 ms
-[13мая2026 17:52:45.500] [Server thread/INFO] [net.neoforged.neoforge.server.permission.PermissionAPI/]: Successfully initialized permission handler neoforge:default_handler
-[13мая2026 17:52:45.504] [Server thread/INFO] [com.mendi.russianmoneymod.RussianMoneyMod/]: Загружено фракций: 0
-[13мая2026 17:52:45.504] [Server thread/INFO] [com.mendi.russianmoneymod.RussianMoneyMod/]: ========== ФРАКЦИИ ПРИ СТАРТЕ ==========
-[13мая2026 17:52:45.504] [Server thread/INFO] [com.mendi.russianmoneymod.RussianMoneyMod/]: Загружено фракций: 0
-[13мая2026 17:52:45.504] [Server thread/INFO] [com.mendi.russianmoneymod.RussianMoneyMod/]: ========================================
-[13мая2026 17:52:45.505] [Server thread/INFO] [com.mendi.russianmoneymod.RussianMoneyMod/]: FiercyMoney: сервер запущен, системы готовы.
-[13мая2026 17:52:45.569] [Server thread/INFO] [com.mendi.russianmoneymod.RussianMoneyMod/]: Загружено камер: 1, заключенных: 0
-[13мая2026 17:52:45.577] [Server thread/INFO] [net.minecraft.client.server.IntegratedServer/]: Changing view distance to 12, from 10
-[13мая2026 17:52:45.577] [Server thread/INFO] [net.minecraft.client.server.IntegratedServer/]: Changing simulation distance to 12, from 0
-[13мая2026 17:52:46.482] [Server thread/INFO] [net.minecraft.server.players.PlayerList/]: Dev[local:E:ee06cb6f] logged in with entity id 36 at (13.061266419694817, 81.0, 25.305429992914533)
-[13мая2026 17:52:46.571] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Dev присоединился к игре
-[13мая2026 17:52:46.616] [Server thread/INFO] [com.mendi.russianmoneymod.RussianMoneyMod/]: Загрузка банковских счетов: 1 счетов
-[13мая2026 17:52:47.007] [Render thread/INFO] [net.minecraft.advancements.AdvancementTree/]: Loaded 1399 advancements
-[13мая2026 17:53:12.308] [Server thread/INFO] [net.minecraft.client.server.IntegratedServer/]: Saving and pausing game...
-[13мая2026 17:53:12.389] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[New World]'/minecraft:overworld
-[13мая2026 17:53:12.423] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[New World]'/minecraft:the_end
-[13мая2026 17:53:12.424] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[New World]'/minecraft:the_nether
-[13мая2026 17:53:14.280] [Render thread/INFO] [net.minecraft.server.network.ServerConnectionListener/]: Using default channel type
-[13мая2026 17:53:14.289] [Render thread/INFO] [net.minecraft.client.server.IntegratedServer/]: Started serving on 62506
-[13мая2026 17:53:14.323] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Порт локального сервера: [62506]
-[13мая2026 17:53:16.071] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Смена завершена. У вас нет руды для продажи.
-[13мая2026 17:53:17.414] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] ? Смена шахтёра начата!\n   Ломайте блоки в шахте, руда будет складываться в инвентарь.\n   Вернитесь к бригадиру, чтобы продать руду и завершить смену.
-[13мая2026 17:54:36.362] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] ? На счёт зачислено 650?
-[13мая2026 17:54:36.368] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] ? Смена шахтёра завершена!\n   Добыто блоков: 2\n   Продажа руды: 650?\n   Деньги зачислены на счёт: 650?
-[13мая2026 17:54:45.867] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] ? Смена шахтёра начата!\n   Ломайте блоки в шахте, руда будет складываться в инвентарь.\n   Вернитесь к бригадиру, чтобы продать руду и завершить смену.
-[13мая2026 17:54:49.817] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] ? На счёт зачислено 500?
-[13мая2026 17:54:49.817] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] ? Смена шахтёра завершена!\n   Добыто блоков: 1\n   Продажа руды: 500?\n   Деньги зачислены на счёт: 500?
-[13мая2026 17:54:51.300] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Dev: Ваш режим игры изменён на Творческий режим]
-[13мая2026 17:54:51.306] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Ваш режим игры изменён на Творческий режим
-[13мая2026 17:55:03.967] [Server thread/INFO] [net.minecraft.server.network.ServerGamePacketListenerImpl/]: Dev lost connection: Отключение
-[13мая2026 17:55:03.968] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Dev покинул игру
-[13мая2026 17:55:04.022] [Server thread/INFO] [net.minecraft.server.network.ServerCommonPacketListenerImpl/]: Stopping singleplayer server as player logged out
-[13мая2026 17:55:04.035] [Server thread/INFO] [com.mendi.russianmoneymod.RussianMoneyMod/]: ========== СОХРАНЕНИЕ ФРАКЦИЙ ==========
-[13мая2026 17:55:04.036] [Server thread/INFO] [com.mendi.russianmoneymod.RussianMoneyMod/]: Сохраняется фракций: 0
-[13мая2026 17:55:04.036] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Stopping server
-[13мая2026 17:55:04.037] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving players
-[13мая2026 17:55:04.038] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving worlds
-[13мая2026 17:55:04.099] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[New World]'/minecraft:overworld
-[13мая2026 17:55:04.099] [Server thread/INFO] [com.mendi.russianmoneymod.RussianMoneyMod/]: Сохранено фракций: 0
-[13мая2026 17:55:04.099] [Server thread/INFO] [com.mendi.russianmoneymod.RussianMoneyMod/]: Сохранено банковских счетов: 1
-[13мая2026 17:55:04.194] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[New World]'/minecraft:the_end
-[13мая2026 17:55:04.203] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[New World]'/minecraft:the_nether
-[13мая2026 17:55:04.218] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: ThreadedAnvilChunkStorage (New World): All chunks are saved
-[13мая2026 17:55:04.219] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: ThreadedAnvilChunkStorage (DIM1): All chunks are saved
-[13мая2026 17:55:04.219] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
-[13мая2026 17:55:04.219] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: ThreadedAnvilChunkStorage: All dimensions are saved
-[13мая2026 17:55:04.236] [Server thread/INFO] [com.mendi.russianmoneymod.RussianMoneyMod/]: Конфиги загружены NeoForge, инициализируем кэш...
-[13мая2026 17:55:04.236] [Server thread/WARN] [com.mendi.russianmoneymod.RussianMoneyMod/]: Конфиги еще не доступны, пропускаем загрузку
-[13мая2026 17:55:04.922] [Render thread/INFO] [net.minecraft.client.Minecraft/]: Stopping!
+[13мая2026 19:54:27.036] [main/INFO] [cpw.mods.modlauncher.LaunchServiceHandler/MODLAUNCHER]: Launching target 'forgeclientdev' with arguments [--version, 21.1.228, --gameDir, ., --assetsDir, C:\Users\kosty\.gradle\caches\minecraft\assets, --assetIndex, asset-index]
+[13мая2026 19:54:29.341] [Datafixer Bootstrap/INFO] [com.mojang.datafixers.DataFixerBuilder/]: 229 Datafixer optimizations took 270 milliseconds
+[13мая2026 19:54:29.562] [pool-7-thread-1/INFO] [MixinExtras|Service/]: Initializing MixinExtras via com.llamalad7.mixinextras.service.MixinExtrasServiceImpl(version=0.5.3).
+[13мая2026 19:54:34.264] [main/WARN] [net.minecraft.commands.Commands/]: Ambiguity between arguments [teleport, location] and [teleport, destination] with inputs: [0.1 -0.5 .9, 0 0 0]
+[13мая2026 19:54:34.265] [main/WARN] [net.minecraft.commands.Commands/]: Ambiguity between arguments [teleport, location] and [teleport, targets] with inputs: [0.1 -0.5 .9, 0 0 0]
+[13мая2026 19:54:34.267] [main/WARN] [net.minecraft.commands.Commands/]: Ambiguity between arguments [teleport, destination] and [teleport, targets] with inputs: [Player, 0123, @e, dd12be42-52a9-4a91-a8a1-11c01849e498]
+[13мая2026 19:54:34.268] [main/WARN] [net.minecraft.commands.Commands/]: Ambiguity between arguments [teleport, targets] and [teleport, destination] with inputs: [Player, 0123, dd12be42-52a9-4a91-a8a1-11c01849e498]
+[13мая2026 19:54:34.269] [main/WARN] [net.minecraft.commands.Commands/]: Ambiguity between arguments [teleport, targets, location] and [teleport, targets, destination] with inputs: [0.1 -0.5 .9, 0 0 0]
+[13мая2026 19:54:34.393] [Render thread/WARN] [net.minecraft.server.packs.VanillaPackResourcesBuilder/]: Assets URL 'union:/C:/Users/kosty/OneDrive/Desktop/my-mods/FiercyMoney-1.21.1-NeoForge/.gradle/repositories/ng_dummy_ng/net/neoforged/neoforge/21.1.228/neoforge-21.1.228.jar%23195!/assets/.mcassetsroot' uses unexpected schema
+[13мая2026 19:54:34.393] [Render thread/WARN] [net.minecraft.server.packs.VanillaPackResourcesBuilder/]: Assets URL 'union:/C:/Users/kosty/OneDrive/Desktop/my-mods/FiercyMoney-1.21.1-NeoForge/.gradle/repositories/ng_dummy_ng/net/neoforged/neoforge/21.1.228/neoforge-21.1.228.jar%23195!/data/.mcassetsroot' uses unexpected schema
+[13мая2026 19:54:34.426] [Render thread/INFO] [com.mojang.authlib.yggdrasil.YggdrasilAuthenticationService/]: Environment: Environment[sessionHost=https://sessionserver.mojang.com, servicesHost=https://api.minecraftservices.com, name=PROD]
+[13мая2026 19:54:34.432] [Render thread/INFO] [net.minecraft.client.Minecraft/]: Setting user: Dev
+[13мая2026 19:54:34.562] [Render thread/INFO] [net.minecraft.client.Minecraft/]: Backend library: LWJGL version 3.3.3+5
+[13мая2026 19:54:34.778] [modloading-worker-0/INFO] [net.neoforged.neoforge.common.NeoForgeMod/NEOFORGE-MOD]: NeoForge mod loading, version 21.1.228, for MC 1.21.1
+[13мая2026 19:54:35.166] [modloading-sync-worker/INFO] [com.mendi.russianmoneymod.RussianMoneyMod/]: Зарегистрированы атрибуты для PoliceNPC
+[13мая2026 19:54:35.547] [Render thread/INFO] [net.neoforged.neoforge.gametest.GameTestHooks/]: Enabled Gametest Namespaces: [russianmoneymod]
+[13мая2026 19:54:35.662] [Render thread/INFO] [com.mendi.russianmoneymod.RussianMoneyMod/]: Зарегистрирован рендер для PoliceNPC
+[13мая2026 19:54:35.786] [Render thread/INFO] [net.minecraft.server.packs.resources.ReloadableResourceManager/]: Reloading ResourceManager: vanilla, mod_resources, mod/russianmoneymod, mod/neoforge
+[13мая2026 19:54:35.993] [Worker-Main-2/INFO] [net.minecraft.client.gui.font.providers.UnihexProvider/]: Found unifont_all_no_pua-15.1.05.hex, loading
+[13мая2026 19:54:36.052] [Worker-Main-15/INFO] [net.minecraft.client.gui.font.providers.UnihexProvider/]: Found unifont_jp_patch-15.1.05.hex, loading
+[13мая2026 19:54:36.187] [Worker-Main-1/WARN] [net.minecraft.client.renderer.texture.SpriteLoader/]: Texture russianmoneymod:item/doshirakc with size 256x324 limits mip level from 4 to 2
+[13мая2026 19:54:36.187] [Worker-Main-1/WARN] [net.minecraft.client.renderer.texture.SpriteLoader/]: Texture russianmoneymod:item/handcuffs with size 1450x1200 limits mip level from 2 to 1
+[13мая2026 19:54:36.187] [Worker-Main-1/WARN] [net.minecraft.client.renderer.texture.SpriteLoader/]: Texture russianmoneymod:item/ydo_mvd with size 205x200 limits mip level from 1 to 0
+[13мая2026 19:54:36.591] [Worker-Main-3/WARN] [net.minecraft.client.resources.model.ModelBakery/]: Unable to load model: 'russianmoneymod:item/mined_gold' referenced from: russianmoneymod:item/mined_gold: java.io.FileNotFoundException: russianmoneymod:models/item/mined_gold.json
+[13мая2026 19:54:36.593] [Worker-Main-3/WARN] [net.minecraft.client.resources.model.ModelBakery/]: Unable to load model: 'russianmoneymod:item/mined_diamond' referenced from: russianmoneymod:item/mined_diamond: java.io.FileNotFoundException: russianmoneymod:models/item/mined_diamond.json
+[13мая2026 19:54:36.594] [Worker-Main-3/WARN] [net.minecraft.client.resources.model.ModelBakery/]: Unable to load model: 'russianmoneymod:item/mined_iron' referenced from: russianmoneymod:item/mined_iron: java.io.FileNotFoundException: russianmoneymod:models/item/mined_iron.json
+[13мая2026 19:54:37.348] [Render thread/WARN] [net.minecraft.client.sounds.SoundEngine/]: Missing sound for event: minecraft:item.goat_horn.play
+[13мая2026 19:54:37.348] [Render thread/WARN] [net.minecraft.client.sounds.SoundEngine/]: Missing sound for event: minecraft:entity.goat.screaming.horn_break
+[13мая2026 19:54:37.396] [Render thread/INFO] [com.mojang.blaze3d.audio.Library/]: OpenAL initialized on device OpenAL Soft on Динамики (Redragon H386 Gaming Headset)
+[13мая2026 19:54:37.398] [Render thread/INFO] [net.minecraft.client.sounds.SoundEngine/SOUNDS]: Sound engine started
+[13мая2026 19:54:37.497] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 4096x4096x4 minecraft:textures/atlas/blocks.png-atlas
+[13мая2026 19:54:37.531] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 256x256x4 minecraft:textures/atlas/signs.png-atlas
+[13мая2026 19:54:37.531] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 512x512x4 minecraft:textures/atlas/shield_patterns.png-atlas
+[13мая2026 19:54:37.531] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 512x512x4 minecraft:textures/atlas/banner_patterns.png-atlas
+[13мая2026 19:54:37.532] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 1024x1024x4 minecraft:textures/atlas/armor_trims.png-atlas
+[13мая2026 19:54:37.533] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 128x64x4 minecraft:textures/atlas/decorated_pot.png-atlas
+[13мая2026 19:54:37.533] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 256x256x4 minecraft:textures/atlas/chest.png-atlas
+[13мая2026 19:54:37.533] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 512x256x4 minecraft:textures/atlas/beds.png-atlas
+[13мая2026 19:54:37.533] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 512x256x4 minecraft:textures/atlas/shulker_boxes.png-atlas
+[13мая2026 19:54:37.594] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 512x256x0 minecraft:textures/atlas/particles.png-atlas
+[13мая2026 19:54:37.596] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 512x256x0 minecraft:textures/atlas/paintings.png-atlas
+[13мая2026 19:54:37.596] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 256x128x0 minecraft:textures/atlas/mob_effects.png-atlas
+[13мая2026 19:54:37.596] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 64x64x0 minecraft:textures/atlas/map_decorations.png-atlas
+[13мая2026 19:54:37.596] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 1024x512x0 minecraft:textures/atlas/gui.png-atlas
+[13мая2026 19:54:37.618] [Render thread/WARN] [net.minecraft.client.renderer.ShaderInstance/]: Shader rendertype_entity_translucent_emissive could not find sampler named Sampler2 in the specified shader program.
+[13мая2026 19:54:37.682] [Render thread/INFO] [net.neoforged.neoforge.client.entity.animation.json.AnimationLoader/]: Loaded 0 entity animations
+[13мая2026 19:55:53.424] [Render thread/INFO] [net.minecraft.world.item.crafting.RecipeManager/]: Loaded 1300 recipes
+[13мая2026 19:55:53.592] [Render thread/INFO] [net.minecraft.advancements.AdvancementTree/]: Loaded 1399 advancements
+[13мая2026 19:55:53.913] [Server thread/INFO] [net.minecraft.client.server.IntegratedServer/]: Starting integrated minecraft server version 1.21.1
+[13мая2026 19:55:53.914] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Generating keypair
+[13мая2026 19:55:53.974] [Server thread/INFO] [com.mendi.russianmoneymod.RussianMoneyMod/]: Конфиги загружены NeoForge, инициализируем кэш...
+[13мая2026 19:55:53.977] [Server thread/INFO] [com.mendi.russianmoneymod.RussianMoneyMod/]: Конфиги загружены: Премия=500, База=1000
+[13мая2026 19:55:54.746] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Preparing start region for dimension minecraft:overworld
+[13мая2026 19:55:55.000] [progressListener/INFO] [net.minecraft.server.level.progress.LoggerChunkProgressListener/]: Подготовка области возрождения: 0%
+[13мая2026 19:55:55.091] [Server thread/INFO] [net.neoforged.neoforge.server.permission.PermissionAPI/]: Successfully initialized permission handler neoforge:default_handler
+[13мая2026 19:55:55.094] [progressListener/INFO] [net.minecraft.server.level.progress.LoggerChunkProgressListener/]: Time elapsed: 335 ms
+[13мая2026 19:55:55.095] [Server thread/INFO] [com.mendi.russianmoneymod.RussianMoneyMod/]: Загружено фракций: 0
+[13мая2026 19:55:55.095] [Server thread/INFO] [com.mendi.russianmoneymod.RussianMoneyMod/]: ========== ФРАКЦИИ ПРИ СТАРТЕ ==========
+[13мая2026 19:55:55.095] [Server thread/INFO] [com.mendi.russianmoneymod.RussianMoneyMod/]: Загружено фракций: 0
+[13мая2026 19:55:55.096] [Server thread/INFO] [com.mendi.russianmoneymod.RussianMoneyMod/]: ========================================
+[13мая2026 19:55:55.096] [Server thread/INFO] [com.mendi.russianmoneymod.RussianMoneyMod/]: FiercyMoney: сервер запущен, системы готовы.
+[13мая2026 19:55:55.161] [Server thread/INFO] [com.mendi.russianmoneymod.RussianMoneyMod/]: Загружено камер: 1, заключенных: 0
+[13мая2026 19:55:55.163] [Server thread/INFO] [net.minecraft.client.server.IntegratedServer/]: Changing view distance to 12, from 10
+[13мая2026 19:55:55.163] [Server thread/INFO] [net.minecraft.client.server.IntegratedServer/]: Changing simulation distance to 12, from 0
+[13мая2026 19:55:56.047] [Server thread/INFO] [net.minecraft.server.players.PlayerList/]: Dev[local:E:3b3cff82] logged in with entity id 30 at (-11.869256931390463, 84.87527378874752, 11.78492851027042)
+[13мая2026 19:55:56.138] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Dev присоединился к игре
+[13мая2026 19:55:56.178] [Server thread/INFO] [com.mendi.russianmoneymod.RussianMoneyMod/]: Загрузка банковских счетов: 1 счетов
+[13мая2026 19:55:56.506] [Render thread/INFO] [net.minecraft.advancements.AdvancementTree/]: Loaded 1399 advancements
+[13мая2026 19:56:40.303] [Render thread/WARN] [net.minecraft.client.renderer.texture.TextureManager/]: Failed to load texture: russianmoneymod:textures/gui/advent_bg.png
+java.io.FileNotFoundException: russianmoneymod:textures/gui/advent_bg.png
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.packs.resources.ResourceProvider.lambda$getResourceOrThrow$1(ResourceProvider.java:18) ~[neoforge-21.1.228.jar%23195!/:?]
+	at java.base/java.util.Optional.orElseThrow(Optional.java:403) ~[?:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.packs.resources.ResourceProvider.getResourceOrThrow(ResourceProvider.java:18) ~[neoforge-21.1.228.jar%23195!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.client.renderer.texture.SimpleTexture$TextureImage.load(SimpleTexture.java:83) ~[neoforge-21.1.228.jar%23195!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.client.renderer.texture.SimpleTexture.getTextureImage(SimpleTexture.java:57) ~[neoforge-21.1.228.jar%23195!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.client.renderer.texture.SimpleTexture.load(SimpleTexture.java:30) ~[neoforge-21.1.228.jar%23195!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.client.renderer.texture.TextureManager.loadTexture(TextureManager.java:92) ~[neoforge-21.1.228.jar%23195!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.client.renderer.texture.TextureManager.register(TextureManager.java:63) ~[neoforge-21.1.228.jar%23195!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.client.renderer.texture.TextureManager.getTexture(TextureManager.java:113) ~[neoforge-21.1.228.jar%23195!/:?]
+	at TRANSFORMER/minecraft@1.21.1/com.mojang.blaze3d.systems.RenderSystem._setShaderTexture(RenderSystem.java:725) ~[neoforge-21.1.228.jar%23195!/:?]
+	at TRANSFORMER/minecraft@1.21.1/com.mojang.blaze3d.systems.RenderSystem.setShaderTexture(RenderSystem.java:718) ~[neoforge-21.1.228.jar%23195!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.client.gui.GuiGraphics.innerBlit(GuiGraphics.java:965) ~[neoforge-21.1.228.jar%23195!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.client.gui.GuiGraphics.blit(GuiGraphics.java:923) ~[neoforge-21.1.228.jar%23195!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.client.gui.GuiGraphics.blit(GuiGraphics.java:865) ~[neoforge-21.1.228.jar%23195!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.client.gui.GuiGraphics.blit(GuiGraphics.java:888) ~[neoforge-21.1.228.jar%23195!/:?]
+	at TRANSFORMER/russianmoneymod@1.0.0/com.mendi.russianmoneymod.client.advent.AdventCalendarScreen.render(AdventCalendarScreen.java:54) ~[%23197!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.client.gui.screens.Screen.renderWithTooltip(Screen.java:112) ~[neoforge-21.1.228.jar%23195!/:?]
+	at TRANSFORMER/neoforge@21.1.228/net.neoforged.neoforge.client.ClientHooks.drawScreenInternal(ClientHooks.java:429) ~[neoforge-21.1.228.jar%23196!/:?]
+	at TRANSFORMER/neoforge@21.1.228/net.neoforged.neoforge.client.ClientHooks.drawScreen(ClientHooks.java:423) ~[neoforge-21.1.228.jar%23196!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.client.renderer.GameRenderer.render(GameRenderer.java:1098) ~[neoforge-21.1.228.jar%23195!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.client.Minecraft.runTick(Minecraft.java:1201) ~[neoforge-21.1.228.jar%23195!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.client.Minecraft.run(Minecraft.java:813) ~[neoforge-21.1.228.jar%23195!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.client.main.Main.main(Main.java:230) ~[neoforge-21.1.228.jar%23195!/:?]
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103) ~[?:?]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580) ~[?:?]
+	at MC-BOOTSTRAP/fml_loader@4.0.42/net.neoforged.fml.loading.targets.CommonLaunchHandler.runTarget(CommonLaunchHandler.java:136) ~[loader-4.0.42.jar%23150!/:4.0]
+	at MC-BOOTSTRAP/fml_loader@4.0.42/net.neoforged.fml.loading.targets.CommonLaunchHandler.clientService(CommonLaunchHandler.java:124) ~[loader-4.0.42.jar%23150!/:4.0]
+	at MC-BOOTSTRAP/fml_loader@4.0.42/net.neoforged.fml.loading.targets.NeoForgeClientDevLaunchHandler.runService(NeoForgeClientDevLaunchHandler.java:23) ~[loader-4.0.42.jar%23150!/:4.0]
+	at MC-BOOTSTRAP/fml_loader@4.0.42/net.neoforged.fml.loading.targets.CommonLaunchHandler.lambda$launchService$4(CommonLaunchHandler.java:118) ~[loader-4.0.42.jar%23150!/:4.0]
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.LaunchServiceHandlerDecorator.launch(LaunchServiceHandlerDecorator.java:30) [modlauncher-11.0.5.jar%23132!/:?]
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.LaunchServiceHandler.launch(LaunchServiceHandler.java:53) [modlauncher-11.0.5.jar%23132!/:?]
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.LaunchServiceHandler.launch(LaunchServiceHandler.java:71) [modlauncher-11.0.5.jar%23132!/:?]
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.Launcher.run(Launcher.java:103) [modlauncher-11.0.5.jar%23132!/:?]
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.Launcher.main(Launcher.java:74) [modlauncher-11.0.5.jar%23132!/:?]
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.BootstrapLaunchConsumer.accept(BootstrapLaunchConsumer.java:26) [modlauncher-11.0.5.jar%23132!/:?]
+	at MC-BOOTSTRAP/cpw.mods.modlauncher@11.0.5/cpw.mods.modlauncher.BootstrapLaunchConsumer.accept(BootstrapLaunchConsumer.java:23) [modlauncher-11.0.5.jar%23132!/:?]
+	at cpw.mods.bootstraplauncher@2.0.2/cpw.mods.bootstraplauncher.BootstrapLauncher.run(BootstrapLauncher.java:210) [bootstraplauncher-2.0.2.jar:?]
+	at cpw.mods.bootstraplauncher@2.0.2/cpw.mods.bootstraplauncher.BootstrapLauncher.main(BootstrapLauncher.java:69) [bootstraplauncher-2.0.2.jar:?]
+[13мая2026 19:56:40.315] [Server thread/ERROR] [net.minecraft.world.level.storage.DimensionDataStorage/]: Error loading saved data: russianmoneymod_advent
+java.lang.NumberFormatException: For input string: "stick"
+	at java.base/java.lang.NumberFormatException.forInputString(NumberFormatException.java:67) ~[?:?]
+	at java.base/java.lang.Integer.parseInt(Integer.java:662) ~[?:?]
+	at java.base/java.lang.Integer.parseInt(Integer.java:778) ~[?:?]
+	at TRANSFORMER/russianmoneymod@1.0.0/com.mendi.russianmoneymod.advent.AdventCalendarReward.fromString(AdventCalendarReward.java:42) ~[%23197!/:?]
+	at TRANSFORMER/russianmoneymod@1.0.0/com.mendi.russianmoneymod.advent.AdventCalendarManager.getDefaultRewards(AdventCalendarManager.java:61) ~[%23197!/:?]
+	at TRANSFORMER/russianmoneymod@1.0.0/com.mendi.russianmoneymod.advent.AdventCalendarManager.loadConfigRewards(AdventCalendarManager.java:43) ~[%23197!/:?]
+	at TRANSFORMER/russianmoneymod@1.0.0/com.mendi.russianmoneymod.advent.AdventCalendarManager.load(AdventCalendarManager.java:161) ~[%23197!/:?]
+	at TRANSFORMER/russianmoneymod@1.0.0/com.mendi.russianmoneymod.advent.AdventCalendarManager.lambda$get$0(AdventCalendarManager.java:32) ~[%23197!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.world.level.storage.DimensionDataStorage.readSavedData(DimensionDataStorage.java:71) ~[neoforge-21.1.228.jar%23195!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.world.level.storage.DimensionDataStorage.get(DimensionDataStorage.java:58) ~[neoforge-21.1.228.jar%23195!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.world.level.storage.DimensionDataStorage.computeIfAbsent(DimensionDataStorage.java:44) ~[neoforge-21.1.228.jar%23195!/:?]
+	at TRANSFORMER/russianmoneymod@1.0.0/com.mendi.russianmoneymod.advent.AdventCalendarManager.get(AdventCalendarManager.java:27) ~[%23197!/:?]
+	at TRANSFORMER/russianmoneymod@1.0.0/com.mendi.russianmoneymod.network.AdventCalendarOpenPacket.lambda$handle$2(AdventCalendarOpenPacket.java:30) ~[%23197!/:?]
+	at TRANSFORMER/neoforge@21.1.228/net.neoforged.neoforge.network.handling.ServerPayloadContext.enqueueWork(ServerPayloadContext.java:32) ~[neoforge-21.1.228.jar%23196!/:?]
+	at TRANSFORMER/russianmoneymod@1.0.0/com.mendi.russianmoneymod.network.AdventCalendarOpenPacket.handle(AdventCalendarOpenPacket.java:27) ~[%23197!/:?]
+	at TRANSFORMER/neoforge@21.1.228/net.neoforged.neoforge.network.handling.MainThreadPayloadHandler.lambda$handle$0(MainThreadPayloadHandler.java:16) ~[neoforge-21.1.228.jar%23196!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.util.thread.BlockableEventLoop.lambda$submitAsync$0(BlockableEventLoop.java:60) ~[neoforge-21.1.228.jar%23195!/:?]
+	at java.base/java.util.concurrent.CompletableFuture$AsyncSupply.run(CompletableFuture.java:1768) ~[?:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.TickTask.run(TickTask.java:18) ~[neoforge-21.1.228.jar%23195!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.util.thread.BlockableEventLoop.doRunTask(BlockableEventLoop.java:151) ~[neoforge-21.1.228.jar%23195!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.util.thread.ReentrantBlockableEventLoop.doRunTask(ReentrantBlockableEventLoop.java:24) ~[neoforge-21.1.228.jar%23195!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.doRunTask(MinecraftServer.java:881) ~[neoforge-21.1.228.jar%23195!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.doRunTask(MinecraftServer.java:170) ~[neoforge-21.1.228.jar%23195!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.util.thread.BlockableEventLoop.pollTask(BlockableEventLoop.java:122) ~[neoforge-21.1.228.jar%23195!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.pollTaskInternal(MinecraftServer.java:864) ~[neoforge-21.1.228.jar%23195!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.pollTask(MinecraftServer.java:858) ~[neoforge-21.1.228.jar%23195!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.util.thread.BlockableEventLoop.runAllTasks(BlockableEventLoop.java:111) ~[neoforge-21.1.228.jar%23195!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.waitUntilNextTick(MinecraftServer.java:834) ~[neoforge-21.1.228.jar%23195!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.runServer(MinecraftServer.java:718) ~[neoforge-21.1.228.jar%23195!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.lambda$spin$2(MinecraftServer.java:267) ~[neoforge-21.1.228.jar%23195!/:?]
+	at java.base/java.lang.Thread.run(Thread.java:1583) [?:?]
+[13мая2026 19:56:40.349] [Server thread/INFO] [net.minecraft.client.server.IntegratedServer/]: Saving and pausing game...
+[13мая2026 19:56:40.408] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[New World]'/minecraft:overworld
+[13мая2026 19:56:40.432] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[New World]'/minecraft:the_end
+[13мая2026 19:56:40.433] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[New World]'/minecraft:the_nether
+[13мая2026 19:56:41.877] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Нельзя открыть этот билет сейчас!
+[13мая2026 19:56:50.081] [Server thread/ERROR] [net.minecraft.commands.Commands/]: '/adventadmin give Dev 1' threw an exception
+java.lang.NumberFormatException: For input string: "stick"
+	at java.base/java.lang.NumberFormatException.forInputString(NumberFormatException.java:67) ~[?:?]
+	at java.base/java.lang.Integer.parseInt(Integer.java:662) ~[?:?]
+	at java.base/java.lang.Integer.parseInt(Integer.java:778) ~[?:?]
+	at TRANSFORMER/russianmoneymod@1.0.0/com.mendi.russianmoneymod.advent.AdventCalendarReward.fromString(AdventCalendarReward.java:42) ~[%23197!/:?]
+	at TRANSFORMER/russianmoneymod@1.0.0/com.mendi.russianmoneymod.advent.AdventCalendarManager.getDefaultRewards(AdventCalendarManager.java:61) ~[%23197!/:?]
+	at TRANSFORMER/russianmoneymod@1.0.0/com.mendi.russianmoneymod.advent.AdventCalendarManager.loadConfigRewards(AdventCalendarManager.java:43) ~[%23197!/:?]
+	at TRANSFORMER/russianmoneymod@1.0.0/com.mendi.russianmoneymod.advent.AdventCalendarManager.getShuffledRewards(AdventCalendarManager.java:68) ~[%23197!/:?]
+	at TRANSFORMER/russianmoneymod@1.0.0/com.mendi.russianmoneymod.command.AdventCalendarAdminCommand.lambda$register$8(AdventCalendarAdminCommand.java:54) ~[%23197!/:?]
+	at MC-BOOTSTRAP/brigadier@1.3.10/com.mojang.brigadier.context.ContextChain.runExecutable(ContextChain.java:73) ~[brigadier-1.3.10.jar%23124!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.commands.execution.tasks.ExecuteCommand.execute(ExecuteCommand.java:29) ~[neoforge-21.1.228.jar%23195!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.commands.execution.tasks.ExecuteCommand.execute(ExecuteCommand.java:13) ~[neoforge-21.1.228.jar%23195!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.commands.execution.UnboundEntryAction.lambda$bind$0(UnboundEntryAction.java:8) ~[neoforge-21.1.228.jar%23195!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.commands.execution.CommandQueueEntry.execute(CommandQueueEntry.java:5) ~[neoforge-21.1.228.jar%23195!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.commands.execution.ExecutionContext.runCommandQueue(ExecutionContext.java:103) ~[neoforge-21.1.228.jar%23195!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.commands.Commands.executeCommandInContext(Commands.java:363) ~[neoforge-21.1.228.jar%23195!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.commands.Commands.performCommand(Commands.java:284) ~[neoforge-21.1.228.jar%23195!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.network.ServerGamePacketListenerImpl.performUnsignedChatCommand(ServerGamePacketListenerImpl.java:1312) ~[neoforge-21.1.228.jar%23195!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.network.ServerGamePacketListenerImpl.lambda$handleChatCommand$7(ServerGamePacketListenerImpl.java:1299) ~[neoforge-21.1.228.jar%23195!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.TickTask.run(TickTask.java:18) ~[neoforge-21.1.228.jar%23195!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.util.thread.BlockableEventLoop.doRunTask(BlockableEventLoop.java:151) ~[neoforge-21.1.228.jar%23195!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.util.thread.ReentrantBlockableEventLoop.doRunTask(ReentrantBlockableEventLoop.java:24) ~[neoforge-21.1.228.jar%23195!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.doRunTask(MinecraftServer.java:881) ~[neoforge-21.1.228.jar%23195!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.doRunTask(MinecraftServer.java:170) ~[neoforge-21.1.228.jar%23195!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.util.thread.BlockableEventLoop.pollTask(BlockableEventLoop.java:122) ~[neoforge-21.1.228.jar%23195!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.pollTaskInternal(MinecraftServer.java:864) ~[neoforge-21.1.228.jar%23195!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.pollTask(MinecraftServer.java:858) ~[neoforge-21.1.228.jar%23195!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.util.thread.BlockableEventLoop.managedBlock(BlockableEventLoop.java:135) ~[neoforge-21.1.228.jar%23195!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.managedBlock(MinecraftServer.java:830) ~[neoforge-21.1.228.jar%23195!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.waitUntilNextTick(MinecraftServer.java:835) ~[neoforge-21.1.228.jar%23195!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.runServer(MinecraftServer.java:718) ~[neoforge-21.1.228.jar%23195!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.lambda$spin$2(MinecraftServer.java:267) ~[neoforge-21.1.228.jar%23195!/:?]
+	at java.base/java.lang.Thread.run(Thread.java:1583) [?:?]
+[13мая2026 19:56:50.085] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] При выполнении команды произошла непредвиденная ошибка
+[13мая2026 19:56:50.086] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] For input string: "stick"
+[13мая2026 19:56:55.102] [Server thread/ERROR] [net.minecraft.commands.Commands/]: '/adventadmin give Dev 30' threw an exception
+java.lang.NumberFormatException: For input string: "stick"
+	at java.base/java.lang.NumberFormatException.forInputString(NumberFormatException.java:67) ~[?:?]
+	at java.base/java.lang.Integer.parseInt(Integer.java:662) ~[?:?]
+	at java.base/java.lang.Integer.parseInt(Integer.java:778) ~[?:?]
+	at TRANSFORMER/russianmoneymod@1.0.0/com.mendi.russianmoneymod.advent.AdventCalendarReward.fromString(AdventCalendarReward.java:42) ~[%23197!/:?]
+	at TRANSFORMER/russianmoneymod@1.0.0/com.mendi.russianmoneymod.advent.AdventCalendarManager.getDefaultRewards(AdventCalendarManager.java:61) ~[%23197!/:?]
+	at TRANSFORMER/russianmoneymod@1.0.0/com.mendi.russianmoneymod.advent.AdventCalendarManager.loadConfigRewards(AdventCalendarManager.java:43) ~[%23197!/:?]
+	at TRANSFORMER/russianmoneymod@1.0.0/com.mendi.russianmoneymod.advent.AdventCalendarManager.getShuffledRewards(AdventCalendarManager.java:68) ~[%23197!/:?]
+	at TRANSFORMER/russianmoneymod@1.0.0/com.mendi.russianmoneymod.command.AdventCalendarAdminCommand.lambda$register$8(AdventCalendarAdminCommand.java:54) ~[%23197!/:?]
+	at MC-BOOTSTRAP/brigadier@1.3.10/com.mojang.brigadier.context.ContextChain.runExecutable(ContextChain.java:73) ~[brigadier-1.3.10.jar%23124!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.commands.execution.tasks.ExecuteCommand.execute(ExecuteCommand.java:29) ~[neoforge-21.1.228.jar%23195!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.commands.execution.tasks.ExecuteCommand.execute(ExecuteCommand.java:13) ~[neoforge-21.1.228.jar%23195!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.commands.execution.UnboundEntryAction.lambda$bind$0(UnboundEntryAction.java:8) ~[neoforge-21.1.228.jar%23195!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.commands.execution.CommandQueueEntry.execute(CommandQueueEntry.java:5) ~[neoforge-21.1.228.jar%23195!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.commands.execution.ExecutionContext.runCommandQueue(ExecutionContext.java:103) ~[neoforge-21.1.228.jar%23195!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.commands.Commands.executeCommandInContext(Commands.java:363) ~[neoforge-21.1.228.jar%23195!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.commands.Commands.performCommand(Commands.java:284) ~[neoforge-21.1.228.jar%23195!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.network.ServerGamePacketListenerImpl.performUnsignedChatCommand(ServerGamePacketListenerImpl.java:1312) ~[neoforge-21.1.228.jar%23195!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.network.ServerGamePacketListenerImpl.lambda$handleChatCommand$7(ServerGamePacketListenerImpl.java:1299) ~[neoforge-21.1.228.jar%23195!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.TickTask.run(TickTask.java:18) ~[neoforge-21.1.228.jar%23195!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.util.thread.BlockableEventLoop.doRunTask(BlockableEventLoop.java:151) ~[neoforge-21.1.228.jar%23195!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.util.thread.ReentrantBlockableEventLoop.doRunTask(ReentrantBlockableEventLoop.java:24) ~[neoforge-21.1.228.jar%23195!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.doRunTask(MinecraftServer.java:881) ~[neoforge-21.1.228.jar%23195!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.doRunTask(MinecraftServer.java:170) ~[neoforge-21.1.228.jar%23195!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.util.thread.BlockableEventLoop.pollTask(BlockableEventLoop.java:122) ~[neoforge-21.1.228.jar%23195!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.pollTaskInternal(MinecraftServer.java:864) ~[neoforge-21.1.228.jar%23195!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.pollTask(MinecraftServer.java:858) ~[neoforge-21.1.228.jar%23195!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.util.thread.BlockableEventLoop.runAllTasks(BlockableEventLoop.java:111) ~[neoforge-21.1.228.jar%23195!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.waitUntilNextTick(MinecraftServer.java:834) ~[neoforge-21.1.228.jar%23195!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.runServer(MinecraftServer.java:718) ~[neoforge-21.1.228.jar%23195!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.lambda$spin$2(MinecraftServer.java:267) ~[neoforge-21.1.228.jar%23195!/:?]
+	at java.base/java.lang.Thread.run(Thread.java:1583) [?:?]
+[13мая2026 19:56:55.103] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] При выполнении команды произошла непредвиденная ошибка
+[13мая2026 19:56:55.103] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] For input string: "stick"
+[13мая2026 19:57:02.070] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Не удалось открыть день (возможно, конфиг не загружен или день уже открыт)
+[13мая2026 19:57:07.503] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Не удалось открыть день (возможно, конфиг не загружен или день уже открыт)
+[13мая2026 20:00:00.006] [Server thread/INFO] [com.mendi.russianmoneymod.RussianMoneyMod/]: Выплачено жалованье 1 полицейским на сумму 5000?
+[13мая2026 20:00:00.008] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] ? На счёт зачислено 5000?
+[13мая2026 20:00:00.009] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] 
+[13мая2026 20:00:00.009] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] ????????????????????????????
+[13мая2026 20:00:00.010] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] ?     ПОЛУЧЕНО ЖАЛОВАНЬЕ    ?
+[13мая2026 20:00:00.010] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] ????????????????????????????
+[13мая2026 20:00:00.011] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT]  Сумма: +5000?
+[13мая2026 20:00:00.011] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT]  Ранг: Генерал
+[13мая2026 20:00:00.012] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] 
+[13мая2026 20:00:00.012] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] ????????????????????????????\n?        PAY DAY!          ?\n????????????????????????????\n Время: 20:00\n Полиция получила жалованье: 1 чел.\n У разыскиваемых снята 1 звезда

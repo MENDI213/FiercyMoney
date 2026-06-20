@@ -1,0 +1,6 @@
+git config --global user.name "MENDI213"
+git config --global user.email "kostya22.10.2010@email.com"
+git init
+git add .
+git commit -m "hyita"
+git push -u origin main
