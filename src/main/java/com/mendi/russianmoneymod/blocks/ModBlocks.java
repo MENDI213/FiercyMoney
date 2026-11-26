@@ -10,6 +10,10 @@ import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import java.util.function.Supplier;
+import com.mendi.russianmoneymod.bank.block.ATMBlock;
+import com.mendi.russianmoneymod.jail.block.PrisonDoorBlock;
+import com.mendi.russianmoneymod.jail.block.PrisonWallBlock;
+import com.mendi.russianmoneymod.jobs.block.MiningSpotBlock;
 
 public class ModBlocks {
     public static final DeferredRegister<Block> BLOCKS =
@@ -49,9 +53,14 @@ public class ModBlocks {
             () -> new BlockItem(PRISON_WALL.get(), new Item.Properties()));
 
     public static final Supplier<Block> PRISON_DOOR = BLOCKS.register("prison_door",
-            () -> new PrisonDoorBlock(BlockBehaviour.Properties.of()
-                    .mapColor(MapColor.METAL).sound(SoundType.METAL)
-                    .strength(-1.0F, 3600000.0F).noOcclusion().noLootTable()));
+    () -> new PrisonDoorBlock(BlockBehaviour.Properties.of()
+        .mapColor(MapColor.METAL)
+        .sound(SoundType.METAL)
+        .strength(-1.0F, 3600000.0F)
+        .noOcclusion()
+        .noLootTable()
+        .requiresCorrectToolForDrops()
+    ));
     public static final Supplier<Item> PRISON_DOOR_ITEM = BLOCK_ITEMS.register("prison_door",
             () -> new BlockItem(PRISON_DOOR.get(), new Item.Properties()));
 

@@ -1,26 +1,61 @@
 package com.mendi.russianmoneymod;
 
-import com.mendi.russianmoneymod.bank.BankCommand;
-import com.mendi.russianmoneymod.bank.BankSystem;
+import com.mendi.russianmoneymod.bandit.BanditEventHandler;
+import com.mendi.russianmoneymod.bandit.BanditInteractionHandler;
+import com.mendi.russianmoneymod.bandit.BanditManager;
+import com.mendi.russianmoneymod.bandit.BanditTickHandler;
+import com.mendi.russianmoneymod.bank.command.*;
+import com.mendi.russianmoneymod.bank.crypto.CryptoManager;
+import com.mendi.russianmoneymod.bank.data.BankSystem;
+import com.mendi.russianmoneymod.blindfold.BlindfoldManager;
 import com.mendi.russianmoneymod.blocks.ModBlocks;
-import com.mendi.russianmoneymod.command.*;
-import com.mendi.russianmoneymod.config.*;
-import com.mendi.russianmoneymod.entity.ModEntities;
-import com.mendi.russianmoneymod.faction.FactionSystem;
-import com.mendi.russianmoneymod.faction.SalaryScheduler;
-import com.mendi.russianmoneymod.item.ModCreativeModeTabs;
-import com.mendi.russianmoneymod.item.ModItems;
-import com.mendi.russianmoneymod.jail.*;
-import com.mendi.russianmoneymod.jobs.LoaderJob;
-import com.mendi.russianmoneymod.jobs.NPCManager;
-import com.mendi.russianmoneymod.network.PacketHandler;
-import com.mendi.russianmoneymod.plots.PlotSystem;
-import com.mendi.russianmoneymod.plots.PlotTextServerHandler;
-import com.mendi.russianmoneymod.police.*;
-import com.mendi.russianmoneymod.scheduler.PayDayCommand;
-import com.mendi.russianmoneymod.scheduler.PayDayScheduler;
-import com.mendi.russianmoneymod.wallet.registry.ModMenuTypes;
-import com.mendi.russianmoneymod.wanted.WantedSystem;
+import com.mendi.russianmoneymod.casino.command.CasinoCommand;
+import com.mendi.russianmoneymod.market.MarketManager;
+import com.mendi.russianmoneymod.notification.NotificationCommand;
+import com.mendi.russianmoneymod.passport.PassportCommand;
+import com.mendi.russianmoneymod.passport.PassportManager;
+import com.mendi.russianmoneymod.market.MarketCommand;
+import com.mendi.russianmoneymod.police.handcuff.HandcuffEventHandler;
+import com.mendi.russianmoneymod.police.handcuff.HandcuffInteractionHandler;
+import com.mendi.russianmoneymod.police.handcuff.HandcuffManager;
+import com.mendi.russianmoneymod.police.handcuff.HandcuffTickHandler;
+import com.mendi.russianmoneymod.commands.*;
+import com.mendi.russianmoneymod.core.config.*;
+import com.mendi.russianmoneymod.core.entity.ModEntities;
+import com.mendi.russianmoneymod.faction.command.FactionCommand;
+import com.mendi.russianmoneymod.faction.data.FactionSystem;
+import com.mendi.russianmoneymod.faction.event.SalaryScheduler;
+import com.mendi.russianmoneymod.garage.command.GarageCommand;
+import com.mendi.russianmoneymod.garage.command.GarageAdminCommand;
+import com.mendi.russianmoneymod.items.ModCreativeModeTabs;
+import com.mendi.russianmoneymod.items.ModItems;
+import com.mendi.russianmoneymod.jail.data.JailSystem;
+import com.mendi.russianmoneymod.jail.command.JailCommand;
+import com.mendi.russianmoneymod.jail.command.JailZoneCommand;
+import com.mendi.russianmoneymod.jail.command.PrisonCommand;
+import com.mendi.russianmoneymod.jobs.command.TaxiCommand;
+import com.mendi.russianmoneymod.jobs.command.FarmCommand;
+import com.mendi.russianmoneymod.jobs.command.JobsCommand;
+import com.mendi.russianmoneymod.jobs.command.LoaderCommand;
+import com.mendi.russianmoneymod.jobs.command.SellCommand;
+import com.mendi.russianmoneymod.jobs.data.FarmManager;
+import com.mendi.russianmoneymod.jobs.event.LoaderJob;
+import com.mendi.russianmoneymod.jobs.npc.NPCManager;
+import com.mendi.russianmoneymod.core.network.PacketHandler;
+import com.mendi.russianmoneymod.plots.command.PlotCommand;
+import com.mendi.russianmoneymod.plots.data.PlotSystem;
+import com.mendi.russianmoneymod.plots.event.PlotTextServerHandler;
+import com.mendi.russianmoneymod.police.npc.PoliceNPCRenderer;
+import com.mendi.russianmoneymod.police.entity.PoliceNPC;
+import com.mendi.russianmoneymod.police.command.PoliceCommand;
+import com.mendi.russianmoneymod.police.command.PoliceSpawnCommand;
+import com.mendi.russianmoneymod.tax.command.TaxCommand;
+import com.mendi.russianmoneymod.tax.command.TaxFreezeCommand;
+import com.mendi.russianmoneymod.tax.data.TaxManager;
+import com.mendi.russianmoneymod.core.event.PayDayScheduler;
+import com.mendi.russianmoneymod.core.util.ModMenuTypes;
+import com.mendi.russianmoneymod.wanted.data.WantedSystem;
+import com.mendi.russianmoneymod.police.search.*;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.BlockPos;
@@ -39,12 +74,15 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.config.ModConfig;
 import net.neoforged.fml.event.config.ModConfigEvent;
+import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent;
 import net.neoforged.neoforge.client.gui.VanillaGuiLayers;
 import net.neoforged.neoforge.event.RegisterCommandsEvent;
+import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.neoforged.neoforge.event.server.ServerStartingEvent;
 import net.neoforged.neoforge.event.server.ServerStoppingEvent;
+import net.neoforged.neoforge.event.tick.ServerTickEvent;
 import net.neoforged.neoforge.event.level.ChunkEvent;
 
 import org.apache.logging.log4j.LogManager;
@@ -62,12 +100,6 @@ public class RussianMoneyMod {
         ModMenuTypes.MENUS.register(modEventBus);
 
         // Конфиги
-        /*modContainer.registerConfig(ModConfig.Type.SERVER, JobsConfig.SPEC, "russianmoneymod-server.toml");
-        modContainer.registerConfig(ModConfig.Type.SERVER, FactionConfig.SPEC, "russianmoneymod-factions.toml");
-        modContainer.registerConfig(ModConfig.Type.SERVER, LotteryConfig.SPEC, "russianmoneymod-lottery.toml");
-        modContainer.registerConfig(ModConfig.Type.SERVER, JailConfig.SPEC, "russianmoneymod-jail.toml");
-        modContainer.registerConfig(ModConfig.Type.SERVER, PoliceConfig.SPEC, "russianmoneymod-police.toml");
-        modContainer.registerConfig(ModConfig.Type.SERVER, CasinoConfig.SPEC, "russianmoneymod-casino.toml");*/
         modContainer.registerConfig(ModConfig.Type.SERVER, ServerConfig.SPEC, "FiercyMoney-Config.toml");
 
         // Предметы/блоки
@@ -76,21 +108,15 @@ public class RussianMoneyMod {
         ModBlocks.BLOCK_ITEMS.register(modEventBus);
         ModCreativeModeTabs.register(modEventBus);
         ModEntities.register(modEventBus);
-        //врем регистрация
+        
+        // Регистрируем обработчики событий
         net.neoforged.neoforge.common.NeoForge.EVENT_BUS.register(this);
-
-        // Слушатели
-        /*modEventBus.register(LoaderJob.class);
-        modEventBus.register(NPCManager.class);
-        modEventBus.register(SalaryScheduler.class);
-        modEventBus.register(PlotTextServerHandler.class);
-        modEventBus.register(JailTimer.class);
-        modEventBus.register(JailProtection.class);
-        modEventBus.register(PoliceNPC.class);
-        modEventBus.register(PayDayScheduler.class);
-        modEventBus.register(HandcuffManager.class);
-        modEventBus.register(PoliceSpawnHandler.class);*/
-
+        net.neoforged.neoforge.common.NeoForge.EVENT_BUS.register(HandcuffEventHandler.class);
+        net.neoforged.neoforge.common.NeoForge.EVENT_BUS.register(HandcuffTickHandler.class);
+        net.neoforged.neoforge.common.NeoForge.EVENT_BUS.register(HandcuffInteractionHandler.class);
+        net.neoforged.neoforge.common.NeoForge.EVENT_BUS.register(BanditEventHandler.class);
+        net.neoforged.neoforge.common.NeoForge.EVENT_BUS.register(BanditTickHandler.class);
+        net.neoforged.neoforge.common.NeoForge.EVENT_BUS.register(BanditInteractionHandler.class);
         // Конфиг слушатель
         modEventBus.addListener(this::onConfigLoad);
     }
@@ -106,8 +132,6 @@ public class RussianMoneyMod {
     @SubscribeEvent
     public void registerCommands(RegisterCommandsEvent event) {
         BankCommand.register(event.getDispatcher());
-        BankAdminCommand.register(event.getDispatcher());
-        BankAdminTakeCommand.register(event.getDispatcher());
         FactionCommand.register(event.getDispatcher());
         MoneyCommand.register(event.getDispatcher());
         PlotCommand.register(event.getDispatcher());
@@ -118,13 +142,24 @@ public class RussianMoneyMod {
         ConfigReloadCommand.register(event.getDispatcher());
         JailZoneCommand.register(event.getDispatcher());
         PrisonCommand.register(event.getDispatcher());
-        BankAdminFreezeCommand.register(event.getDispatcher());
         TaxFreezeCommand.register(event.getDispatcher());
         PayDayCommand.register(event.getDispatcher());
         PoliceSpawnCommand.register(event.getDispatcher());
+        RestraintCommand.register(event.getDispatcher());
         SellCommand.register(event.getDispatcher());
-        AdventCalendarCommand.register(event.getDispatcher());
-        AdventCalendarAdminCommand.register(event.getDispatcher());
+        LoaderCommand.register(event.getDispatcher());
+        TaxiCommand.register(event.getDispatcher());
+        FarmCommand.register(event.getDispatcher());
+        TaxCommand.register(event.getDispatcher());
+        OffshoreCommand.register(event.getDispatcher());
+        //CryptoCommand.register(event.getDispatcher());
+        BankCardCommand.register(event.getDispatcher());
+        MarketCommand.register(event.getDispatcher());
+        PassportCommand.register(event.getDispatcher());
+        NotificationCommand.register(event.getDispatcher());
+        SearchCommand.register(event.getDispatcher());
+        GarageCommand.register(event.getDispatcher());
+        GarageAdminCommand.register(event.getDispatcher());
     }
 
     @SubscribeEvent
@@ -138,6 +173,16 @@ public class RussianMoneyMod {
         LOGGER.info("========================================");
 
         LOGGER.info("FiercyMoney: сервер запущен, системы готовы.");
+        
+        // ===== КРИПТА ВЫКЛЮЧЕНА - УДАЛЯЕМ ВСЕ ВАЛЮТЫ =====
+        try {
+            CryptoManager cm = CryptoManager.get(serverInstance.overworld());
+            cm.getCurrencies().clear(); // Удаляем все валюты
+            cm.setDirty();
+            LOGGER.info("КРИПТОВАЛЮТА ОТКЛЮЧЕНА И ОЧИЩЕНА!");
+        } catch (Exception e) {
+            LOGGER.error("Ошибка очистки крипты: {}", e.getMessage());
+        }
     }
 
     @SubscribeEvent
@@ -151,6 +196,8 @@ public class RussianMoneyMod {
     @SubscribeEvent
     public void onPlayerLogin(PlayerEvent.PlayerLoggedInEvent event) {
         if (event.getEntity() instanceof ServerPlayer player) {
+            PassportManager.get(player.level()).resetPlayTime(player);
+            PassportManager.get(player.level()).syncFromSystems(player);
             checkPendingTransfers(player);
 
             CompoundTag pendingJail = HandcuffManager.loadPendingJail(player.getUUID());
@@ -302,6 +349,24 @@ public class RussianMoneyMod {
     public static MinecraftServer getServer() {
         return serverInstance;
     }
+    
+    @SubscribeEvent
+    public void onLivingDeath(LivingDeathEvent event) {
+        if (event.getEntity() instanceof ServerPlayer player) {
+            // снять наручники
+            if (HandcuffManager.isCuffed(player)) {
+                HandcuffManager.releaseSuspect(player);
+            }
+            // снять верёвку
+            if (BanditManager.isTied(player)) {
+                BanditManager.untiePlayer(player);
+            }
+            // снять мешок
+            if (BlindfoldManager.isBlindfolded(player)) {
+                BlindfoldManager.remove(player);
+            }
+        }
+    }
 
     @SubscribeEvent
     public void onChunkLoad(ChunkEvent.Load event) {
@@ -331,11 +396,11 @@ public class RussianMoneyMod {
         }
     }
 
-    // ===== Клиентский класс для GUI-оверлеев =====
     @EventBusSubscriber(modid = MODID, value = Dist.CLIENT)
     public static class ClientModEvents {
         @SubscribeEvent
         public static void registerGuiOverlays(RegisterGuiLayersEvent event) {
+            // ---- HUD грузчика ----
             event.registerAbove(
                 VanillaGuiLayers.HOTBAR,
                 ResourceLocation.fromNamespaceAndPath(MODID, "loader_money_hud"),
@@ -354,6 +419,113 @@ public class RussianMoneyMod {
                     }
                 }
             );
+
+            // ---- HUD для фермера (автобусник временно убран) ----
+            event.registerAbove(
+                VanillaGuiLayers.HOTBAR,
+                ResourceLocation.fromNamespaceAndPath(MODID, "jobs_hud"),
+                (guiGraphics, partialTick) -> {
+                    Minecraft mc = Minecraft.getInstance();
+                    net.minecraft.world.entity.player.Player player = mc.player;
+                    if (player == null) return;
+
+                    int yOffset = 10;
+                    int x = 10;
+
+                    // ---- Фермер ----
+                    try {
+                        FarmManager farmManager = FarmManager.get(player.level());
+                        FarmManager.ActiveFarmTask farmTask = farmManager.getActiveTask(player.getUUID());
+                        
+                        if (farmTask != null) {
+                            String status;
+                            if (farmTask.hasCrop) {
+                                status = "§a🌾 Собран урожай! Несите на мельницу! (§e" + farmTask.amountCollected + "§a ед.)";
+                            } else {
+                                status = "§e🌾 Сбор урожая... Идите к точке сбора!";
+                            }
+                            
+                            int textWidth = mc.font.width(status);
+                            guiGraphics.fill(x - 4, yOffset - 4, x + textWidth + 8, yOffset + 14, 0xCC000000);
+                            guiGraphics.drawString(mc.font, Component.literal(status), x, yOffset, 0xFFFFFF, true);
+                            yOffset += 22;
+                        }
+                    } catch (Exception ignored) {}
+
+                    // ---- Статус фермы ----
+                    try {
+                        FarmManager farmManager = FarmManager.get(player.level());
+                        int currentHarvest = farmManager.getCurrentHarvest();
+                        int maxHarvest = farmManager.getMaxHarvestGoal();
+                        
+                        if (currentHarvest > 0 || farmManager.getTotalHarvested() > 0) {
+                            String harvestStatus = "§6📦 Урожай на ферме: §e" + currentHarvest + "/" + maxHarvest;
+                            
+                            if (currentHarvest >= maxHarvest) {
+                                harvestStatus = "§a§l✅ ФЕРМА ГОТОВА К ВЫВОЗУ! (" + currentHarvest + "/" + maxHarvest + ")";
+                            }
+                            
+                            int textWidth = mc.font.width(harvestStatus);
+                            guiGraphics.fill(x - 4, yOffset - 4, x + textWidth + 8, yOffset + 14, 0xCC000000);
+                            guiGraphics.drawString(mc.font, Component.literal(harvestStatus), x, yOffset, 0xFFFFFF, true);
+                        }
+                    } catch (Exception ignored) {}
+                }
+            );
         }
+
+        @SubscribeEvent
+        public static void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {
+            event.registerEntityRenderer(ModEntities.POLICE_NPC.get(), PoliceNPCRenderer::new);
+            RussianMoneyMod.LOGGER.info("Зарегистрирован рендер для PoliceNPC");
+        }
+    }
+    @SubscribeEvent
+    public void onServerTick(ServerTickEvent.Post event) {
+        if (event.getServer().getTickCount() % 20 == 0) {
+            TaxManager.get(event.getServer().overworld()).checkTaxes();
+        }
+    }
+    @SubscribeEvent
+    public void onPlayerLogout(PlayerEvent.PlayerLoggedOutEvent event) {
+        if (!(event.getEntity() instanceof ServerPlayer player)) return;
+
+        // Выход из игры в наручниках считается побегом из-под стражи.
+        if (HandcuffManager.isCuffed(player)) {
+            // ===== ПОЛУЧАЕМ УРОВЕНЬ РОЗЫСКА =====
+            WantedSystem wantedSystem = WantedSystem.get(player.level());
+            WantedSystem.WantedPlayer wanted = wantedSystem.getWanted(player.getUUID());
+            
+            // ===== РАССЧИТЫВАЕМ ВРЕМЯ В ТЮРЬМЕ ИЗ РОЗЫСКА =====
+            int jailMinutes;
+            if (wanted != null) {
+                // Берем время из уровня розыска
+                jailMinutes = ConfigManager.getJailTimeForStars(wanted.level.getLevel());
+                // Добавляем штраф за побег из-под стражи (+50%)
+                jailMinutes = (int) (jailMinutes * 1.5);
+            } else {
+                // Если нет розыска - стандартное время из конфига
+                jailMinutes = ServerConfig.COMMON.jail.defaultJailTime.get();
+            }
+            
+            // Ограничиваем минимальное время
+            if (jailMinutes < 10) jailMinutes = 10;
+
+            // Сохраняем данные для тюрьмы
+            HandcuffManager.savePendingJail(player, jailMinutes, 
+                "Выход из игры в наручниках" + (wanted != null ? " (розыск " + wanted.level.getLevel() + "★)" : ""));
+
+            // Добавляем звезды розыска
+            wantedSystem.addWantedStars(player.getUUID(), 3, "Выход из игры в наручниках");
+
+            // Сразу снимаем ограничения. Сохранённый инвентарь будет возвращён,
+            // а при следующем входе pending_jail снова посадит игрока в камеру.
+            HandcuffManager.releaseSuspect(player);
+
+            LOGGER.warn("Игрок {} вышел из игры в наручниках: +3 розыска, тюрьма на {} мин.",
+                    player.getName().getString(), jailMinutes);
+        }
+
+        PassportManager.get(player.level()).updatePlayTime(player);
     }
 }

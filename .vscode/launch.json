@@ -4,12 +4,12 @@
     {
       "type": "java",
       "request": "launch",
-      "name": "FiercyMoney-1.21.1-NeoForge - Client",
+      "name": "FiercyMoney-1.21.1-NeoForgeNEW - Client",
       "presentation": {
-        "group": "NG - FiercyMoney-1.21.1-NeoForge",
+        "group": "NG - FiercyMoney-1.21.1-NeoForgeNEW",
         "order": 0
       },
-      "projectName": "FiercyMoney-1.21.1-NeoForge",
+      "projectName": "FiercyMoney-1.21.1-NeoForgeNEW",
       "mainClass": "cpw.mods.bootstraplauncher.BootstrapLauncher",
       "args": [
         "--launchTarget",
@@ -19,7 +19,7 @@
         "--assetIndex",
         "asset-index",
         "--assetsDir",
-        "C:\\Users\\kosty\\.gradle\\caches\\minecraft\\assets",
+        "C:\\Users\\MENDI\\.gradle\\caches\\minecraft\\assets",
         "--gameDir",
         ".",
         "--fml.fmlVersion",
@@ -33,7 +33,7 @@
       ],
       "vmArgs": [
         "-p",
-        "C:\\Users\\kosty\\.gradle\\caches\\modules-2\\files-2.1\\cpw.mods\\bootstraplauncher\\2.0.2\\1a2d076cbc33b0520cbacd591224427b2a20047d\\bootstraplauncher-2.0.2.jar;C:\\Users\\kosty\\.gradle\\caches\\modules-2\\files-2.1\\cpw.mods\\securejarhandler\\3.0.8\\c0ef95cecd8699a0449053ac7d9c160748d902cd\\securejarhandler-3.0.8.jar;C:\\Users\\kosty\\.gradle\\caches\\modules-2\\files-2.1\\org.ow2.asm\\asm-commons\\9.8\\36e4d212970388e5bd2c5180292012502df461bb\\asm-commons-9.8.jar;C:\\Users\\kosty\\.gradle\\caches\\modules-2\\files-2.1\\org.ow2.asm\\asm-util\\9.8\\395f1c1f035258511f27bc9b2583d76e4b143f59\\asm-util-9.8.jar;C:\\Users\\kosty\\.gradle\\caches\\modules-2\\files-2.1\\org.ow2.asm\\asm-analysis\\9.8\\b9747a320844b6cb1eacd90d8ecfd260a16c01d3\\asm-analysis-9.8.jar;C:\\Users\\kosty\\.gradle\\caches\\modules-2\\files-2.1\\org.ow2.asm\\asm-tree\\9.8\\18419ca5b77a2f81097c741e7872e6ab8d2f40d\\asm-tree-9.8.jar;C:\\Users\\kosty\\.gradle\\caches\\modules-2\\files-2.1\\org.ow2.asm\\asm\\9.8\\dc19ecb3f7889b7860697215cae99c0f9b6f6b4b\\asm-9.8.jar;C:\\Users\\kosty\\.gradle\\caches\\modules-2\\files-2.1\\net.neoforged\\JarJarFileSystems\\0.4.1\\78f59f89defcd032ed788b151ca6a0d40ace796a\\JarJarFileSystems-0.4.1.jar",
+        "C:\\Users\\MENDI\\.gradle\\caches\\modules-2\\files-2.1\\cpw.mods\\bootstraplauncher\\2.0.2\\1a2d076cbc33b0520cbacd591224427b2a20047d\\bootstraplauncher-2.0.2.jar;C:\\Users\\MENDI\\.gradle\\caches\\modules-2\\files-2.1\\cpw.mods\\securejarhandler\\3.0.8\\c0ef95cecd8699a0449053ac7d9c160748d902cd\\securejarhandler-3.0.8.jar;C:\\Users\\MENDI\\.gradle\\caches\\modules-2\\files-2.1\\org.ow2.asm\\asm-commons\\9.8\\36e4d212970388e5bd2c5180292012502df461bb\\asm-commons-9.8.jar;C:\\Users\\MENDI\\.gradle\\caches\\modules-2\\files-2.1\\org.ow2.asm\\asm-util\\9.8\\395f1c1f035258511f27bc9b2583d76e4b143f59\\asm-util-9.8.jar;C:\\Users\\MENDI\\.gradle\\caches\\modules-2\\files-2.1\\org.ow2.asm\\asm-analysis\\9.8\\b9747a320844b6cb1eacd90d8ecfd260a16c01d3\\asm-analysis-9.8.jar;C:\\Users\\MENDI\\.gradle\\caches\\modules-2\\files-2.1\\org.ow2.asm\\asm-tree\\9.8\\18419ca5b77a2f81097c741e7872e6ab8d2f40d\\asm-tree-9.8.jar;C:\\Users\\MENDI\\.gradle\\caches\\modules-2\\files-2.1\\org.ow2.asm\\asm\\9.8\\dc19ecb3f7889b7860697215cae99c0f9b6f6b4b\\asm-9.8.jar;C:\\Users\\MENDI\\.gradle\\caches\\modules-2\\files-2.1\\net.neoforged\\JarJarFileSystems\\0.4.1\\78f59f89defcd032ed788b151ca6a0d40ace796a\\JarJarFileSystems-0.4.1.jar",
         "--add-modules",
         "ALL-MODULE-PATH",
         "--add-opens",
@@ -49,40 +49,40 @@
         "-Dforge.logging.console.level\u003ddebug",
         "-Dneoforge.enabledGameTestNamespaces\u003drussianmoneymod",
         "-Dneoforge.enableGameTest\u003dtrue",
-        "-DlegacyClassPath.file\u003dC:\\Users\\kosty\\OneDrive\\Desktop\\my-mods\\FiercyMoney-1.21.1-NeoForge\\.gradle\\configuration\\neoForm\\neoFormJoined1.21.1-20240808.144430\\steps\\writeMinecraftClasspathClient\\classpath.txt",
+        "-DlegacyClassPath.file\u003dC:\\Users\\MENDI\\Desktop\\my-mods\\FiercyMoney-1.21.1-NeoForgeNEW\\build\\neoForm\\neoFormJoined1.21.1-20240808.144430\\steps\\writeMinecraftClasspathClient\\classpath.txt",
         "-DignoreList\u003dmixinextras-neoforge-0.5.3.jar,client-extra,neoforge-",
         "-Djava.net.preferIPv6Addresses\u003dsystem"
       ],
-      "cwd": "${workspaceFolder}\\runs\\client",
+      "cwd": "${workspaceFolder}\\run\\client",
       "env": {
-        "MOD_CLASSES": "FiercyMoney-1.21.1-NeoForge%%C:\\Users\\kosty\\OneDrive\\Desktop\\my-mods\\FiercyMoney-1.21.1-NeoForge\\bin\\main"
+        "MOD_CLASSES": "FiercyMoney-1.21.1-NeoForgeNEW%%C:\\Users\\MENDI\\Desktop\\my-mods\\FiercyMoney-1.21.1-NeoForgeNEW\\bin\\main"
       },
       "shortenCommandLine": "argfile"
     },
     {
       "type": "java",
       "request": "launch",
-      "name": "FiercyMoney-1.21.1-NeoForge - Data",
+      "name": "FiercyMoney-1.21.1-NeoForgeNEW - Data",
       "presentation": {
-        "group": "NG - FiercyMoney-1.21.1-NeoForge",
+        "group": "NG - FiercyMoney-1.21.1-NeoForgeNEW",
         "order": 1
       },
-      "projectName": "FiercyMoney-1.21.1-NeoForge",
+      "projectName": "FiercyMoney-1.21.1-NeoForgeNEW",
       "mainClass": "cpw.mods.bootstraplauncher.BootstrapLauncher",
       "args": [
         "--mod",
         "russianmoneymod",
         "--all",
         "--output",
-        "C:\\Users\\kosty\\OneDrive\\Desktop\\my-mods\\FiercyMoney-1.21.1-NeoForge\\src\\generated\\resources",
+        "C:\\Users\\MENDI\\Desktop\\my-mods\\FiercyMoney-1.21.1-NeoForgeNEW\\src\\generated\\resources",
         "--existing",
-        "C:\\Users\\kosty\\OneDrive\\Desktop\\my-mods\\FiercyMoney-1.21.1-NeoForge\\src\\main\\resources",
+        "C:\\Users\\MENDI\\Desktop\\my-mods\\FiercyMoney-1.21.1-NeoForgeNEW\\src\\main\\resources",
         "--launchTarget",
         "forgedatadev",
         "--assetIndex",
         "asset-index",
         "--assetsDir",
-        "C:\\Users\\kosty\\.gradle\\caches\\minecraft\\assets",
+        "C:\\Users\\MENDI\\.gradle\\caches\\minecraft\\assets",
         "--gameDir",
         ".",
         "--fml.fmlVersion",
@@ -96,7 +96,7 @@
       ],
       "vmArgs": [
         "-p",
-        "C:\\Users\\kosty\\.gradle\\caches\\modules-2\\files-2.1\\cpw.mods\\bootstraplauncher\\2.0.2\\1a2d076cbc33b0520cbacd591224427b2a20047d\\bootstraplauncher-2.0.2.jar;C:\\Users\\kosty\\.gradle\\caches\\modules-2\\files-2.1\\cpw.mods\\securejarhandler\\3.0.8\\c0ef95cecd8699a0449053ac7d9c160748d902cd\\securejarhandler-3.0.8.jar;C:\\Users\\kosty\\.gradle\\caches\\modules-2\\files-2.1\\org.ow2.asm\\asm-commons\\9.8\\36e4d212970388e5bd2c5180292012502df461bb\\asm-commons-9.8.jar;C:\\Users\\kosty\\.gradle\\caches\\modules-2\\files-2.1\\org.ow2.asm\\asm-util\\9.8\\395f1c1f035258511f27bc9b2583d76e4b143f59\\asm-util-9.8.jar;C:\\Users\\kosty\\.gradle\\caches\\modules-2\\files-2.1\\org.ow2.asm\\asm-analysis\\9.8\\b9747a320844b6cb1eacd90d8ecfd260a16c01d3\\asm-analysis-9.8.jar;C:\\Users\\kosty\\.gradle\\caches\\modules-2\\files-2.1\\org.ow2.asm\\asm-tree\\9.8\\18419ca5b77a2f81097c741e7872e6ab8d2f40d\\asm-tree-9.8.jar;C:\\Users\\kosty\\.gradle\\caches\\modules-2\\files-2.1\\org.ow2.asm\\asm\\9.8\\dc19ecb3f7889b7860697215cae99c0f9b6f6b4b\\asm-9.8.jar;C:\\Users\\kosty\\.gradle\\caches\\modules-2\\files-2.1\\net.neoforged\\JarJarFileSystems\\0.4.1\\78f59f89defcd032ed788b151ca6a0d40ace796a\\JarJarFileSystems-0.4.1.jar",
+        "C:\\Users\\MENDI\\.gradle\\caches\\modules-2\\files-2.1\\cpw.mods\\bootstraplauncher\\2.0.2\\1a2d076cbc33b0520cbacd591224427b2a20047d\\bootstraplauncher-2.0.2.jar;C:\\Users\\MENDI\\.gradle\\caches\\modules-2\\files-2.1\\cpw.mods\\securejarhandler\\3.0.8\\c0ef95cecd8699a0449053ac7d9c160748d902cd\\securejarhandler-3.0.8.jar;C:\\Users\\MENDI\\.gradle\\caches\\modules-2\\files-2.1\\org.ow2.asm\\asm-commons\\9.8\\36e4d212970388e5bd2c5180292012502df461bb\\asm-commons-9.8.jar;C:\\Users\\MENDI\\.gradle\\caches\\modules-2\\files-2.1\\org.ow2.asm\\asm-util\\9.8\\395f1c1f035258511f27bc9b2583d76e4b143f59\\asm-util-9.8.jar;C:\\Users\\MENDI\\.gradle\\caches\\modules-2\\files-2.1\\org.ow2.asm\\asm-analysis\\9.8\\b9747a320844b6cb1eacd90d8ecfd260a16c01d3\\asm-analysis-9.8.jar;C:\\Users\\MENDI\\.gradle\\caches\\modules-2\\files-2.1\\org.ow2.asm\\asm-tree\\9.8\\18419ca5b77a2f81097c741e7872e6ab8d2f40d\\asm-tree-9.8.jar;C:\\Users\\MENDI\\.gradle\\caches\\modules-2\\files-2.1\\org.ow2.asm\\asm\\9.8\\dc19ecb3f7889b7860697215cae99c0f9b6f6b4b\\asm-9.8.jar;C:\\Users\\MENDI\\.gradle\\caches\\modules-2\\files-2.1\\net.neoforged\\JarJarFileSystems\\0.4.1\\78f59f89defcd032ed788b151ca6a0d40ace796a\\JarJarFileSystems-0.4.1.jar",
         "--add-modules",
         "ALL-MODULE-PATH",
         "--add-opens",
@@ -109,25 +109,25 @@
         "jdk.naming.dns/com.sun.jndi.dns\u003djava.naming",
         "-Dforge.logging.markers\u003dREGISTRIES",
         "-Dforge.logging.console.level\u003ddebug",
-        "-DlegacyClassPath.file\u003dC:\\Users\\kosty\\OneDrive\\Desktop\\my-mods\\FiercyMoney-1.21.1-NeoForge\\.gradle\\configuration\\neoForm\\neoFormJoined1.21.1-20240808.144430\\steps\\writeMinecraftClasspathData\\classpath.txt",
+        "-DlegacyClassPath.file\u003dC:\\Users\\MENDI\\Desktop\\my-mods\\FiercyMoney-1.21.1-NeoForgeNEW\\build\\neoForm\\neoFormJoined1.21.1-20240808.144430\\steps\\writeMinecraftClasspathData\\classpath.txt",
         "-DignoreList\u003dmixinextras-neoforge-0.5.3.jar,client-extra,neoforge-",
         "-Djava.net.preferIPv6Addresses\u003dsystem"
       ],
-      "cwd": "${workspaceFolder}\\runs\\data",
+      "cwd": "${workspaceFolder}\\run\\data",
       "env": {
-        "MOD_CLASSES": "FiercyMoney-1.21.1-NeoForge%%C:\\Users\\kosty\\OneDrive\\Desktop\\my-mods\\FiercyMoney-1.21.1-NeoForge\\bin\\main"
+        "MOD_CLASSES": "FiercyMoney-1.21.1-NeoForgeNEW%%C:\\Users\\MENDI\\Desktop\\my-mods\\FiercyMoney-1.21.1-NeoForgeNEW\\bin\\main"
       },
       "shortenCommandLine": "argfile"
     },
     {
       "type": "java",
       "request": "launch",
-      "name": "FiercyMoney-1.21.1-NeoForge - GameTestServer",
+      "name": "FiercyMoney-1.21.1-NeoForgeNEW - GameTestServer",
       "presentation": {
-        "group": "NG - FiercyMoney-1.21.1-NeoForge",
+        "group": "NG - FiercyMoney-1.21.1-NeoForgeNEW",
         "order": 2
       },
-      "projectName": "FiercyMoney-1.21.1-NeoForge",
+      "projectName": "FiercyMoney-1.21.1-NeoForgeNEW",
       "mainClass": "cpw.mods.bootstraplauncher.BootstrapLauncher",
       "args": [
         "--launchTarget",
@@ -145,7 +145,7 @@
       ],
       "vmArgs": [
         "-p",
-        "C:\\Users\\kosty\\.gradle\\caches\\modules-2\\files-2.1\\cpw.mods\\bootstraplauncher\\2.0.2\\1a2d076cbc33b0520cbacd591224427b2a20047d\\bootstraplauncher-2.0.2.jar;C:\\Users\\kosty\\.gradle\\caches\\modules-2\\files-2.1\\cpw.mods\\securejarhandler\\3.0.8\\c0ef95cecd8699a0449053ac7d9c160748d902cd\\securejarhandler-3.0.8.jar;C:\\Users\\kosty\\.gradle\\caches\\modules-2\\files-2.1\\org.ow2.asm\\asm-commons\\9.8\\36e4d212970388e5bd2c5180292012502df461bb\\asm-commons-9.8.jar;C:\\Users\\kosty\\.gradle\\caches\\modules-2\\files-2.1\\org.ow2.asm\\asm-util\\9.8\\395f1c1f035258511f27bc9b2583d76e4b143f59\\asm-util-9.8.jar;C:\\Users\\kosty\\.gradle\\caches\\modules-2\\files-2.1\\org.ow2.asm\\asm-analysis\\9.8\\b9747a320844b6cb1eacd90d8ecfd260a16c01d3\\asm-analysis-9.8.jar;C:\\Users\\kosty\\.gradle\\caches\\modules-2\\files-2.1\\org.ow2.asm\\asm-tree\\9.8\\18419ca5b77a2f81097c741e7872e6ab8d2f40d\\asm-tree-9.8.jar;C:\\Users\\kosty\\.gradle\\caches\\modules-2\\files-2.1\\org.ow2.asm\\asm\\9.8\\dc19ecb3f7889b7860697215cae99c0f9b6f6b4b\\asm-9.8.jar;C:\\Users\\kosty\\.gradle\\caches\\modules-2\\files-2.1\\net.neoforged\\JarJarFileSystems\\0.4.1\\78f59f89defcd032ed788b151ca6a0d40ace796a\\JarJarFileSystems-0.4.1.jar",
+        "C:\\Users\\MENDI\\.gradle\\caches\\modules-2\\files-2.1\\cpw.mods\\bootstraplauncher\\2.0.2\\1a2d076cbc33b0520cbacd591224427b2a20047d\\bootstraplauncher-2.0.2.jar;C:\\Users\\MENDI\\.gradle\\caches\\modules-2\\files-2.1\\cpw.mods\\securejarhandler\\3.0.8\\c0ef95cecd8699a0449053ac7d9c160748d902cd\\securejarhandler-3.0.8.jar;C:\\Users\\MENDI\\.gradle\\caches\\modules-2\\files-2.1\\org.ow2.asm\\asm-commons\\9.8\\36e4d212970388e5bd2c5180292012502df461bb\\asm-commons-9.8.jar;C:\\Users\\MENDI\\.gradle\\caches\\modules-2\\files-2.1\\org.ow2.asm\\asm-util\\9.8\\395f1c1f035258511f27bc9b2583d76e4b143f59\\asm-util-9.8.jar;C:\\Users\\MENDI\\.gradle\\caches\\modules-2\\files-2.1\\org.ow2.asm\\asm-analysis\\9.8\\b9747a320844b6cb1eacd90d8ecfd260a16c01d3\\asm-analysis-9.8.jar;C:\\Users\\MENDI\\.gradle\\caches\\modules-2\\files-2.1\\org.ow2.asm\\asm-tree\\9.8\\18419ca5b77a2f81097c741e7872e6ab8d2f40d\\asm-tree-9.8.jar;C:\\Users\\MENDI\\.gradle\\caches\\modules-2\\files-2.1\\org.ow2.asm\\asm\\9.8\\dc19ecb3f7889b7860697215cae99c0f9b6f6b4b\\asm-9.8.jar;C:\\Users\\MENDI\\.gradle\\caches\\modules-2\\files-2.1\\net.neoforged\\JarJarFileSystems\\0.4.1\\78f59f89defcd032ed788b151ca6a0d40ace796a\\JarJarFileSystems-0.4.1.jar",
         "--add-modules",
         "ALL-MODULE-PATH",
         "--add-opens",
@@ -161,25 +161,25 @@
         "-Dneoforge.enabledGameTestNamespaces\u003drussianmoneymod",
         "-Dneoforge.enableGameTest\u003dtrue",
         "-Dneoforge.gameTestServer\u003dtrue",
-        "-DlegacyClassPath.file\u003dC:\\Users\\kosty\\OneDrive\\Desktop\\my-mods\\FiercyMoney-1.21.1-NeoForge\\.gradle\\configuration\\neoForm\\neoFormJoined1.21.1-20240808.144430\\steps\\writeMinecraftClasspathGameTestServer\\classpath.txt",
+        "-DlegacyClassPath.file\u003dC:\\Users\\MENDI\\Desktop\\my-mods\\FiercyMoney-1.21.1-NeoForgeNEW\\build\\neoForm\\neoFormJoined1.21.1-20240808.144430\\steps\\writeMinecraftClasspathGameTestServer\\classpath.txt",
         "-DignoreList\u003dmixinextras-neoforge-0.5.3.jar,client-extra,neoforge-",
         "-Djava.net.preferIPv6Addresses\u003dsystem"
       ],
-      "cwd": "${workspaceFolder}\\runs\\gameTestServer",
+      "cwd": "${workspaceFolder}\\run\\gameTestServer",
       "env": {
-        "MOD_CLASSES": "FiercyMoney-1.21.1-NeoForge%%C:\\Users\\kosty\\OneDrive\\Desktop\\my-mods\\FiercyMoney-1.21.1-NeoForge\\bin\\main"
+        "MOD_CLASSES": "FiercyMoney-1.21.1-NeoForgeNEW%%C:\\Users\\MENDI\\Desktop\\my-mods\\FiercyMoney-1.21.1-NeoForgeNEW\\bin\\main"
       },
       "shortenCommandLine": "argfile"
     },
     {
       "type": "java",
       "request": "launch",
-      "name": "FiercyMoney-1.21.1-NeoForge - Junit",
+      "name": "FiercyMoney-1.21.1-NeoForgeNEW - Junit",
       "presentation": {
-        "group": "NG - FiercyMoney-1.21.1-NeoForge",
+        "group": "NG - FiercyMoney-1.21.1-NeoForgeNEW",
         "order": 3
       },
-      "projectName": "FiercyMoney-1.21.1-NeoForge",
+      "projectName": "FiercyMoney-1.21.1-NeoForgeNEW",
       "mainClass": "cpw.mods.bootstraplauncher.BootstrapLauncher",
       "args": [
         "--launchTarget",
@@ -189,7 +189,7 @@
         "--assetIndex",
         "asset-index",
         "--assetsDir",
-        "C:\\Users\\kosty\\.gradle\\caches\\minecraft\\assets",
+        "C:\\Users\\MENDI\\.gradle\\caches\\minecraft\\assets",
         "--gameDir",
         ".",
         "--fml.fmlVersion",
@@ -203,7 +203,7 @@
       ],
       "vmArgs": [
         "-p",
-        "C:\\Users\\kosty\\.gradle\\caches\\modules-2\\files-2.1\\cpw.mods\\bootstraplauncher\\2.0.2\\1a2d076cbc33b0520cbacd591224427b2a20047d\\bootstraplauncher-2.0.2.jar;C:\\Users\\kosty\\.gradle\\caches\\modules-2\\files-2.1\\cpw.mods\\securejarhandler\\3.0.8\\c0ef95cecd8699a0449053ac7d9c160748d902cd\\securejarhandler-3.0.8.jar;C:\\Users\\kosty\\.gradle\\caches\\modules-2\\files-2.1\\org.ow2.asm\\asm-commons\\9.8\\36e4d212970388e5bd2c5180292012502df461bb\\asm-commons-9.8.jar;C:\\Users\\kosty\\.gradle\\caches\\modules-2\\files-2.1\\org.ow2.asm\\asm-util\\9.8\\395f1c1f035258511f27bc9b2583d76e4b143f59\\asm-util-9.8.jar;C:\\Users\\kosty\\.gradle\\caches\\modules-2\\files-2.1\\org.ow2.asm\\asm-analysis\\9.8\\b9747a320844b6cb1eacd90d8ecfd260a16c01d3\\asm-analysis-9.8.jar;C:\\Users\\kosty\\.gradle\\caches\\modules-2\\files-2.1\\org.ow2.asm\\asm-tree\\9.8\\18419ca5b77a2f81097c741e7872e6ab8d2f40d\\asm-tree-9.8.jar;C:\\Users\\kosty\\.gradle\\caches\\modules-2\\files-2.1\\org.ow2.asm\\asm\\9.8\\dc19ecb3f7889b7860697215cae99c0f9b6f6b4b\\asm-9.8.jar;C:\\Users\\kosty\\.gradle\\caches\\modules-2\\files-2.1\\net.neoforged\\JarJarFileSystems\\0.4.1\\78f59f89defcd032ed788b151ca6a0d40ace796a\\JarJarFileSystems-0.4.1.jar",
+        "C:\\Users\\MENDI\\.gradle\\caches\\modules-2\\files-2.1\\cpw.mods\\bootstraplauncher\\2.0.2\\1a2d076cbc33b0520cbacd591224427b2a20047d\\bootstraplauncher-2.0.2.jar;C:\\Users\\MENDI\\.gradle\\caches\\modules-2\\files-2.1\\cpw.mods\\securejarhandler\\3.0.8\\c0ef95cecd8699a0449053ac7d9c160748d902cd\\securejarhandler-3.0.8.jar;C:\\Users\\MENDI\\.gradle\\caches\\modules-2\\files-2.1\\org.ow2.asm\\asm-commons\\9.8\\36e4d212970388e5bd2c5180292012502df461bb\\asm-commons-9.8.jar;C:\\Users\\MENDI\\.gradle\\caches\\modules-2\\files-2.1\\org.ow2.asm\\asm-util\\9.8\\395f1c1f035258511f27bc9b2583d76e4b143f59\\asm-util-9.8.jar;C:\\Users\\MENDI\\.gradle\\caches\\modules-2\\files-2.1\\org.ow2.asm\\asm-analysis\\9.8\\b9747a320844b6cb1eacd90d8ecfd260a16c01d3\\asm-analysis-9.8.jar;C:\\Users\\MENDI\\.gradle\\caches\\modules-2\\files-2.1\\org.ow2.asm\\asm-tree\\9.8\\18419ca5b77a2f81097c741e7872e6ab8d2f40d\\asm-tree-9.8.jar;C:\\Users\\MENDI\\.gradle\\caches\\modules-2\\files-2.1\\org.ow2.asm\\asm\\9.8\\dc19ecb3f7889b7860697215cae99c0f9b6f6b4b\\asm-9.8.jar;C:\\Users\\MENDI\\.gradle\\caches\\modules-2\\files-2.1\\net.neoforged\\JarJarFileSystems\\0.4.1\\78f59f89defcd032ed788b151ca6a0d40ace796a\\JarJarFileSystems-0.4.1.jar",
         "--add-modules",
         "ALL-MODULE-PATH",
         "--add-opens",
@@ -217,25 +217,25 @@
         "-XX:HeapDumpPath\u003dMojangTricksIntelDriversForPerformance_javaw.exe_minecraft.exe.heapdump",
         "-Dforge.logging.markers\u003dREGISTRIES",
         "-Dforge.logging.console.level\u003ddebug",
-        "-DlegacyClassPath.file\u003dC:\\Users\\kosty\\OneDrive\\Desktop\\my-mods\\FiercyMoney-1.21.1-NeoForge\\.gradle\\configuration\\neoForm\\neoFormJoined1.21.1-20240808.144430\\steps\\writeMinecraftClasspathJunit\\classpath.txt",
+        "-DlegacyClassPath.file\u003dC:\\Users\\MENDI\\Desktop\\my-mods\\FiercyMoney-1.21.1-NeoForgeNEW\\build\\neoForm\\neoFormJoined1.21.1-20240808.144430\\steps\\writeMinecraftClasspathJunit\\classpath.txt",
         "-DignoreList\u003dmixinextras-neoforge-0.5.3.jar,client-extra,neoforge-",
         "-Djava.net.preferIPv6Addresses\u003dsystem"
       ],
-      "cwd": "${workspaceFolder}\\runs\\junit",
+      "cwd": "${workspaceFolder}\\run\\junit",
       "env": {
-        "MOD_CLASSES": "FiercyMoney-1.21.1-NeoForge%%C:\\Users\\kosty\\OneDrive\\Desktop\\my-mods\\FiercyMoney-1.21.1-NeoForge\\bin\\main"
+        "MOD_CLASSES": "FiercyMoney-1.21.1-NeoForgeNEW%%C:\\Users\\MENDI\\Desktop\\my-mods\\FiercyMoney-1.21.1-NeoForgeNEW\\bin\\main"
       },
       "shortenCommandLine": "argfile"
     },
     {
       "type": "java",
       "request": "launch",
-      "name": "FiercyMoney-1.21.1-NeoForge - Server",
+      "name": "FiercyMoney-1.21.1-NeoForgeNEW - Server",
       "presentation": {
-        "group": "NG - FiercyMoney-1.21.1-NeoForge",
+        "group": "NG - FiercyMoney-1.21.1-NeoForgeNEW",
         "order": 4
       },
-      "projectName": "FiercyMoney-1.21.1-NeoForge",
+      "projectName": "FiercyMoney-1.21.1-NeoForgeNEW",
       "mainClass": "cpw.mods.bootstraplauncher.BootstrapLauncher",
       "args": [
         "--nogui",
@@ -254,7 +254,7 @@
       ],
       "vmArgs": [
         "-p",
-        "C:\\Users\\kosty\\.gradle\\caches\\modules-2\\files-2.1\\cpw.mods\\bootstraplauncher\\2.0.2\\1a2d076cbc33b0520cbacd591224427b2a20047d\\bootstraplauncher-2.0.2.jar;C:\\Users\\kosty\\.gradle\\caches\\modules-2\\files-2.1\\cpw.mods\\securejarhandler\\3.0.8\\c0ef95cecd8699a0449053ac7d9c160748d902cd\\securejarhandler-3.0.8.jar;C:\\Users\\kosty\\.gradle\\caches\\modules-2\\files-2.1\\org.ow2.asm\\asm-commons\\9.8\\36e4d212970388e5bd2c5180292012502df461bb\\asm-commons-9.8.jar;C:\\Users\\kosty\\.gradle\\caches\\modules-2\\files-2.1\\org.ow2.asm\\asm-util\\9.8\\395f1c1f035258511f27bc9b2583d76e4b143f59\\asm-util-9.8.jar;C:\\Users\\kosty\\.gradle\\caches\\modules-2\\files-2.1\\org.ow2.asm\\asm-analysis\\9.8\\b9747a320844b6cb1eacd90d8ecfd260a16c01d3\\asm-analysis-9.8.jar;C:\\Users\\kosty\\.gradle\\caches\\modules-2\\files-2.1\\org.ow2.asm\\asm-tree\\9.8\\18419ca5b77a2f81097c741e7872e6ab8d2f40d\\asm-tree-9.8.jar;C:\\Users\\kosty\\.gradle\\caches\\modules-2\\files-2.1\\org.ow2.asm\\asm\\9.8\\dc19ecb3f7889b7860697215cae99c0f9b6f6b4b\\asm-9.8.jar;C:\\Users\\kosty\\.gradle\\caches\\modules-2\\files-2.1\\net.neoforged\\JarJarFileSystems\\0.4.1\\78f59f89defcd032ed788b151ca6a0d40ace796a\\JarJarFileSystems-0.4.1.jar",
+        "C:\\Users\\MENDI\\.gradle\\caches\\modules-2\\files-2.1\\cpw.mods\\bootstraplauncher\\2.0.2\\1a2d076cbc33b0520cbacd591224427b2a20047d\\bootstraplauncher-2.0.2.jar;C:\\Users\\MENDI\\.gradle\\caches\\modules-2\\files-2.1\\cpw.mods\\securejarhandler\\3.0.8\\c0ef95cecd8699a0449053ac7d9c160748d902cd\\securejarhandler-3.0.8.jar;C:\\Users\\MENDI\\.gradle\\caches\\modules-2\\files-2.1\\org.ow2.asm\\asm-commons\\9.8\\36e4d212970388e5bd2c5180292012502df461bb\\asm-commons-9.8.jar;C:\\Users\\MENDI\\.gradle\\caches\\modules-2\\files-2.1\\org.ow2.asm\\asm-util\\9.8\\395f1c1f035258511f27bc9b2583d76e4b143f59\\asm-util-9.8.jar;C:\\Users\\MENDI\\.gradle\\caches\\modules-2\\files-2.1\\org.ow2.asm\\asm-analysis\\9.8\\b9747a320844b6cb1eacd90d8ecfd260a16c01d3\\asm-analysis-9.8.jar;C:\\Users\\MENDI\\.gradle\\caches\\modules-2\\files-2.1\\org.ow2.asm\\asm-tree\\9.8\\18419ca5b77a2f81097c741e7872e6ab8d2f40d\\asm-tree-9.8.jar;C:\\Users\\MENDI\\.gradle\\caches\\modules-2\\files-2.1\\org.ow2.asm\\asm\\9.8\\dc19ecb3f7889b7860697215cae99c0f9b6f6b4b\\asm-9.8.jar;C:\\Users\\MENDI\\.gradle\\caches\\modules-2\\files-2.1\\net.neoforged\\JarJarFileSystems\\0.4.1\\78f59f89defcd032ed788b151ca6a0d40ace796a\\JarJarFileSystems-0.4.1.jar",
         "--add-modules",
         "ALL-MODULE-PATH",
         "--add-opens",
@@ -268,13 +268,13 @@
         "-Dforge.logging.markers\u003dREGISTRIES",
         "-Dforge.logging.console.level\u003ddebug",
         "-Dneoforge.enabledGameTestNamespaces\u003drussianmoneymod",
-        "-DlegacyClassPath.file\u003dC:\\Users\\kosty\\OneDrive\\Desktop\\my-mods\\FiercyMoney-1.21.1-NeoForge\\.gradle\\configuration\\neoForm\\neoFormJoined1.21.1-20240808.144430\\steps\\writeMinecraftClasspathServer\\classpath.txt",
+        "-DlegacyClassPath.file\u003dC:\\Users\\MENDI\\Desktop\\my-mods\\FiercyMoney-1.21.1-NeoForgeNEW\\build\\neoForm\\neoFormJoined1.21.1-20240808.144430\\steps\\writeMinecraftClasspathServer\\classpath.txt",
         "-DignoreList\u003dmixinextras-neoforge-0.5.3.jar,client-extra,neoforge-",
         "-Djava.net.preferIPv6Addresses\u003dsystem"
       ],
-      "cwd": "${workspaceFolder}\\runs\\server",
+      "cwd": "${workspaceFolder}\\run\\server",
       "env": {
-        "MOD_CLASSES": "FiercyMoney-1.21.1-NeoForge%%C:\\Users\\kosty\\OneDrive\\Desktop\\my-mods\\FiercyMoney-1.21.1-NeoForge\\bin\\main"
+        "MOD_CLASSES": "FiercyMoney-1.21.1-NeoForgeNEW%%C:\\Users\\MENDI\\Desktop\\my-mods\\FiercyMoney-1.21.1-NeoForgeNEW\\bin\\main"
       },
       "shortenCommandLine": "argfile"
     }

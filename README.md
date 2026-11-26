@@ -1,25 +1,39 @@
+# FiercyMoney
 
-Installation information
-=======
+Мод для **Minecraft 1.21.1** на **NeoForge**.
 
-This template repository can be directly cloned to get you started with a new
-mod. Simply create a new repository cloned from this one, by following the
-instructions provided by [GitHub](https://docs.github.com/en/repositories/creating-and-managing-repositories/creating-a-repository-from-a-template).
+## Возможности
 
-Once you have your clone, simply open the repository in the IDE of your choice. The usual recommendation for an IDE is either IntelliJ IDEA or Eclipse.
+- Рублёвая игровая экономика.
+- Банковская система.
+- Полиция и система заключения.
+- Казино и фракции.
+- Дополнительные игровые механики и предметы.
 
-If at any point you are missing libraries in your IDE, or you've run into problems you can
-run `gradlew --refresh-dependencies` to refresh the local cache. `gradlew clean` to reset everything 
-{this does not affect your code} and then start the process again.
+## Требования
 
-Mapping Names:
-============
-By default, the MDK is configured to use the official mapping names from Mojang for methods and fields 
-in the Minecraft codebase. These names are covered by a specific license. All modders should be aware of this
-license. For the latest license text, refer to the mapping file itself, or the reference copy here:
-https://github.com/NeoForged/NeoForm/blob/main/Mojang.md
+- Minecraft 1.21.1.
+- NeoForge 21.1.228.
+- Java 21 для сборки проекта.
 
-Additional Resources: 
-==========
-Community Documentation: https://docs.neoforged.net/  
-NeoForged Discord: https://discord.neoforged.net/
+## Сборка из исходников (Windows)
+
+Открой терминал в корневой папке проекта и выполни:
+
+```bat
+.\gradlew.bat build
+```
+
+Готовый JAR-файл появится в папке `build\libs\`.
+
+Если Gradle Wrapper отсутствует, сначала восстанови файлы `gradle/wrapper/gradle-wrapper.jar` и `gradle/wrapper/gradle-wrapper.properties`.
+
+## Структура проекта
+
+- `src/main/java/` — Java-код мода.
+- `src/main/resources/` — текстуры, модели, локализации и игровые ресурсы.
+- `build.gradle` и `gradle.properties` — настройки сборки.
+
+## Лицензия
+
+В настройках проекта указано `All Rights Reserved`. Публикация исходного кода на GitHub сама по себе не предоставляет разрешение на его копирование, изменение или распространение.
