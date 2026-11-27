@@ -1,938 +1,642 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ru">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Fiercy Money – Вики мода</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
-  <style>
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-    body {
-      font-family: "Inter", sans-serif;
-      background: #0a0c0f;
-      color: #fff;
-      line-height: 1.7;
-      padding: 30px 20px;
-    }
-    .wiki-container {
-      max-width: 1300px;
-      margin: 0 auto;
-      background: rgba(10, 12, 15, 0.9);
-      backdrop-filter: blur(4px);
-      border-radius: 40px;
-      padding: 45px 40px;
-      border: 1px solid rgba(255, 255, 255, 0.06);
-      box-shadow: 0 30px 60px -20px #000;
-    }
-    .wiki-header { text-align: center; margin-bottom: 50px; }
-    .wiki-header h1 {
-      font-size: 3.8rem;
-      font-weight: 800;
-      background: linear-gradient(135deg, #fff, #b0d4ff);
-      -webkit-background-clip: text;
-      background-clip: text;
-      -webkit-text-fill-color: transparent;
-      letter-spacing: -1px;
-    }
-    .wiki-header p {
-      color: rgba(255, 255, 255, 0.6);
-      font-size: 1.3rem;
-      max-width: 750px;
-      margin: 10px auto 0;
-    }
-    .badge-top {
-      display: inline-block;
-      background: rgba(74, 158, 255, 0.12);
-      border: 1px solid rgba(74, 158, 255, 0.25);
-      border-radius: 60px;
-      padding: 6px 22px;
-      font-weight: 600;
-      color: #b0d4ff;
-      font-size: 0.9rem;
-      margin-bottom: 12px;
-      letter-spacing: 1px;
-    }
-    .feature-cards {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 20px;
-      margin: 40px 0 35px;
-    }
-    .feature-card {
-      background: rgba(20, 25, 33, 0.6);
-      backdrop-filter: blur(8px);
-      border: 1px solid rgba(255, 255, 255, 0.05);
-      border-radius: 28px;
-      padding: 25px 20px;
-      text-align: center;
-      transition: 0.3s;
-    }
-    .feature-card:hover {
-      transform: translateY(-6px);
-      border-color: rgba(74, 158, 255, 0.3);
-      box-shadow: 0 15px 30px -10px #1e3f6e;
-    }
-    .feature-card i {
-      font-size: 2.8rem;
-      color: #4a9eff;
-      filter: drop-shadow(0 0 12px rgba(74, 158, 255, 0.4));
-      margin-bottom: 12px;
-    }
-    .feature-card h3 { font-size: 1.4rem; font-weight: 700; margin-bottom: 8px; }
-    .feature-card p { color: rgba(255, 255, 255, 0.6); font-size: 0.95rem; }
-
-    .whatsnew-cards {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 22px;
-      margin: 30px 0 50px;
-    }
-    .whatsnew-card {
-      background: linear-gradient(145deg, rgba(20, 30, 50, 0.7), rgba(10, 15, 25, 0.5));
-      border: 1px solid rgba(255, 215, 0, 0.3);
-      border-radius: 28px;
-      padding: 28px 22px;
-      position: relative;
-      overflow: hidden;
-      transition: 0.3s;
-    }
-    .whatsnew-card:hover {
-      border-color: gold;
-      transform: translateY(-4px);
-      box-shadow: 0 10px 30px -10px rgba(255, 215, 0, 0.2);
-    }
-    .whatsnew-card .badge-new {
-      position: absolute;
-      top: 12px;
-      right: 16px;
-      background: gold;
-      color: #000;
-      font-size: 0.7rem;
-      font-weight: 700;
-      padding: 2px 14px;
-      border-radius: 30px;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-    }
-    .whatsnew-card i {
-      font-size: 2.4rem;
-      color: gold;
-      margin-bottom: 10px;
-      filter: drop-shadow(0 0 10px rgba(255, 215, 0, 0.3));
-    }
-    .whatsnew-card h3 { font-size: 1.5rem; font-weight: 700; margin-bottom: 8px; }
-    .whatsnew-card p { color: rgba(255, 255, 255, 0.7); }
-
-    .accordion-group {
-      margin-bottom: 16px;
-      border-radius: 24px;
-      background: rgba(16, 20, 28, 0.4);
-      backdrop-filter: blur(4px);
-      border: 1px solid rgba(255, 255, 255, 0.04);
-      overflow: hidden;
-      transition: border 0.3s;
-    }
-    .accordion-group:hover { border-color: rgba(74, 158, 255, 0.15); }
-    .accordion-header {
-      padding: 18px 28px;
-      cursor: pointer;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      user-select: none;
-      transition: background 0.2s;
-    }
-    .accordion-header:hover { background: rgba(74, 158, 255, 0.06); }
-    .accordion-header h2 {
-      font-size: 1.5rem;
-      font-weight: 700;
-      margin: 0;
-      display: flex;
-      align-items: center;
-      gap: 14px;
-    }
-    .accordion-header h2 i {
-      color: #4a9eff;
-      width: 2rem;
-      text-align: center;
-      filter: drop-shadow(0 0 6px rgba(74, 158, 255, 0.4));
-    }
-    .accordion-header .arrow {
-      transition: transform 0.35s ease;
-      font-size: 1.2rem;
-      color: rgba(255, 255, 255, 0.3);
-    }
-    .accordion-group.open .accordion-header .arrow { transform: rotate(180deg); }
-    .accordion-body {
-      max-height: 0;
-      overflow: hidden;
-      transition: max-height 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94), padding 0.3s;
-      padding: 0 28px;
-    }
-    .accordion-group.open .accordion-body {
-      max-height: 20000px;
-      padding: 0 28px 30px;
-    }
-
-    .table-wrap {
-      overflow-x: auto;
-      margin: 18px 0 12px;
-      border-radius: 18px;
-      background: rgba(0, 0, 0, 0.25);
-      border: 1px solid rgba(255, 255, 255, 0.04);
-    }
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      min-width: 580px;
-    }
-    th {
-      text-align: left;
-      padding: 14px 18px;
-      background: rgba(74, 158, 255, 0.1);
-      font-weight: 600;
-      color: #b0d4ff;
-      border-bottom: 2px solid #4a9eff;
-      font-size: 0.85rem;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-    }
-    td {
-      padding: 12px 18px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.04);
-      color: rgba(255, 255, 255, 0.9);
-      font-size: 0.95rem;
-    }
-    tr:last-child td { border-bottom: none; }
-    td:first-child {
-      font-family: "Monaco", "Menlo", monospace;
-      color: #7cb3ff;
-      font-weight: 500;
-      white-space: nowrap;
-      font-size: 0.9rem;
-    }
-    td:last-child { color: #a0a8b8; white-space: nowrap; }
-
-    .guide-block {
-      background: rgba(20, 30, 50, 0.3);
-      border-radius: 20px;
-      padding: 22px 26px;
-      margin: 22px 0 14px;
-      border-left: 4px solid #4a9eff;
-    }
-    .guide-block h4 {
-      font-size: 1.2rem;
-      color: #b0d4ff;
-      margin-bottom: 10px;
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-    .guide-block ul { list-style: none; padding: 0; }
-    .guide-block ul li {
-      padding: 6px 0 6px 28px;
-      position: relative;
-      color: rgba(255, 255, 255, 0.85);
-    }
-    .guide-block ul li::before {
-      content: "▸";
-      position: absolute;
-      left: 0;
-      color: #4a9eff;
-      font-weight: 700;
-    }
-
-    .config-block {
-      background: rgba(0, 0, 0, 0.25);
-      border-radius: 18px;
-      padding: 20px 24px;
-      margin: 18px 0 10px;
-      border: 1px solid rgba(255, 255, 255, 0.05);
-    }
-    .config-block .config-item {
-      display: flex;
-      justify-content: space-between;
-      padding: 8px 0;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.04);
-      flex-wrap: wrap;
-      gap: 6px;
-    }
-    .config-block .config-item:last-child { border-bottom: none; }
-    .config-block .config-key {
-      font-family: "Monaco", "Menlo", monospace;
-      color: #7cb3ff;
-      font-size: 0.9rem;
-    }
-    .config-block .config-value { color: #a0a8b8; font-size: 0.9rem; }
-    .config-block .config-desc {
-      color: rgba(255, 255, 255, 0.5);
-      font-size: 0.85rem;
-      width: 100%;
-    }
-
-    .note {
-      background: rgba(74, 158, 255, 0.08);
-      border-left: 4px solid #4a9eff;
-      border-radius: 16px;
-      padding: 16px 22px;
-      margin: 22px 0 12px;
-      color: rgba(255, 255, 255, 0.8);
-    }
-    .note strong { color: #b0d4ff; }
-    .text-muted { color: rgba(255, 255, 255, 0.35); font-size: 0.9rem; }
-    .divider {
-      border: 0;
-      height: 1px;
-      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.06), transparent);
-      margin: 30px 0;
-    }
-
-    .code-block {
-      background: rgba(0, 0, 0, 0.4);
-      border-radius: 12px;
-      padding: 16px 20px;
-      font-family: "Monaco", "Menlo", monospace;
-      font-size: 0.9rem;
-      color: #7cb3ff;
-      margin: 12px 0;
-      border: 1px solid rgba(255, 255, 255, 0.05);
-      overflow-x: auto;
-      white-space: nowrap;
-    }
-
-    @media (max-width: 800px) {
-      .wiki-container { padding: 20px 15px; }
-      .wiki-header h1 { font-size: 2.4rem; }
-      .accordion-header { padding: 14px 18px; }
-      .accordion-header h2 { font-size: 1.2rem; }
-      .accordion-body { padding: 0 18px; }
-      .accordion-group.open .accordion-body { padding: 0 18px 20px; }
-      td, th { padding: 10px 12px; font-size: 0.85rem; }
-      td:first-child { font-size: 0.8rem; }
-      .guide-block { padding: 16px 18px; }
-      .config-block { padding: 14px 16px; }
-      .code-block { font-size: 0.75rem; white-space: normal; }
-    }
-    @media (max-width: 500px) {
-      .whatsnew-cards { grid-template-columns: 1fr; }
-      .feature-cards { grid-template-columns: 1fr; }
-    }
-
-    .fade-in {
-      animation: fadeUp 0.7s ease forwards;
-      opacity: 0;
-    }
-    @keyframes fadeUp {
-      0% { opacity: 0; transform: translateY(20px); }
-      100% { opacity: 1; transform: translateY(0); }
-    }
-
-    .crypto-tag {
-      display: inline-block;
-      background: rgba(255, 215, 0, 0.15);
-      border: 1px solid rgba(255, 215, 0, 0.25);
-      border-radius: 30px;
-      padding: 2px 16px;
-      font-size: 0.8rem;
-      color: #ffd700;
-      margin-right: 6px;
-    }
-    .crypto-tag.fake { background: rgba(255, 100, 100, 0.15); border-color: rgba(255, 100, 100, 0.3); color: #ff6b6b; }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0a0e17">
+<meta name="description" content="FiercyMoney Wiki — подробная документация экономического и RP-мода для Minecraft 1.21.1 NeoForge: банковская система, работы, полиция, тюрьма, налоги, аукцион, гараж, предметы, команды и конфигурация.">
+<title>FiercyMoney Wiki — документация мода</title>
+<style>
+:root{--bg:#090d15;--panel:#101725;--panel2:#131d2d;--line:#243248;--text:#e9f0fa;--muted:#9aa9bd;--dim:#6f7f95;--blue:#69aaff;--blue2:#2e7fe8;--cyan:#6ee7e0;--gold:#e5bc70;--green:#73d7a2;--red:#ff8585;--purple:#b99aff;--shadow:0 18px 60px #0005;--radius:18px;--sidebar:286px}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:92px}body{margin:0;background:radial-gradient(ellipse at 70% -15%,#18304d 0,transparent 36%),var(--bg);color:var(--text);font:15px/1.72 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}a{color:var(--blue);text-decoration:none}a:hover{color:#a7ceff}button,input,select{font:inherit}button{cursor:pointer}::selection{background:#397dc9;color:white}
+.sidebar{position:fixed;inset:0 auto 0 0;width:var(--sidebar);background:#0b111c;border-right:1px solid var(--line);z-index:30;display:flex;flex-direction:column;overflow:hidden}.brand{display:flex;align-items:center;gap:12px;padding:20px 19px 16px;border-bottom:1px solid var(--line)}.brand img{width:48px;height:48px;object-fit:contain;border-radius:13px;background:#172337}.brand strong{display:block;font-size:15px;letter-spacing:.03em}.brand small{color:var(--dim);font-size:11px}.side-search{padding:14px 14px 9px}.searchbox{display:flex;align-items:center;gap:9px;padding:10px 12px;border:1px solid #2a3a53;background:#101a29;border-radius:12px;color:var(--muted)}.searchbox span{font-size:17px}.searchbox input{width:100%;border:0;outline:0;background:transparent;color:var(--text);font-size:13px}.searchbox input::placeholder{color:#72839a}.nav{overflow:auto;padding:5px 10px 18px;scrollbar-width:thin;scrollbar-color:#344760 transparent}.nav-label{padding:13px 10px 5px;color:#65768d;text-transform:uppercase;font-size:10px;font-weight:800;letter-spacing:.13em}.nav a{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:9px;color:#aab8ca;font-size:13px;transition:.18s}.nav a:hover,.nav a.active{background:#18283d;color:#eef6ff}.nav a.active{box-shadow:inset 2px 0 var(--blue)}.nav .ico{width:20px;text-align:center;font-size:15px}.sidebar-foot{margin-top:auto;border-top:1px solid var(--line);padding:13px 18px;color:#687b94;font-size:11px}.sidebar-foot a{color:#91bfff}.mobile-toggle{display:none;position:fixed;top:13px;left:13px;z-index:50;border:1px solid var(--line);border-radius:11px;background:#111b2b;color:white;padding:9px 12px}
+.main{margin-left:var(--sidebar);min-height:100vh}.topbar{height:58px;position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:0 34px;border-bottom:1px solid #223047;background:#0a101bd9;backdrop-filter:blur(16px)}.crumb{color:var(--muted);font-size:12px}.crumb b{color:#d9e7fa;font-weight:600}.toplinks{display:flex;align-items:center;gap:16px;font-size:12px}.toplinks a{color:#a9bad0}.toplinks a:hover{color:white}.content{max-width:1230px;margin:0 auto;padding:35px 36px 80px}.hero{position:relative;overflow:hidden;display:grid;grid-template-columns:1.35fr .65fr;gap:25px;align-items:center;padding:36px 38px;margin-bottom:26px;border:1px solid #2b4566;border-radius:24px;background:linear-gradient(115deg,#152943 0%,#101d30 52%,#13263a 100%);box-shadow:var(--shadow)}.hero:after{content:"₽";position:absolute;right:13%;top:-90px;font-size:360px;line-height:1;font-weight:900;color:#8ab9f3;opacity:.035;pointer-events:none}.eyebrow{display:inline-flex;align-items:center;gap:7px;padding:6px 11px;background:#24436780;border:1px solid #4878af66;border-radius:100px;color:#b9d8ff;font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase}.hero h1{font-size:clamp(34px,4vw,54px);line-height:1.08;letter-spacing:-.045em;margin:18px 0 12px}.hero h1 span{color:#8fc2ff}.hero p{max-width:710px;color:#bdcbe0;font-size:16px;margin:0}.hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}.btn{display:inline-flex;align-items:center;gap:8px;padding:10px 15px;border-radius:10px;border:1px solid #416b9c;background:#347ed1;color:white;font-size:13px;font-weight:750}.btn.secondary{background:#172a42;color:#c7dcf6;border-color:#344e6d}.btn:hover{filter:brightness(1.13);color:white}.hero-logo{position:relative;z-index:1;display:flex;justify-content:center}.hero-logo img{width:min(230px,100%);height:auto;max-height:230px;object-fit:contain;filter:drop-shadow(0 18px 30px #0008);border-radius:18px}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin:0 0 30px}.stat{padding:16px 18px;border:1px solid var(--line);border-radius:15px;background:#101827c9}.stat b{display:block;font-size:22px;line-height:1.2;color:#edf5ff}.stat span{font-size:11px;color:var(--dim);text-transform:uppercase;letter-spacing:.09em}
+.notice{display:flex;gap:12px;padding:15px 17px;border-radius:13px;border:1px solid #5b492d;background:#30261866;color:#dec99e;margin:16px 0}.notice strong{color:#f3d9a1}.notice.info{border-color:#30537b;background:#152a4266;color:#bed8f7}.notice.success{border-color:#286149;background:#122d2366;color:#b6ebcd}.notice.danger{border-color:#683d45;background:#381c2466;color:#ffc2c9}.notice .nicon{font-size:19px;line-height:1.2}
+.section{margin:40px 0 0;scroll-margin-top:82px}.section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;padding-bottom:14px;margin-bottom:19px;border-bottom:1px solid var(--line)}.section-head h2{margin:0;font-size:27px;line-height:1.2;letter-spacing:-.025em}.section-head p{margin:6px 0 0;color:var(--muted);font-size:13px}.kicker{color:var(--blue);font-size:10px;text-transform:uppercase;letter-spacing:.14em;font-weight:850;margin-bottom:6px}.subsection{margin:27px 0}.subsection h3{font-size:19px;margin:0 0 10px;color:#dceaff}.subsection h4{font-size:15px;margin:17px 0 7px;color:#c5d8f1}.lead{font-size:15px;color:#c3cede;max-width:950px}.muted{color:var(--muted)}.small{font-size:12px;color:var(--dim)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}.card{padding:19px;border:1px solid var(--line);border-radius:15px;background:linear-gradient(145deg,#131e2e,#101725)}.card h3,.card h4{margin:0 0 8px}.card p{margin:0;color:#aebdd0;font-size:13px}.card .card-icon{font-size:22px;margin-bottom:8px;display:block}.tag{display:inline-flex;align-items:center;padding:3px 8px;border-radius:7px;background:#1a2e47;color:#a9ceff;font-size:10px;font-weight:800;letter-spacing:.04em}.tag.green{background:#153629;color:#91e2b4}.tag.gold{background:#382d18;color:#f0d08d}.tag.red{background:#3b2028;color:#ffb1b8}.tag.purple{background:#2c2442;color:#cfbaff}
+.table-wrap{overflow:auto;border:1px solid var(--line);border-radius:13px;background:#0e1623;margin:13px 0}.table{width:100%;border-collapse:collapse;min-width:560px;font-size:13px}.table th{padding:11px 13px;background:#18263a;color:#a9cfff;text-align:left;font-size:10px;text-transform:uppercase;letter-spacing:.09em;position:sticky;top:0}.table td{padding:11px 13px;border-top:1px solid #202d40;color:#bac8da;vertical-align:top}.table tr:hover td{background:#14213766}.table code,.inline-code{color:#9bc8ff;background:#152438;padding:2px 6px;border-radius:5px;font:12px ui-monospace,SFMono-Regular,Consolas,monospace;white-space:nowrap}.codebox{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;border:1px solid #263d59;background:#0b1420;border-radius:10px;margin:8px 0}.codebox code{font:13px ui-monospace,SFMono-Regular,Consolas,monospace;color:#9ccaff;overflow-wrap:anywhere}.copy{flex-shrink:0;border:1px solid #344d6d;border-radius:7px;background:#17283d;color:#c8dcf5;padding:5px 9px;font-size:11px}.copy:hover{background:#244366}
+.steps{counter-reset:step;display:grid;gap:10px}.step{position:relative;padding:14px 16px 14px 54px;border:1px solid var(--line);background:#111b2a;border-radius:12px;color:#b9c7d9}.step:before{counter-increment:step;content:counter(step);position:absolute;left:15px;top:14px;width:25px;height:25px;display:grid;place-items:center;border-radius:8px;background:#24558b;color:white;font-weight:800;font-size:12px}.step b{color:#eef5ff}.split{display:grid;grid-template-columns:1fr 1fr;gap:16px}.pill-list{display:flex;flex-wrap:wrap;gap:7px}.pill-list span{padding:5px 9px;border-radius:7px;border:1px solid #293b53;background:#111e2e;color:#aabbd0;font-size:11px}.item-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:10px}.item{padding:13px 11px;text-align:center;background:#111a28;border:1px solid #26354a;border-radius:12px;min-width:0}.item img{width:64px;height:64px;object-fit:contain;image-rendering:pixelated;filter:drop-shadow(0 8px 8px #0008);margin:2px auto 8px;display:block}.item b{display:block;font-size:12px;color:#dce8f8}.item code{display:block;margin-top:4px;color:#7893b2;font:10px ui-monospace,monospace;overflow-wrap:anywhere}.item p{margin:6px 0 0;font-size:11px;color:#8294ab}.gui-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.gui-shot{overflow:hidden;border:1px solid var(--line);border-radius:12px;background:#111b29}.gui-shot img{width:100%;height:160px;object-fit:contain;background:#0a1019;padding:8px}.gui-shot span{display:block;padding:9px 11px;color:#aabbd1;font-size:12px}
+.command-tools{display:flex;gap:9px;flex-wrap:wrap;margin:15px 0}.command-tools input,.command-tools select{background:#111c2c;border:1px solid #2a3a50;border-radius:9px;color:#dce8f6;padding:10px 12px;outline:none}.command-tools input{flex:1;min-width:200px}.command-tools input:focus,.command-tools select:focus{border-color:#599be9}.command-count{font-size:12px;color:var(--dim);align-self:center}.command-row{display:grid;grid-template-columns:minmax(230px,1fr) minmax(180px,1.3fr) 110px;gap:13px;align-items:center;padding:11px 13px;border-top:1px solid #202d40;font-size:12px}.command-row:first-child{border-top:0}.command-row:hover{background:#14213766}.command-name{display:flex;align-items:center;gap:8px;min-width:0}.command-name code{color:#9bcaff;font:12px ui-monospace,monospace;overflow-wrap:anywhere}.command-desc{color:#aebdd0}.command-access{color:#879ab2;font-size:10px;text-align:right}.command-row button{border:0;background:transparent;color:#779ac0;font-size:11px}.command-row button:hover{color:#c6e0ff}.no-results{padding:22px;text-align:center;color:#71849e}
+details{border:1px solid var(--line);border-radius:12px;background:#101a28;margin:10px 0;overflow:hidden}summary{cursor:pointer;padding:13px 16px;color:#d4e4f8;font-weight:700;list-style:none}summary::-webkit-details-marker{display:none}summary:after{content:"＋";float:right;color:#78aeea}details[open] summary:after{content:"−"}details .details-body{padding:0 16px 16px;color:#aebdd0;font-size:13px}.config-row{display:grid;grid-template-columns:230px 130px 1fr;gap:12px;padding:9px 12px;border-top:1px solid #202d40;font-size:12px}.config-row code{color:#9bcaff;font:11px ui-monospace,monospace}.config-row span:nth-child(2){color:#e4c27e}.config-row span:last-child{color:#a7b5c8}
+.footer{margin-top:54px;padding:24px 0;border-top:1px solid var(--line);color:#75869d;font-size:12px}.footer strong{color:#c6d9f1}.backtop{position:fixed;right:22px;bottom:22px;z-index:15;width:42px;height:42px;border-radius:12px;border:1px solid #385777;background:#14253b;color:#d4e8ff;box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:.2s}.backtop.show{opacity:1;pointer-events:auto}.progress{position:fixed;top:0;left:var(--sidebar);height:2px;background:#72b5ff;width:0;z-index:60}.search-results{position:absolute;left:14px;right:14px;top:64px;z-index:70;border:1px solid #344b68;border-radius:12px;background:#101b2a;box-shadow:var(--shadow);max-height:55vh;overflow:auto;display:none}.search-results.show{display:block}.search-result{display:block;padding:10px 12px;border-bottom:1px solid #25354a;color:#cbd9eb;font-size:12px}.search-result small{display:block;color:#8298b5}.search-result:hover{background:#1b2b41;color:white}
+@media(max-width:1050px){:root{--sidebar:250px}.content{padding:28px 24px}.hero{grid-template-columns:1fr .45fr;padding:28px}.grid.three{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:760px){.sidebar{transform:translateX(-100%);transition:transform .25s}.sidebar.open{transform:translateX(0);box-shadow:25px 0 80px #0009}.mobile-toggle{display:block}.main{margin-left:0}.topbar{padding:0 16px 0 62px}.content{padding:20px 14px 60px}.hero{grid-template-columns:1fr;padding:24px 20px}.hero-logo{display:none}.hero h1{font-size:36px}.stats{grid-template-columns:repeat(2,1fr);gap:8px}.stat{padding:12px}.stat b{font-size:19px}.grid,.grid.three,.split{grid-template-columns:1fr}.section-head h2{font-size:23px}.gui-grid{grid-template-columns:repeat(2,1fr)}.command-row{grid-template-columns:1fr;gap:4px}.command-access{text-align:left}.command-tools input{min-width:100%}.progress{left:0}.backtop{right:12px;bottom:12px}}
+@media(max-width:420px){.toplinks{gap:9px;font-size:10px}.gui-grid{grid-template-columns:1fr}.item-grid{grid-template-columns:repeat(2,1fr)}.config-row{grid-template-columns:1fr 80px}.config-row span:last-child{grid-column:1/-1}}
+</style>
 </head>
 <body>
-<div class="wiki-container fade-in">
+<button class="mobile-toggle" id="mobileToggle" aria-label="Открыть меню">☰</button>
+<div class="progress" id="progress"></div>
+<aside class="sidebar" id="sidebar">
+  <div class="brand"><img src="assets/logo.png" alt="Логотип FiercyMoney"><div><strong>FIERCYMONEY</strong><small>WIKI / ДОКУМЕНТАЦИЯ</small></div></div>
+  <div class="side-search"><div class="searchbox"><span>⌕</span><input id="wikiSearch" type="search" placeholder="Найти в wiki…  Ctrl K" autocomplete="off"></div><div class="search-results" id="searchResults"></div></div>
+  <nav class="nav" id="nav">
+    <div class="nav-label">Начало</div>
+    <a href="#overview"><span class="ico">⌂</span>Обзор мода</a>
+    <a href="#installation"><span class="ico">⬇</span>Установка</a>
+    <div class="nav-label">Игровые системы</div>
+    <a href="#money"><span class="ico">₽</span>Наличные и кошелёк</a>
+    <a href="#bank"><span class="ico">▣</span>Банк и карты</a>
+    <a href="#phone"><span class="ico">▯</span>Телефон</a>
+    <a href="#jobs"><span class="ico">⚒</span>Работы и заработок</a>
+    <a href="#factions"><span class="ico">⚑</span>Фракции и зарплаты</a>
+    <a href="#police"><span class="ico">✦</span>Полиция и розыск</a>
+    <a href="#restraints"><span class="ico">⛓</span>Наручники и обыск</a>
+    <a href="#bandits"><span class="ico">◈</span>Бандиты и плен</a>
+    <a href="#jail"><span class="ico">▤</span>Тюрьма и побег</a>
+    <a href="#tax"><span class="ico">▧</span>ФНС и налоги</a>
+    <a href="#plots"><span class="ico">⌂</span>Участки и земля</a>
+    <a href="#market"><span class="ico">▤</span>Аукцион</a>
+    <a href="#garage"><span class="ico">▰</span>Гараж и транспорт</a>
+    <a href="#casino"><span class="ico">🎲</span>Казино и лотерея</a>
+    <a href="#passport"><span class="ico">▣</span>Паспорт и документы</a>
+    <a href="#notifications"><span class="ico">◉</span>Уведомления</a>
+    <div class="nav-label">Справочники</div>
+    <a href="#items"><span class="ico">▦</span>Каталог предметов</a>
+    <a href="#blocks"><span class="ico">▩</span>Каталог блоков</a>
+    <a href="#commands"><span class="ico">⌘</span>Все команды</a>
+    <a href="#config"><span class="ico">⚙</span>Конфигурация</a>
+    <a href="#technical"><span class="ico">⌗</span>Техническая информация</a>
+  </nav>
+  <div class="sidebar-foot">Документация по коду репозитория<br><a href="https://github.com/MENDI213/FiercyMoney" target="_blank" rel="noopener">GitHub: MENDI213/FiercyMoney ↗</a></div>
+</aside>
+<div class="main">
+  <div class="topbar"><div class="crumb">Документация <span> / </span> <b>FiercyMoney Wiki</b></div><div class="toplinks"><a href="https://github.com/MENDI213/FiercyMoney" target="_blank" rel="noopener">Исходный код ↗</a><a href="#commands">Команды</a></div></div>
+  <main class="content">
+    <header class="hero" id="overview">
+      <div>
+        <div class="eyebrow">Minecraft 1.21.1 · NeoForge</div>
+        <h1>Fiercy<span>Money</span><br>Wiki</h1>
+        <p>Подробная энциклопедия экономического и RP-мода: деньги, банковские счета, профессии, полиция, криминал, налоги, аукцион, транспорт, документы и административные инструменты.</p>
+        <div class="hero-actions"><a class="btn" href="#installation">Начать знакомство →</a><a class="btn secondary" href="#commands">Открыть справочник команд</a></div>
+      </div>
+      <div class="hero-logo"><img src="assets/logo.png" alt="FiercyMoney"></div>
+    </header>
+    <div class="stats">
+      <div class="stat"><b>1.21.1</b><span>Версия Minecraft</span></div>
+      <div class="stat"><b>NeoForge</b><span>Загрузчик модов</span></div>
+      <div class="stat"><b>Java 21</b><span>Среда выполнения</span></div>
+      <div class="stat"><b>1.0.0</b><span>Версия проекта в репозитории</span></div>
+    </div>
+    <div class="notice info"><span class="nicon">ⓘ</span><div><strong>Как читать эту wiki.</strong> Документация разделяет реально подключённые функции, настройки по умолчанию и системы, которые присутствуют в исходниках, но сейчас отключены. Там, где поведение зависит от конфигурации сервера, это отдельно отмечено.</div></div>
 
-  <!-- ШАПКА -->
-  <div class="wiki-header">
-    <div class="badge-top"><i class="fas fa-book-open"></i> Документация мода</div>
-    <h1><i class="fas fa-coins" style="color: #4a9eff; -webkit-text-fill-color: #4a9eff;"></i> Fiercy Money Wiki</h1>
-    <p>Полное руководство по экономическому моду для Minecraft 1.21.1 (NeoForge)</p>
+<section class="section" id="installation">
+  <div class="section-head"><div><div class="kicker">01 / Getting started</div><h2>Установка и первый запуск</h2><p>Что требуется игроку и администратору сервера.</p></div><span class="tag">Для игроков и админов</span></div>
+  <p class="lead">FiercyMoney — серверный мод с синхронизацией игровых данных. Для полноценной работы экономических и RP-механик мод должен быть установлен на сервере. Игрок подключается к серверу с совместимой сборкой Minecraft и NeoForge.</p>
+  <div class="grid">
+    <div class="card"><span class="card-icon">🧩</span><h3>Требования</h3><p>Minecraft <b>1.21.1</b>, NeoForge <b>21.1.228</b> (параметр проекта), Java <b>21</b>. На клиенте и сервере должна совпадать версия мода и загрузчика.</p></div>
+    <div class="card"><span class="card-icon">🖥</span><h3>Серверная установка</h3><p>Поместите JAR-файл мода в папку <code class="inline-code">mods</code> сервера NeoForge. Запустите сервер и проверьте лог загрузки FiercyMoney. Серверный конфиг создаётся в папке <code class="inline-code">config</code>.</p></div>
   </div>
+  <div class="subsection"><h3>Порядок установки</h3><div class="steps">
+    <div class="step"><b>Установите Minecraft 1.21.1 и NeoForge.</b> Используйте именно версию загрузчика, под которую собран JAR.</div>
+    <div class="step"><b>Добавьте мод.</b> Скопируйте JAR FiercyMoney в <code class="inline-code">mods</code>. Для одиночной игры мод устанавливается в клиентскую сборку; для сервера — на сервер.</div>
+    <div class="step"><b>Запустите сервер один раз.</b> NeoForge создаст конфигурационный файл <code class="inline-code">config/FiercyMoney-Config.toml</code>.</div>
+    <div class="step"><b>Настройте экономику.</b> Остановите сервер, измените нужные параметры TOML, запустите снова. Для параметров, поддерживающих перезагрузку в игре, используйте <code class="inline-code">/rmreload</code>.</div>
+    <div class="step"><b>Проверьте команды и предметы.</b> Откройте справочник ниже; административные команды обычно требуют уровень прав оператора.</div>
+  </div></div>
+  <div class="notice"><span class="nicon">⚠</span><div><strong>Резервная копия.</strong> Перед обновлением мода или изменением экономики сделайте резервную копию мира. Счета, фракции, участки и другие данные сохраняются в данных мира и могут быть чувствительны к несовместимым обновлениям.</div></div>
+</section>
 
-  <!-- ===== 3 КАРТОЧКИ ОСОБЕННОСТЕЙ ===== -->
-  <div class="feature-cards">
-    <div class="feature-card">
-      <i class="fas fa-money-bill-wave"></i>
-      <h3>💎 Живая экономика</h3>
-      <p>Купюры 50–5000₽, монеты, банковские счета, карты, банкоматы и оффлайн-переводы.</p>
-    </div>
-    <div class="feature-card">
-      <i class="fas fa-briefcase"></i>
-      <h3>👷 5+ профессий</h3>
-      <p>Грузчик, шахтёр, таксист, фермер, дальнобойщик – прокачка и повышение зарплаты.</p>
-    </div>
-    <div class="feature-card">
-      <i class="fas fa-gavel"></i>
-      <h3>⚖️ Полная система правопорядка</h3>
-      <p>Полиция с рангами, наручники, розыск (звёзды), тюрьма, побеги, отмычки и ФНС.</p>
-    </div>
+<section class="section" id="money">
+  <div class="section-head"><div><div class="kicker">02 / Currency</div><h2>Наличные, купюры и кошелёк</h2><p>Физические деньги в инвентаре и отдельное хранилище купюр.</p></div></div>
+  <p class="lead">В моде используются предметы-купюры. Наличные отличаются от банковского баланса: они лежат в инвентаре и могут использоваться системами, которые принимают физические деньги. Баланс банка хранится отдельно.</p>
+  <div class="grid three">
+    <div class="card"><span class="card-icon">💵</span><h3>Номиналы</h3><p>50 ₽, 100 ₽, 200 ₽, 500 ₽, 1 000 ₽ и 5 000 ₽. Каждый номинал зарегистрирован отдельным предметом.</p></div>
+    <div class="card"><span class="card-icon">👛</span><h3>Кошелёк</h3><p>Предмет <code class="inline-code">russianmoneymod:wallet</code>. ПКМ открывает интерфейс отдельного хранилища; кошелёк хранит содержимое в данных предмета.</p></div>
+    <div class="card"><span class="card-icon">🔢</span><h3>Проверка наличных</h3><p>Команда <code class="inline-code">/money</code> показывает сумму физических денег в инвентаре игрока.</p></div>
   </div>
+  <div class="subsection"><h3>Как открыть кошелёк</h3><div class="steps"><div class="step">Получите предмет <code class="inline-code">wallet</code> — через креативную вкладку мода или команду выдачи предмета.</div><div class="step">Возьмите кошелёк в руку и нажмите ПКМ.</div><div class="step">Перемещайте купюры в слоты интерфейса. Кошелёк ограничивает содержимое типами денежных предметов; обычные блоки и инструменты не предназначены для хранения внутри.</div></div></div>
+  <div class="table-wrap"><table class="table"><thead><tr><th>Название</th><th>Registry ID</th><th>Номинал</th><th>Макс. стак</th></tr></thead><tbody>
+  <tr><td>Купюра 50 рублей</td><td><code>russianmoneymod:50_rubliei</code></td><td>50 ₽</td><td>64</td></tr>
+  <tr><td>Купюра 100 рублей</td><td><code>russianmoneymod:100_rubliei</code></td><td>100 ₽</td><td>64</td></tr>
+  <tr><td>Купюра 200 рублей</td><td><code>russianmoneymod:200_rubliei</code></td><td>200 ₽</td><td>64</td></tr>
+  <tr><td>Купюра 500 рублей</td><td><code>russianmoneymod:500_rubliei</code></td><td>500 ₽</td><td>64</td></tr>
+  <tr><td>Купюра 1 000 рублей</td><td><code>russianmoneymod:1000_rubliei</code></td><td>1 000 ₽</td><td>64</td></tr>
+  <tr><td>Купюра 5 000 рублей</td><td><code>russianmoneymod:5000_rubliei</code></td><td>5 000 ₽</td><td>64</td></tr>
+  </tbody></table></div>
+  <div class="notice info"><span class="nicon">ⓘ</span><div><strong>Важно различать.</strong> <code>/money</code> относится к наличным. Для банковского баланса используйте <code>/bank balance</code>. Перевод на банковский счёт не равен передаче предметов-купюр.</div></div>
+</section>
 
-  <!-- ===== 3 КАРТОЧКИ НОВОВВЕДЕНИЙ (ЧТО НОВОГО) ===== -->
-  <div class="whatsnew-cards">
-    <div class="whatsnew-card">
-      <span class="badge-new">Новое</span>
-      <i class="fas fa-handcuffs"></i>
-      <h3>🔓 Криминальная отмычка</h3>
-      <p>Теперь можно взламывать наручники у игроков! Таймер 15 сек, шанс 75%. Отмычка выдаётся отдельно.</p>
-    </div>
-    <div class="whatsnew-card">
-      <span class="badge-new">Новое</span>
-      <i class="fas fa-users"></i>
-      <h3>🪢 Бандитская верёвка</h3>
-      <p>Бандиты могут связывать игроков верёвкой и вести их за собой. Освобождение через 3 сек неподвижности.</p>
-    </div>
-    <div class="whatsnew-card">
-      <span class="badge-new">Новое</span>
-      <i class="fas fa-taxi"></i>
-      <h3>🚕 Работа таксистом</h3>
-      <p>Полностью переработанная механика: езди по точкам маршрута на своей машине, зарабатывай деньги.</p>
-    </div>
+<section class="section" id="bank">
+  <div class="section-head"><div><div class="kicker">03 / Banking</div><h2>Банковская система</h2><p>Счета, переводы, банковские карты, банкомат и офшорный счёт.</p></div></div>
+  <p class="lead">Банк хранит баланс игрока независимо от предметов-купюр. У каждого счёта есть владелец, номер и данные ограничений. Переводы поддерживают отложенное зачисление офлайн-получателю.</p>
+  <div class="subsection"><h3>Создание и использование счёта</h3><div class="steps"><div class="step">Создайте счёт командой <code class="inline-code">/createaccount</code> или через банковское приложение телефона, если аккаунт ещё не создан.</div><div class="step">Проверьте баланс командой <code class="inline-code">/bank balance</code>, подробности — <code class="inline-code">/bank info</code>.</div><div class="step">Для перевода используйте <code class="inline-code">/bank transfer игрок сумма</code>. Сумма должна быть положительной и не превышать 1 000 000 ₽ за одну операцию.</div><div class="step">Для внесения и снятия наличных используйте блок банкомата и банковскую карту.</div></div></div>
+  <div class="subsection"><h3>Банковские карты</h3><div class="table-wrap"><table class="table"><thead><tr><th>Тип</th><th>Registry ID</th><th>Лимит снятия</th><th>Окно лимита</th><th>Комиссия офшора</th><th>Цена в телефоне</th></tr></thead><tbody>
+  <tr><td>Стандартная</td><td><code>bank_card_standart</code></td><td>50 000 ₽</td><td>3 часа</td><td>10%</td><td>0 ₽</td></tr>
+  <tr><td>Золотая</td><td><code>bank_card_gold</code></td><td>300 000 ₽</td><td>3 часа</td><td>7%</td><td>5 000 ₽</td></tr>
+  <tr><td>Платиновая</td><td><code>bank_card_platinum</code></td><td>1 000 000 ₽</td><td>3 часа</td><td>5%</td><td>15 000 ₽</td></tr>
+  </tbody></table></div><p class="small">В конфигурации названия типов записаны как Standart, Gold и Platinum. Registry ID стандартной карты использует написание <code>standart</code>.</p></div>
+  <div class="subsection"><h3>Банкомат (ATM)</h3><div class="grid">
+    <div class="card"><h3>Внесение</h3><p>Вставьте карту в GUI банкомата и используйте операцию пополнения. Сумма снимается из физических купюр игрока и зачисляется на банковский счёт.</p></div>
+    <div class="card"><h3>Снятие</h3><p>Выберите вывод и сумму. Банк проверяет доступный баланс и лимит карты; результат выдаётся предметами-купюрами в инвентарь или через предусмотренную GUI-логику.</p></div>
+  </div><div class="notice"><span class="nicon">⚠</span><div><strong>Лимит карты.</strong> Уточняйте доступный остаток лимита перед крупным снятием. Ограничение относится к интервалу в три часа, а не к единовременному остатку на счёте.</div></div></div>
+  <div class="subsection"><h3>Текстуры интерфейса банкомата</h3><div class="gui-grid"><div class="gui-shot"><img src="assets/gui/atm_gui.png" alt="Основной фон банкомата"><span>Основной экран банкомата · atm_gui.png</span></div><div class="gui-shot"><img src="assets/gui/gui_deposit.png" alt="Экран внесения"><span>Внесение наличных · gui_deposit.png</span></div><div class="gui-shot"><img src="assets/gui/gui_payout.png" alt="Экран снятия"><span>Снятие наличных · gui_payout.png</span></div></div></div>
+  <div class="subsection"><h3>Заморозка счёта</h3><p>Администратор может заморозить счёт на срок от 1 до 720 часов, указав причину. Разморозка выполняется отдельно. Во время блокировки обычные банковские операции ограничены. В коде предусмотрено отдельное списание налогов с замороженного счёта — это не означает, что игроку разрешены обычные переводы.</p><div class="codebox"><code>/bank freeze &lt;игрок&gt; &lt;часы&gt; &lt;причина&gt;</code><button class="copy">Копировать</button></div><div class="codebox"><code>/bank unfreeze &lt;игрок&gt;</code><button class="copy">Копировать</button></div></div>
+  <div class="subsection"><h3>Офшорный счёт</h3><p>Офшор — отдельный баланс с операциями пополнения и вывода. Создание счёта через приложение телефона стоит 20 000 ₽ (значение UI). Комиссия операции зависит от типа банковской карты: стандартная 10%, золотая 7%, платиновая 5%.</p><div class="pill-list"><span><code>/offshore balance</code> — баланс</span><span><code>/offshore deposit &lt;сумма&gt;</code> — внести</span><span><code>/offshore withdraw &lt;сумма&gt;</code> — вывести</span></div></div>
+</section>
+
+<section class="section" id="phone">
+  <div class="section-head"><div><div class="kicker">04 / Smartphone</div><h2>Телефон и приложения</h2><p>Игровой интерфейс для банковских и сервисных функций.</p></div></div>
+  <div class="split"><div><p class="lead">Предмет <code class="inline-code">russianmoneymod:phone</code> открывает экран телефона. Главный экран содержит ярлыки приложений; переходы по части приложений открывают отдельные GUI мода. В зависимости от активной реализации некоторые ярлыки могут быть недоступны.</p><div class="steps"><div class="step">Возьмите телефон в руку.</div><div class="step">Нажмите ПКМ, чтобы открыть меню.</div><div class="step">Выберите приложение. Для возврата используйте встроенную кнопку назад; для выхода — закрытие экрана (обычно Esc).</div></div></div><div class="card"><h3>Доступные разделы интерфейса</h3><div class="pill-list"><span>Банк</span><span>Офшор</span><span>Маркетплейс</span><span>Налоги</span><span>Настройки</span><span class="tag red">Крипта отключена</span></div><p style="margin-top:12px">Список отражает код текущей версии; наличие ярлыка не гарантирует активность соответствующей подсистемы.</p></div></div>
+  <div class="subsection"><h3>Фон интерфейса телефона</h3><div class="gui-grid"><div class="gui-shot"><img src="assets/gui/phone_bg.png" alt="Текстура телефона"><span>Телефон · phone_bg.png</span></div><div class="gui-shot"><img src="assets/gui/market_bg.png" alt="Текстура приложения маркета"><span>Маркетплейс · market_bg.png</span></div><div class="gui-shot"><img src="assets/gui/search_inventory.png" alt="Фон GUI обыска"><span>Интерфейс обыска · search_inventory.png</span></div></div></div>
+  <div class="subsection"><h3>Банк в телефоне</h3><p>Банковское приложение предназначено для просмотра баланса, открытия счёта, перевода средств и покупки банковских карт. Для доступа к операциям требуется подходящий банковский счёт и достаточный баланс.</p></div>
+  <div class="subsection"><h3>Офшор в телефоне</h3><p>Отображает офшорный счёт, позволяет внести или вывести сумму. Первоначальное создание счёта стоит 20 000 ₽. Комиссия зависит от карты, подключённой к банковскому аккаунту.</p></div>
+  <div class="subsection"><h3>Налоги в телефоне</h3><p>Показывает начисленные налоги и их состояние; предусмотрена оплата отдельного налога и массовая оплата. Налоговая оплата является отдельной банковской операцией и в коде может выполняться даже при замороженном счёте.</p></div>
+  <div class="subsection"><h3>Маркетплейс в телефоне</h3><p>Открывает GUI аукциона, где можно просматривать доступные лоты и совершать покупки. Выставление и управление собственными лотами также доступны командами <code class="inline-code">/ah</code>.</p></div>
+  <div class="notice danger"><span class="nicon">!</span><div><strong>Криптовалютное приложение сейчас неактивно.</strong> Переход на экран криптовалюты отключён в телефонном GUI; команда регистрации криптосистемы не вызывается, а список валют очищается при старте сервера. Старые описания сайта, обещающие работающую торговлю криптовалютой, не соответствуют текущему коду.</div></div>
+</section>
+
+<section class="section" id="jobs">
+  <div class="section-head"><div><div class="kicker">05 / Jobs</div><h2>Работы и способы заработка</h2><p>Профессии, точки взаимодействия, уровни и награды.</p></div></div>
+  <p class="lead">В моде есть несколько игровых профессий с NPC, маршрутами, рабочими зонами и выдачей наград. Администратор настраивает стартовые сущности и рабочие точки. Точные значения выплат можно менять конфигурацией, если параметр поддерживается кодом соответствующей системы.</p>
+  <div class="grid">
+    <div class="card"><span class="card-icon">📦</span><h3>Грузчик</h3><p>Работа через NPC-бригадира, точки старта и финиша и предмет груза <code>cargo_box</code>. Выполнение заданий развивает уровень, а уровень влияет на доступные возможности. В конфиге по умолчанию требования к повышению: 150 и 300 единиц прогресса; награды уровней: 250 / 300 / 400 ₽; максимальный уровень этой ветки — 3.</p><div class="pill-list" style="margin-top:10px"><span>/spawnloader</span><span>/loaderinfo</span><span>/loaderconfig</span></div></div>
+    <div class="card"><span class="card-icon">⛏</span><h3>Шахтёр</h3><p>Игрок работает у специальных точек добычи железа, золота и алмазов. Полученные предметы <code>mined_iron</code>, <code>mined_gold</code> и <code>mined_diamond</code> можно сдать командой <code>/sell</code> во время активной смены. Цена по умолчанию: 50 / 150 / 500 ₽.</p><div class="pill-list" style="margin-top:10px"><span>/spawnminer</span><span>/sell</span></div></div>
+    <div class="card"><span class="card-icon">🚕</span><h3>Таксист</h3><p>Маршрут состоит из именованных точек. Администратор создаёт маршрут и добавляет точки в текущей позиции; игрок берёт маршрут, следует по точкам и завершает поездку. По умолчанию награда — 100 ₽ за точку.</p><div class="pill-list" style="margin-top:10px"><span>/taxiroute</span><span>/taxiaddpoint</span><span>/taxitake</span><span>/taxiend</span></div></div>
+    <div class="card"><span class="card-icon">🌾</span><h3>Фермер</h3><p>Рабочий цикл связан с точками урожая и мельницы. Администратор задаёт эти точки; игрок запускает и отменяет работу через команды. Награда по умолчанию — 10 ₽ за урожай, время сбора — 15 секунд.</p><div class="pill-list" style="margin-top:10px"><span>/farmaddcrop</span><span>/farmaddmill</span><span>/farmstart</span></div></div>
+    <div class="card"><span class="card-icon">🚚</span><h3>Перевозчик</h3><p>Дополнительная ветка грузовой работы использует зону загрузки и точки доставки. В конфиге по умолчанию требуются транспортное средство, загрузка/выгрузка занимают по 60 секунд, базовая награда — 1 000 ₽, время возвращения к транспорту — 120 секунд.</p><div class="pill-list" style="margin-top:10px"><span>/setloadzone</span><span>/setdeliverypoint</span><span>/loadertake</span></div></div>
+    <div class="card"><span class="card-icon">📈</span><h3>Система уровней</h3><p>Система грузчика и перевозчика использует общий прогресс. Для команды <code>/loadertake</code> в коде указан порог 3-го уровня. Администратор может корректировать уровень игрока и сбрасывать его таймер.</p><div class="pill-list" style="margin-top:10px"><span>/loaderlevel</span><span>/loadercd</span><span>/loadercancel</span></div></div>
   </div>
+  <div class="subsection"><h3>Шахтёр: цены и восстановление точек</h3><div class="table-wrap"><table class="table"><thead><tr><th>Ресурс</th><th>Цена по умолчанию</th><th>Восстановление точки</th><th>Предмет</th></tr></thead><tbody><tr><td>Железо</td><td>50 ₽</td><td>180 сек</td><td><code>mined_iron</code></td></tr><tr><td>Золото</td><td>150 ₽</td><td>360 сек</td><td><code>mined_gold</code></td></tr><tr><td>Алмаз</td><td>500 ₽</td><td>720 сек</td><td><code>mined_diamond</code></td></tr></tbody></table></div></div>
+  <div class="subsection"><h3>Такси: настройка маршрута</h3><div class="codebox"><code>/taxiroute &lt;название&gt;</code><button class="copy">Копировать</button></div><div class="codebox"><code>/taxiaddpoint &lt;маршрут&gt; &lt;название_точки&gt;</code><button class="copy">Копировать</button></div><div class="codebox"><code>/taxiremovepoint &lt;маршрут&gt; &lt;индекс&gt;</code><button class="copy">Копировать</button></div><p class="small">Дополнительно: <code>/taxiroutes</code> показывает маршруты, <code>/taxideleteroute &lt;название&gt;</code> удаляет маршрут. Игрок использует <code>/taxitake</code>, <code>/taxiend</code> или <code>/taxicancel</code>.</p></div>
+</section>
 
-  <!-- ========================================================== -->
-  <!-- 1. ТЕЛЕФОН -->
-  <div class="accordion-group open">
-    <div class="accordion-header" onclick="toggleAccordion(this)">
-      <h2><i class="fas fa-mobile-alt"></i> Телефон</h2>
-      <span class="arrow"><i class="fas fa-chevron-down"></i></span>
-    </div>
-    <div class="accordion-body">
-
-      <div class="guide-block">
-        <h4><i class="fas fa-play"></i> Как пользоваться телефоном?</h4>
-        <ul>
-          <li><strong>Получение:</strong> <code>/give &lt;игрок&gt; russianmoneymod:phone</code> (или из креативной вкладки).</li>
-          <li><strong>Открытие:</strong> ПКМ по телефону в руке – открывается телефон в правом нижнем углу экрана.</li>
-          <li><strong>Главный экран:</strong> содержит иконки приложений: Банк, Офшор, Криптовалюта, Маркетплейс, Налоги, Настройки.</li>
-          <li><strong>Навигация:</strong> нажми на иконку приложения – оно откроется. Кнопка "Назад" возвращает на главный экран.</li>
-          <li><strong>Закрытие:</strong> ESC или клик вне телефона.</li>
-        </ul>
-      </div>
-
-      <h3 style="color: #4a9eff; margin: 20px 0 10px;"><i class="fas fa-university"></i> Банковское приложение</h3>
-      <div class="guide-block">
-        <ul>
-          <li><strong>Создание счета:</strong> если у вас нет банковского счета, в приложении будет кнопка "Создать счет".</li>
-          <li><strong>Информация о карте:</strong> показывает тип карты (Обычная, Золотая, Платиновая), лимит снятия и комиссию офшора.</li>
-          <li><strong>Баланс:</strong> показывает текущий баланс на счету.</li>
-          <li><strong>Перевод:</strong> введите сумму и ник игрока, нажмите "Перевести".</li>
-          <li><strong>Покупка карт:</strong> Обычная (0₽), Золотая (5000₽), Платиновая (15000₽).</li>
-        </ul>
-      </div>
-
-      <h3 style="color: #4a9eff; margin: 20px 0 10px;"><i class="fas fa-file-invoice"></i> Налоговое приложение</h3>
-      <div class="guide-block">
-        <ul>
-          <li><strong>Просмотр налогов:</strong> список всех активных налогов с суммами и статусом (оплачен/не оплачен).</li>
-          <li><strong>Оплата:</strong> кнопка "Оплатить" напротив каждого налога.</li>
-          <li><strong>Оплата всех:</strong> кнопка "Оплатить все" – оплачивает все налоги разом.</li>
-          <li><strong>Баланс:</strong> показывает текущий банковский баланс для удобства оплаты.</li>
-        </ul>
-      </div>
-
-      <h3 style="color: #4a9eff; margin: 20px 0 10px;"><i class="fas fa-coins"></i> Офшорное приложение</h3>
-      <div class="guide-block">
-        <ul>
-          <li><strong>Создание счета:</strong> кнопка "Создать счет" за 20 000₽.</li>
-          <li><strong>Баланс:</strong> показывает текущий офшорный баланс.</li>
-          <li><strong>Пополнение:</strong> введите сумму и нажмите "Пополнить".</li>
-          <li><strong>Вывод:</strong> введите сумму и нажмите "Вывести".</li>
-          <li><strong>Комиссия:</strong> зависит от типа карты (5–10%).</li>
-        </ul>
-      </div>
-
-      <h3 style="color: #4a9eff; margin: 20px 0 10px;"><i class="fas fa-chart-line"></i> Криптовалютное приложение</h3>
-      <div class="guide-block">
-        <ul>
-          <li><strong>Просмотр:</strong> список всех доступных криптовалют с ценами, изменениями и вашим количеством.</li>
-          <li><strong>Покупка:</strong> введите название валюты и сумму, нажмите "Купить".</li>
-          <li><strong>Продажа:</strong> введите название валюты и сумму, нажмите "Продать".</li>
-          <li><strong>Обновление:</strong> кнопка "Обновить" синхронизирует данные с сервером.</li>
-          <li><strong>Портфель:</strong> общая стоимость всех ваших криптовалют.</li>
-        </ul>
-      </div>
-    </div>
+<section class="section" id="factions">
+  <div class="section-head"><div><div class="kicker">06 / Factions</div><h2>Фракции и зарплаты</h2><p>Организации игроков с приглашениями и периодическими выплатами.</p></div></div>
+  <p class="lead">Фракция — игровая организация с названием и назначенной зарплатой. Администратор управляет списком фракций и составом; игрок принимает приглашение и может выйти самостоятельно. Выплаты поступают на банковский счёт.</p>
+  <div class="grid">
+    <div class="card"><h3>Для игрока</h3><div class="codebox"><code>/f join &lt;фракция&gt;</code><button class="copy">Копировать</button></div><div class="codebox"><code>/f leave</code><button class="copy">Копировать</button></div><div class="codebox"><code>/f my</code><button class="copy">Копировать</button></div><p>Просмотр своей фракции, вступление после приглашения и выход.</p></div>
+    <div class="card"><h3>Для администратора</h3><div class="codebox"><code>/faction create &lt;название&gt; &lt;зарплата&gt;</code><button class="copy">Копировать</button></div><div class="codebox"><code>/faction invite &lt;игрок&gt; &lt;фракция&gt;</code><button class="copy">Копировать</button></div><div class="codebox"><code>/faction paysalaries</code><button class="copy">Копировать</button></div><p>Создание и удаление фракций, приглашения, исключение игроков, изменение зарплаты и запуск выплаты.</p></div>
   </div>
+  <div class="subsection"><h3>Ограничения по умолчанию</h3><div class="table-wrap"><table class="table"><thead><tr><th>Настройка</th><th>Значение</th></tr></thead><tbody><tr><td>Минимальная длина названия</td><td>3 символа</td></tr><tr><td>Максимальная длина названия</td><td>20 символов</td></tr><tr><td>Минимальная зарплата</td><td>1 000 ₽</td></tr><tr><td>Максимальная зарплата</td><td>100 000 ₽</td></tr><tr><td>Интервал выплат</td><td>60 минут</td></tr><tr><td>Блокируемые фрагменты названий</td><td><code>admin</code>, <code>moder</code>, <code>op</code>, <code>server</code>, <code>owner</code> и некоторые нецензурные слова</td></tr></tbody></table></div></div>
+  <div class="notice info"><span class="nicon">ⓘ</span><div>Команда <code>/faction paysalaries</code> запускает выплату вручную. Периодическое начисление зависит от настроенного интервала зарплат.</div></div>
+</section>
 
-  <!-- ========================================================== -->
-  <!-- 2. БАНКОВСКАЯ СИСТЕМА -->
-  <div class="accordion-group">
-    <div class="accordion-header" onclick="toggleAccordion(this)">
-      <h2><i class="fas fa-university"></i> Банковская система</h2>
-      <span class="arrow"><i class="fas fa-chevron-down"></i></span>
-    </div>
-    <div class="accordion-body">
-
-      <div class="guide-block">
-        <h4><i class="fas fa-play"></i> Как начать пользоваться банком?</h4>
-        <ul>
-          <li><strong>Создай счёт:</strong> <code>/createaccount</code> – это создаст твой банковский счёт.</li>
-          <li><strong>Получи карту:</strong> обратись к администратору или используй <code>/issuecard</code> (если ты админ).</li>
-          <li><strong>Проверь баланс:</strong> <code>/bank balance</code> – покажет деньги на счету.</li>
-          <li><strong>Внеси/сними деньги:</strong> используй банкомат (ATM) – поставь блок и нажми ПКМ.</li>
-          <li><strong>Переводы:</strong> <code>/bank transfer &lt;игрок&gt; &lt;сумма&gt;</code> – переводит деньги даже оффлайн-игроку!</li>
-        </ul>
-      </div>
-
-      <div class="table-wrap">
-        <table>
-          <thead><tr><th>Команда</th><th>Описание</th><th>Доступ</th></tr></thead>
-          <tbody>
-            <tr><td>/money</td><td>Показать наличные в инвентаре</td><td>Все игроки</td></tr>
-            <tr><td>/bank balance</td><td>Баланс на банковском счету</td><td>Все игроки</td></tr>
-            <tr><td>/bank balanceof &lt;игрок&gt;</td><td>Баланс другого игрока (онлайн/оффлайн)</td><td>Все игроки</td></tr>
-            <tr><td>/bank transfer &lt;игрок&gt; &lt;сумма&gt;</td><td>Перевод на счёт другого игрока</td><td>Все игроки</td></tr>
-            <tr><td>/bank info</td><td>Детальная информация о своём счету</td><td>Все игроки</td></tr>
-            <tr><td>/bank top [лимит]</td><td>Топ богачей (по умолчанию 10)</td><td>Все игроки</td></tr>
-            <tr><td>/createaccount</td><td>Создать банковский счёт</td><td>Все игроки</td></tr>
-            <tr><td>/issuecard [игрок]</td><td>Выдать банковскую карту</td><td>Администратор</td></tr>
-            <tr><td>/setbalance &lt;игрок&gt; &lt;сумма&gt;</td><td>Установить баланс оффлайн-игроку</td><td>Администратор</td></tr>
-            <tr><td>/bank freeze &lt;игрок&gt; &lt;часы&gt; &lt;причина&gt;</td><td>Заморозить счёт игрока</td><td>Администратор</td></tr>
-            <tr><td>/bank unfreeze &lt;игрок&gt;</td><td>Разморозить счёт игрока</td><td>Администратор</td></tr>
-            <tr><td>/bank take &lt;игрок&gt; &lt;сумма&gt;</td><td>Списать деньги со счёта (административное изъятие)</td><td>Администратор</td></tr>
-            <tr><td>/bank givemoney &lt;игрок&gt; &lt;сумма&gt;</td><td>Начислить деньги на счёт</td><td>Администратор</td></tr>
-          </tbody>
-        </table>
-      </div>
-
-      <div class="note">
-        <strong>💡 Банкомат (ATM):</strong> Поставь блок банкомата, нажми ПКМ, вставь карту в слот и пользуйся кнопками + (внести) и − (снять). Деньги выдаются купюрами в инвентарь.
-      </div>
-
-      <h3 style="color: #4a9eff; margin: 20px 0 10px;"><i class="fas fa-credit-card"></i> Банковские карты</h3>
-      <div class="table-wrap">
-        <table>
-          <thead><tr><th>Тип карты</th><th>Лимит снятия</th><th>Комиссия офшора</th><th>Цена</th></tr></thead>
-          <tbody>
-            <tr><td>Обычная</td><td>50 000₽ / 3ч</td><td>10%</td><td>0₽</td></tr>
-            <tr><td>Золотая</td><td>300 000₽ / 3ч</td><td>7%</td><td>5 000₽</td></tr>
-            <tr><td>Платиновая</td><td>1 000 000₽ / 3ч</td><td>5%</td><td>15 000₽</td></tr>
-          </tbody>
-        </table>
-      </div>
-      <div class="note">
-        <strong>💳 Карты работают только через телефон!</strong> Купить карту можно в банковском приложении телефона.
-      </div>
-    </div>
+<section class="section" id="police">
+  <div class="section-head"><div><div class="kicker">07 / Law enforcement</div><h2>Полиция, розыск и арест</h2><p>Полицейские ранги, смены, розыскные звёзды и работа с преступниками.</p></div></div>
+  <p class="lead">Полиция — отдельная ролевая система с назначением сотрудников и должностей. Для штатных игровых действий полицейский должен быть принят в полицию и выйти на смену через NPC начальника полиции.</p>
+  <div class="subsection"><h3>Ранги полиции</h3><div class="table-wrap"><table class="table"><thead><tr><th>Уровень</th><th>Ранг</th><th>Назначение</th></tr></thead><tbody><tr><td>1</td><td>Рядовой</td><td>Начальный ранг</td></tr><tr><td>2</td><td>Лейтенант</td><td>Повышенный ранг</td></tr><tr><td>3</td><td>Майор</td><td>Повышенный ранг</td></tr><tr><td>4</td><td>Полковник</td><td>Старший ранг</td></tr><tr><td>5</td><td>Генерал</td><td>Высший ранг</td></tr></tbody></table></div></div>
+  <div class="subsection"><h3>Как стать полицейским и начать смену</h3><div class="steps"><div class="step">Администратор принимает игрока в полицию: <code class="inline-code">/police join &lt;игрок&gt;</code>.</div><div class="step">У NPC начальника полиции (его можно создать командой <code class="inline-code">/police spawnchief</code>) сотрудник взаимодействует для начала/завершения смены.</div><div class="step">Во время смены полицейский может использовать полицейский компас, выполнять аресты и получать зарплату/премии согласно системе.</div><div class="step">Команда <code class="inline-code">/police info</code> и связанная информация показывают данные по работе в полиции, в том числе статистику текущей смены.</div></div></div>
+  <div class="grid three">
+    <div class="card"><span class="card-icon">⭐</span><h3>Розыск</h3><p>Команда <code>/su</code> назначает от 0 до 6 звёзд с причиной. Значение 0 используется для снятия розыска, но для этой операции проверяются дополнительные права.</p></div>
+    <div class="card"><span class="card-icon">🧭</span><h3>Поиск цели</h3><p><code>/police track &lt;игрок&gt;</code> настраивает полицейский компас на игрока, который находится в розыске. Требуется активная смена.</p></div>
+    <div class="card"><span class="card-icon">🚓</span><h3>Арест</h3><p>Цель должна быть в наручниках; сотрудник на смене и находится в зоне КПЗ; расстояние до цели ограничено (проверка в коде — до 5 блоков).</p></div>
   </div>
+  <div class="subsection"><h3>Выплаты полицейским</h3><p>В конфигурации по умолчанию базовая зарплата составляет 1 000 ₽, премия за арест — 500 ₽. Значения можно корректировать в разделе полиции конфига. Для розыска и срока ареста используются интервалы по числу звёзд.</p><div class="table-wrap"><table class="table"><thead><tr><th>Звёзды</th><th>Срок заключения по умолчанию</th></tr></thead><tbody><tr><td>1</td><td>20 минут</td></tr><tr><td>2</td><td>40 минут</td></tr><tr><td>3</td><td>60 минут</td></tr><tr><td>4</td><td>90 минут</td></tr><tr><td>5</td><td>120 минут</td></tr><tr><td>6</td><td>150 минут</td></tr></tbody></table></div></div>
+  <div class="subsection"><h3>PayDay — общий часовой цикл</h3><p>В обычном режиме планировщик запускает PayDay один раз при смене часа. В тестовом режиме — при смене минуты. В текущей реализации PayDay не является универсальной выплатой всем игрокам: он запускает выплату зарплат полиции и уменьшает розыск каждого игрока на одну звезду. Зарплаты фракций имеют отдельный интервал и отдельную команду выплаты.</p><div class="grid two"><div class="card"><h3>Обычный режим</h3><p>Один запуск в час по игровому времени сервера.</p><code>/paydaymode normal</code></div><div class="card"><h3>Тестовый режим</h3><p>Один запуск при смене минуты. Удобно для проверки расписания.</p><code>/paydaymode test</code></div></div><p class="small">Администратор может запустить цикл немедленно командой <code>/payday</code>. Эти команды требуют прав оператора. При каждом цикле снимается одна звезда розыска, если у игрока она есть.</p></div>
+  <div class="notice"><span class="nicon">⚠</span><div><strong>Арест и обычная команда посадки — не одно и то же.</strong> Полицейский арест проверяет смену, наручники, расстояние и зону КПЗ. Административная команда <code>/jailadmin jail</code> используется для ручной посадки и имеет отдельные права.</div></div>
+</section>
 
-  <!-- ========================================================== -->
-  <!-- 3. КРИПТОВАЛЮТА -->
-  <div class="accordion-group">
-    <div class="accordion-header" onclick="toggleAccordion(this)">
-      <h2><i class="fas fa-chart-line"></i> Криптовалюта</h2>
-      <span class="arrow"><i class="fas fa-chevron-down"></i></span>
-    </div>
-    <div class="accordion-body">
-
-      <div class="guide-block">
-        <h4><i class="fas fa-play"></i> Как работает криптовалюта?</h4>
-        <ul>
-          <li><strong>Рынок:</strong> криптовалюты имеют реальную цену, которая меняется каждые 30 секунд.</li>
-          <li><strong>Фейковые и реальные:</strong> есть настоящие криптовалюты (BitCoin, Ethereum, Solana) и фейковые для веселья.</li>
-          <li><strong>Торговля:</strong> покупай и продавай криптовалюты через приложение в телефоне.</li>
-          <li><strong>Волатильность:</strong> каждая монета имеет свою волатильность – скорость изменения цены.</li>
-          <li><strong>Защита:</strong> цена не может упасть ниже 5% или вырасти выше 2000% от начальной цены.</li>
-        </ul>
-      </div>
-
-      <h3 style="color: #4a9eff; margin: 20px 0 10px;"><i class="fas fa-coins"></i> Список криптовалют</h3>
-      <div class="table-wrap">
-        <table>
-          <thead><tr><th>Название</th><th>Иконка</th><th>Начальная цена</th><th>Волатильность</th><th>Тип</th></tr></thead>
-          <tbody>
-            <tr><td>BitCoin</td><td>₿</td><td>45 000₽</td><td>15%</td><td><span class="crypto-tag">Реальная</span></td></tr>
-            <tr><td>Ethereum</td><td>⟠</td><td>2 500₽</td><td>18%</td><td><span class="crypto-tag">Реальная</span></td></tr>
-            <tr><td>Solana</td><td>◎</td><td>120₽</td><td>20%</td><td><span class="crypto-tag">Реальная</span></td></tr>
-            <tr><td>DogeCoin</td><td>Ð</td><td>0.15₽</td><td>25%</td><td><span class="crypto-tag fake">Фейк</span></td></tr>
-            <tr><td>ShibaInu</td><td>🐕</td><td>0.000025₽</td><td>30%</td><td><span class="crypto-tag fake">Фейк</span></td></tr>
-            <tr><td>PepeCoin</td><td>🐸</td><td>0.0008₽</td><td>28%</td><td><span class="crypto-tag fake">Фейк</span></td></tr>
-            <tr><td>Floki</td><td>⚔</td><td>0.0002₽</td><td>32%</td><td><span class="crypto-tag fake">Фейк</span></td></tr>
-          </tbody>
-        </table>
-      </div>
-
-      <h3 style="color: #4a9eff; margin: 20px 0 10px;"><i class="fas fa-sliders-h"></i> Что влияет на цену?</h3>
-      <div class="guide-block">
-        <ul>
-          <li><strong>Спрос/предложение:</strong> покупки игроков поднимают цену, продажи – опускают.</li>
-          <li><strong>Волатильность:</strong> чем выше, тем сильнее скачет цена.</li>
-          <li><strong>Рыночные события:</strong> "Хайп" – цена растёт, "Паника" – цена падает.</li>
-          <li><strong>PayDay:</strong> каждый час цена обновляется с учётом рыночных условий.</li>
-          <li><strong>Импульс:</strong> цена сохраняет направление движения, но не бесконечно.</li>
-        </ul>
-      </div>
-
-      <h3 style="color: #4a9eff; margin: 20px 0 10px;"><i class="fas fa-tools"></i> Админские команды для крипты</h3>
-      <div class="table-wrap">
-        <table>
-          <thead><tr><th>Команда</th><th>Описание</th></tr></thead>
-          <tbody>
-            <tr><td>/cryptoadmin add &lt;название&gt; &lt;цена&gt; &lt;волат&gt; &lt;fake&gt;</td><td>Добавить криптовалюту (fake: true/false)</td></tr>
-            <tr><td>/cryptoadmin remove &lt;название&gt;</td><td>Удалить криптовалюту (только фейковые)</td></tr>
-            <tr><td>/cryptoadmin setprice &lt;название&gt; &lt;цена&gt;</td><td>Установить цену криптовалюты</td></tr>
-            <tr><td>/cryptoadmin setvolatility &lt;название&gt; &lt;%&gt;</td><td>Установить волатильность (1-100)</td></tr>
-            <tr><td>/cryptoadmin crash &lt;%&gt;</td><td>Обвалить все криптовалюты на X%</td></tr>
-            <tr><td>/cryptoadmin pump &lt;%&gt;</td><td>Поднять все криптовалюты на X%</td></tr>
-            <tr><td>/cryptoreset &lt;название&gt;</td><td>Сбросить цену к начальной</td></tr>
-            <tr><td>/cryptoresetall</td><td>Сбросить все криптовалюты к начальным ценам</td></tr>
-          </tbody>
-        </table>
-      </div>
-
-      <div class="note">
-        <strong>📈 Крипта обновляется каждые 30 секунд!</strong> В приложении телефона всегда актуальные цены. Фейковые валюты имеют пометку <span class="crypto-tag fake">Фейк</span>.
-      </div>
-    </div>
+<section class="section" id="restraints">
+  <div class="section-head"><div><div class="kicker">08 / Police tools</div><h2>Наручники, конвоирование и обыск</h2><p>Полицейские средства ограничения игрока и досмотра инвентаря.</p></div></div>
+  <div class="grid">
+    <div class="card"><span class="card-icon">⛓</span><h3>Наручники</h3><p>Предмет <code>handcuffs</code>. В текущей реализации надевать наручники может сотрудник полиции на смене либо администратор. Система сохраняет состояние инвентаря, блокирует обычные действия и не должна уничтожать предметы игрока.</p></div>
+    <div class="card"><span class="card-icon">🔑</span><h3>Ключ от наручников</h3><p>Предмет <code>handcuff_key</code>. Используется для освобождения игрока; у ключа есть шанс сломаться при использовании — по реализации это 20%.</p></div>
+    <div class="card"><span class="card-icon">🗝</span><h3>Криминальная отмычка</h3><p>Предмет <code>criminal_lockpick</code> предназначен для попытки взломать наручники. По умолчанию процесс занимает 15 секунд и имеет шанс успеха 75%; расходование отмычки включено настройкой.</p></div>
+    <div class="card"><span class="card-icon">🧾</span><h3>Обыск</h3><p>Команда <code>/search &lt;игрок&gt;</code> открывает интерфейс досмотра. Проверяются расстояние, измерение и права полицейского/администратора; сам себя обыскать нельзя.</p></div>
   </div>
+  <div class="subsection"><h3>Конвоирование</h3><p>При взаимодействии с уже задержанным игроком полицейский может включить сопровождение. Параметры подтягивания и принудительного перемещения задаются в конфиге: базовая дистанция подтягивания — 2 блока, дистанция телепортации при сильном отставании — 8 блоков. Это сделано для того, чтобы сопровождаемый игрок не терялся далеко позади.</p></div>
+  <div class="subsection"><h3>Изъятые предметы</h3><p>При соответствующих действиях системы обыска предметы могут попасть в хранилище изъятого. Администратор может посмотреть список и вернуть предметы. Команды для возврата и очистки вынесены в справочник команд.</p><div class="pill-list"><span>/seizedlist</span><span>/seizedall</span><span>/returnitem</span><span>/returnall</span><span>/clearseized</span></div></div>
+  <div class="notice info"><span class="nicon">ⓘ</span><div>Наручники и верёвка бандитов — две разные механики. Они используют разное состояние игрока, предметы для освобождения и административные команды.</div></div>
+</section>
 
-  <!-- ========================================================== -->
-  <!-- 4. НАЛОГОВАЯ (ФНС) -->
-  <div class="accordion-group">
-    <div class="accordion-header" onclick="toggleAccordion(this)">
-      <h2><i class="fas fa-file-invoice"></i> Налоговая служба (ФНС)</h2>
-      <span class="arrow"><i class="fas fa-chevron-down"></i></span>
-    </div>
-    <div class="accordion-body">
-
-      <div class="guide-block">
-        <h4><i class="fas fa-play"></i> Как работает ФНС?</h4>
-        <ul>
-          <li><strong>Назначение:</strong> администратор выдаёт права через <code>/taxinspector add &lt;игрок&gt;</code>.</li>
-          <li><strong>Работа инспектора:</strong> инспектор может просматривать дела, выдавать уведомления и замораживать счета.</li>
-          <li><strong>Просрочка:</strong> если игрок не оплатил налог вовремя, создаётся дело ФНС.</li>
-          <li><strong>Уведомление:</strong> инспектор выдает требование об уплате через <code>/taxcase notice &lt;игрок&gt; &lt;причина&gt;</code>.</li>
-          <li><strong>Блокировка:</strong> после 10 минут после уведомления инспектор может заморозить счёт через <code>/taxcase freeze &lt;игрок&gt; &lt;причина&gt;</code>.</li>
-        </ul>
-      </div>
-
-      <div class="table-wrap">
-        <table>
-          <thead><tr><th>Команда</th><th>Описание</th><th>Доступ</th></tr></thead>
-          <tbody>
-            <tr><td>/taxinspector add &lt;игрок&gt;</td><td>Назначить инспектором</td><td>Администратор</td></tr>
-            <tr><td>/taxinspector remove &lt;игрок&gt;</td><td>Лишить прав инспектора</td><td>Администратор</td></tr>
-            <tr><td>/taxinspector list</td><td>Список инспекторов</td><td>Администратор</td></tr>
-            <tr><td>/taxcase list</td><td>Список открытых дел</td><td>Инспектор</td></tr>
-            <tr><td>/taxcase inspect &lt;игрок&gt;</td><td>Информация о деле игрока</td><td>Инспектор</td></tr>
-            <tr><td>/taxcase assign &lt;игрок&gt;</td><td>Взять дело на себя</td><td>Инспектор</td></tr>
-            <tr><td>/taxcase notice &lt;игрок&gt; &lt;причина&gt;</td><td>Выдать уведомление</td><td>Инспектор</td></tr>
-            <tr><td>/taxcase freeze &lt;игрок&gt; &lt;причина&gt;</td><td>Заморозить счёт (2 часа)</td><td>Инспектор</td></tr>
-            <tr><td>/taxcase freezehours &lt;игрок&gt; &lt;часы&gt; &lt;причина&gt;</td><td>Заморозить счёт на N часов</td><td>Инспектор</td></tr>
-            <tr><td>/taxcase unfreeze &lt;игрок&gt;</td><td>Разморозить счёт</td><td>Инспектор</td></tr>
-            <tr><td>/taxcase collect &lt;игрок&gt;</td><td>Взыскать долг принудительно</td><td>Инспектор</td></tr>
-            <tr><td>/taxadmin create &lt;сумма&gt; &lt;причина&gt;</td><td>Создать налог для всех</td><td>Администратор</td></tr>
-            <tr><td>/taxadmin list &lt;игрок&gt;</td><td>Показать налоги игрока</td><td>Администратор</td></tr>
-            <tr><td>/taxadmin forcepayall &lt;игрок&gt;</td><td>Принудительно оплатить все налоги</td><td>Администратор</td></tr>
-          </tbody>
-        </table>
-      </div>
-
-      <h3 style="color: #4a9eff; margin: 20px 0 10px;"><i class="fas fa-clock"></i> Цикл работы ФНС</h3>
-      <div class="guide-block">
-        <ul>
-          <li><strong>1. Создание налога:</strong> <code>/taxadmin create 1000 "Городской сбор"</code>.</li>
-          <li><strong>2. Срок оплаты:</strong> 3 часа на добровольную оплату.</li>
-          <li><strong>3. Льготный период:</strong> ещё 10 минут после срока.</li>
-          <li><strong>4. Просрочка:</strong> создаётся дело ФНС, инспекторы получают уведомление.</li>
-          <li><strong>5. Уведомление:</strong> инспектор выдаёт требование об уплате.</li>
-          <li><strong>6. Добровольная оплата:</strong> 10 минут на оплату.</li>
-          <li><strong>7. Заморозка:</strong> инспектор замораживает счёт.</li>
-          <li><strong>8. Оплата:</strong> даже с замороженного счёта можно оплатить налог через телефон!</li>
-          <li><strong>9. Закрытие дела:</strong> после оплаты дело закрывается автоматически.</li>
-        </ul>
-      </div>
-    </div>
+<section class="section" id="bandits">
+  <div class="section-head"><div><div class="kicker">09 / Criminal mechanics</div><h2>Бандиты: верёвка и мешок на голову</h2><p>Связывание игрока, сопровождение, освобождение и повязка.</p></div></div>
+  <div class="grid">
+    <div class="card"><span class="card-icon">🪢</span><h3>Верёвка</h3><p>Предмет <code>rope</code>. ПКМ по другому игроку в пределах 3 блоков связывает цель. Во время связывания система сохраняет и ограничивает инвентарь, запрещает обычное использование предметов и ограничивает передвижение/действия.</p></div>
+    <div class="card"><span class="card-icon">🧺</span><h3>Бандитский мешок</h3><p>Предмет <code>bandit_bag</code> (повязка на голову). ПКМ по игроку в радиусе 3 блоков накладывает чёрный экран. Снять повязку можно через взаимодействие с удержанием в течение 5 секунд.</p></div>
   </div>
+  <div class="subsection"><h3>Освобождение из верёвки</h3><div class="table-wrap"><table class="table"><thead><tr><th>Способ</th><th>Условие по умолчанию</th><th>Примечание</th></tr></thead><tbody><tr><td>Ножницы</td><td>5 секунд</td><td>Другой игрок может разрезать верёвку.</td></tr><tr><td>Самостоятельный побег</td><td>15 секунд, шанс 5%</td><td>Процесс зависит от активности игрока; в конфиге регулируется скорость кликов и шанс.</td></tr><tr><td>Администратор</td><td>Мгновенно</td><td>Команда <code>/untie</code>.</td></tr></tbody></table></div></div>
+  <div class="subsection"><h3>Сопровождение связанного игрока</h3><p>Связавший игрок может переключать состояние сопровождения взаимодействием без предмета в руке. Это позволяет вести пленника за собой. Система различает состояние связывания и состояние сопровождения.</p></div>
+  <div class="subsection"><h3>Административные команды</h3><div class="table-wrap"><table class="table"><thead><tr><th>Команда</th><th>Назначение</th></tr></thead><tbody><tr><td><code>/tie &lt;игрок&gt;</code></td><td>Связать игрока административно.</td></tr><tr><td><code>/untie &lt;игрок&gt;</code></td><td>Снять верёвку.</td></tr><tr><td><code>/bag &lt;игрок&gt;</code></td><td>Надеть мешок/повязку.</td></tr><tr><td><code>/unbag &lt;игрок&gt;</code></td><td>Снять повязку.</td></tr></tbody></table></div></div>
+  <div class="notice"><span class="nicon">⚠</span><div><strong>Особенности выхода и смерти.</strong> При смерти/сбросе состояния ограничения снимаются обработчиками мода. Если на сервере установлены дополнительные моды на оружие или взаимодействия, совместимость стоит отдельно тестировать на реальном сервере.</div></div>
+</section>
 
-  <!-- ========================================================== -->
-  <!-- 5. РАБОТЫ (кратко) -->
-  <div class="accordion-group">
-    <div class="accordion-header" onclick="toggleAccordion(this)">
-      <h2><i class="fas fa-briefcase"></i> Работы</h2>
-      <span class="arrow"><i class="fas fa-chevron-down"></i></span>
-    </div>
-    <div class="accordion-body">
-      <p style="margin-bottom: 16px;">Подробные гайды по каждой работе смотри в игре. Основные команды:</p>
-      <div class="table-wrap">
-        <table>
-          <thead><tr><th>Работа</th><th>Команды</th></tr></thead>
-          <tbody>
-            <tr><td>Грузчик</td><td><code>/spawnloader</code> (админ), ПКМ по NPC, ПКМ по блокам старт/финиш</td></tr>
-            <tr><td>Шахтёр</td><td><code>/spawnminer</code> (админ), ПКМ по NPC, ломай жилы, <code>/sell</code></td></tr>
-            <tr><td>Таксист</td><td><code>/spawntaxi</code> (админ), <code>/taxiroute</code>, <code>/taxiaddpoint</code>, <code>/taxitake</code>, <code>/taxiend</code></td></tr>
-            <tr><td>Фермер</td><td><code>/spawnfarmer</code> (админ), <code>/farmaddcrop</code>, <code>/farmaddmill</code>, <code>/farmstart</code></td></tr>
-            <tr><td>Перевозчик</td><td><code>/setloadzone</code> (админ), <code>/setdeliverypoint</code> (админ), <code>/loadertake</code> (3+ уровень грузчика)</td></tr>
-          </tbody>
-        </table>
-      </div>
-    </div>
+<section class="section" id="jail">
+  <div class="section-head"><div><div class="kicker">10 / Prison</div><h2>Тюрьма, камеры и побег</h2><p>Камеры, сроки, зоны перевода и интерактивный механизм побега.</p></div></div>
+  <p class="lead">Система тюрьмы хранит записи заключённых и назначенные камеры. Администратор создаёт камеры и ключевые точки, после чего команда посадки или полицейская система помещает игрока в подходящую камеру.</p>
+  <div class="subsection"><h3>Настройка тюрьмы администратором</h3><div class="steps"><div class="step">Создайте камеру: <code class="inline-code">/jailadmin createcell &lt;id&gt; &lt;название&gt;</code>.</div><div class="step">Установите координату освобождения и, если используется, зону перевода заключённых.</div><div class="step">Создайте зону КПЗ командой <code class="inline-code">/setjailzone</code>: команда фиксирует область вокруг текущей позиции (в реализации используется кубическая область 5×5×5).</div><div class="step">Проверьте камеры через <code class="inline-code">/jailadmin cells</code> и сведения через <code class="inline-code">/jailadmin info</code>.</div><div class="step">Для тестирования используйте административную посадку: <code class="inline-code">/jailadmin jail &lt;игрок&gt; &lt;минуты&gt; [причина]</code>.</div></div></div>
+  <div class="subsection"><h3>Механика побега</h3><p>В текущей механике заключённый может взаимодействовать со стеной <code>prison_wall</code> и набирать необходимое число кликов. После разрушения стены выдаётся отмычка; ей открывают специальную дверь <code>prison_door</code>. Значения количества кликов, шанса и задержки задаются командами `/prison` и конфигом/настройками системы.</p><div class="table-wrap"><table class="table"><thead><tr><th>Параметр</th><th>Значение по умолчанию</th><th>Описание</th></tr></thead><tbody><tr><td>clicksNeeded</td><td>20</td><td>Количество кликов для разрушения стены.</td></tr><tr><td>baseChance</td><td>20%</td><td>Базовый шанс взлома отмычкой.</td></tr><tr><td>maxChance</td><td>60%</td><td>Верхний предел шанса.</td></tr><tr><td>cooldownMs</td><td>300 мс</td><td>Задержка между кликами.</td></tr><tr><td>max_cells</td><td>50</td><td>Максимальное количество камер в конфигурации.</td></tr></tbody></table></div></div>
+  <div class="subsection"><h3>Сохранение состояния</h3><p>Заключение учитывается при выходе игрока с сервера. При повторном входе мод восстанавливает состояние заключённого, выбирает сохранённую камеру или доступную замену, переводит игрока в Adventure и возвращает его в камеру.</p></div>
+</section>
+
+<section class="section" id="tax">
+  <div class="section-head"><div><div class="kicker">11 / Tax service</div><h2>Налоговая служба (ФНС)</h2><p>Начисления, сроки оплаты, дела, уведомления и заморозка счёта.</p></div></div>
+  <p class="lead">Налоговая система создаёт налоговые начисления игрокам, отслеживает просрочки и ведёт отдельные дела. Инспекторы ФНС назначаются администраторами и выполняют процедуру уведомления, заморозки и взыскания задолженности.</p>
+  <div class="subsection"><h3>Цикл налога по текущей реализации</h3><div class="steps"><div class="step">Администратор создаёт налог командой <code class="inline-code">/taxadmin create &lt;сумма&gt; &lt;причина&gt;</code>.</div><div class="step">Срок оплаты — 3 часа с момента создания (константа системы).</div><div class="step">После истечения срока предусмотрен 10-минутный льготный период. При просрочке создаётся дело ФНС, инспекторам отправляется уведомление; к сумме долга добавляется штраф 10%.</div><div class="step">Инспектор может выдать уведомление об оплате: <code class="inline-code">/taxcase notice &lt;игрок&gt; &lt;причина&gt;</code>. После уведомления система ожидает ещё 10 минут до стандартной заморозки.</div><div class="step">Инспектор применяет заморозку на 2 часа по умолчанию или задаёт срок 1–6 часов через <code class="inline-code">/taxcase freezehours</code>.</div><div class="step">Долг можно принудительно взыскать через <code class="inline-code">/taxcase collect &lt;игрок&gt;</code>. После оплаты дело закрывается согласно логике системы.</div></div></div>
+  <div class="grid">
+    <div class="card"><h3>Права инспектора</h3><p>Список дел, просмотр дела конкретного игрока, назначение дела себе, уведомление, заморозка/разморозка счёта и взыскание задолженности.</p></div>
+    <div class="card"><h3>Комиссия за просрочку</h3><p>В текущей реализации используется штраф 10%. Это не следует путать с интервалами предупреждения из старых описаний конфигурации.</p></div>
   </div>
+  <div class="subsection"><h3>Команды ФНС</h3><div class="table-wrap"><table class="table"><thead><tr><th>Команда</th><th>Кто использует</th><th>Действие</th></tr></thead><tbody><tr><td><code>/taxinspector add &lt;игрок&gt;</code></td><td>Администратор</td><td>Назначить инспектора.</td></tr><tr><td><code>/taxinspector remove &lt;игрок&gt;</code></td><td>Администратор</td><td>Снять полномочия.</td></tr><tr><td><code>/taxinspector list</code></td><td>Администратор</td><td>Список инспекторов.</td></tr><tr><td><code>/taxcase list</code></td><td>Инспектор</td><td>Открытые налоговые дела.</td></tr><tr><td><code>/taxcase inspect &lt;игрок&gt;</code></td><td>Инспектор</td><td>Данные по делу.</td></tr><tr><td><code>/taxcase assign &lt;игрок&gt;</code></td><td>Инспектор</td><td>Взять дело на себя.</td></tr><tr><td><code>/taxcase notice &lt;игрок&gt; &lt;причина&gt;</code></td><td>Инспектор</td><td>Уведомить о долге.</td></tr><tr><td><code>/taxcase freeze &lt;игрок&gt; &lt;причина&gt;</code></td><td>Инспектор</td><td>Заморозить на стандартный срок.</td></tr><tr><td><code>/taxcase freezehours &lt;игрок&gt; &lt;часы&gt; &lt;причина&gt;</code></td><td>Инспектор</td><td>Заморозить на 1–6 часов.</td></tr><tr><td><code>/taxcase unfreeze &lt;игрок&gt;</code></td><td>Инспектор</td><td>Разморозить.</td></tr><tr><td><code>/taxcase collect &lt;игрок&gt;</code></td><td>Инспектор</td><td>Взыскать долг.</td></tr><tr><td><code>/taxinfo</code></td><td>Игрок</td><td>Сводка налоговых данных.</td></tr><tr><td><code>/taxpayall</code></td><td>Игрок</td><td>Оплатить доступные налоги.</td></tr></tbody></table></div></div>
+  <div class="notice danger"><span class="nicon">!</span><div><strong>Конфиг vs код.</strong> В TOML присутствуют параметры интервала и предупреждений, однако основные длительности действующего налогового цикла заданы константами в менеджере налогов: 3 часа, 10 минут льготного периода, 10 минут ожидания после уведомления. Не считайте изменение похожих TOML-полей гарантированным изменением этих таймеров без проверки исходников конкретной сборки.</div></div>
+</section>
 
-  <!-- ========================================================== -->
-  <!-- 6. ПОЛИЦИЯ И ТЮРЬМА -->
-  <div class="accordion-group">
-    <div class="accordion-header" onclick="toggleAccordion(this)">
-      <h2><i class="fas fa-shield-alt"></i> Полиция и тюрьма</h2>
-      <span class="arrow"><i class="fas fa-chevron-down"></i></span>
-    </div>
-    <div class="accordion-body">
-      <div class="guide-block">
-        <h4><i class="fas fa-play"></i> Полиция</h4>
-        <ul>
-          <li><strong>Вступление:</strong> <code>/police join &lt;игрок&gt;</code> (админ).</li>
-          <li><strong>Начало смены:</strong> ПКМ по начальнику полиции (<code>/police spawnchief</code>).</li>
-          <li><strong>Арест:</strong> надень наручники, отведи в зону КПЗ, <code>/arrest &lt;игрок&gt;</code>.</li>
-          <li><strong>Розыск:</strong> <code>/su &lt;игрок&gt; &lt;звёзды&gt; &lt;причина&gt;</code>.</li>
-        </ul>
-      </div>
-      <div class="guide-block">
-        <h4><i class="fas fa-play"></i> Тюрьма и побеги</h4>
-        <ul>
-          <li><strong>Камеры:</strong> <code>/jailadmin createcell &lt;id&gt; &lt;название&gt;</code>.</li>
-          <li><strong>Посадка:</strong> <code>/jailadmin jail &lt;игрок&gt; &lt;минуты&gt; [причина]</code>.</li>
-          <li><strong>Побег:</strong> ломай prison_wall (20 кликов) → получи отмычку → взломай prison_door.</li>
-        </ul>
-      </div>
-      <div class="note">
-        <strong>👮 Ранги полиции:</strong> Рядовой → Лейтенант → Майор → Полковник → Генерал.
-      </div>
-    </div>
+<section class="section" id="plots">
+  <div class="section-head"><div><div class="kicker">12 / Property</div><h2>Земельные участки</h2><p>Продажа, покупка и учёт налогов на участки.</p></div></div>
+  <p class="lead">Система участков хранит зарегистрированные объекты недвижимости, их цену и владельца. Администратор создаёт и удаляет участок, игроки могут покупать доступный участок и продавать принадлежащий им обратно системе.</p>
+  <div class="grid">
+    <div class="card"><h3>Покупка и продажа</h3><div class="codebox"><code>/plotbuy &lt;название&gt;</code><button class="copy">Копировать</button></div><div class="codebox"><code>/plotsell &lt;название&gt;</code><button class="copy">Копировать</button></div><p>Покупка списывает наличные средства; продажа возвращает 50% цены покупки на банковский счёт и удаляет начисление налога с участка.</p></div>
+    <div class="card"><h3>Управление участками</h3><div class="codebox"><code>/plotcreate &lt;название&gt; &lt;цена&gt;</code><button class="copy">Копировать</button></div><div class="codebox"><code>/plotdel &lt;название&gt;</code><button class="copy">Копировать</button></div><p>Создание и удаление участка относятся к административным командам.</p></div>
   </div>
+  <div class="notice"><span class="nicon">ⓘ</span><div><strong>Налог на участок.</strong> Система добавляет налог, рассчитанный как 1% от цены участка (округление вверх). В документации не заявляется защита территории от ломания блоков: наличие участка само по себе не доказывает наличие claim-защиты.</div></div>
+</section>
 
-  <!-- ========================================================== -->
-  <!-- 7. МАРКЕТПЛЕЙС -->
-  <div class="accordion-group">
-    <div class="accordion-header" onclick="toggleAccordion(this)">
-      <h2><i class="fas fa-store"></i> Маркетплейс</h2>
-      <span class="arrow"><i class="fas fa-chevron-down"></i></span>
-    </div>
-    <div class="accordion-body">
+<section class="section" id="market">
+  <div class="section-head"><div><div class="kicker">13 / Marketplace</div><h2>Аукцион и маркетплейс</h2><p>Игроки выставляют предметы на продажу за банковские деньги.</p></div></div>
+  <p class="lead">Аукцион позволяет разместить предмет из руки как лот, просмотреть собственные объявления и снять их с продажи. Покупатель платит с банковского счёта; купленный предмет поступает в инвентарь или выпадает рядом, если места недостаточно.</p>
+  <div class="subsection"><h3>Выставление лота</h3><div class="steps"><div class="step">Возьмите в руку предмет, который хотите продать.</div><div class="step">Используйте <code class="inline-code">/ah sell &lt;цена&gt;</code> для продажи одного предмета, <code class="inline-code">/ah sellall &lt;цена&gt;</code> — для всего стака или <code class="inline-code">/ah sellamount &lt;количество&gt; &lt;цена&gt;</code> — для выбранного количества.</div><div class="step">Откройте список своих лотов через <code class="inline-code">/ah list</code>.</div><div class="step">Снимите лот командой <code class="inline-code">/ah remove &lt;ID&gt;</code>.</div></div></div>
+  <div class="grid three"><div class="card"><h3>Комиссия</h3><p>5% от суммы продажи. Значение реализовано в аукционе отдельно от банковских комиссий.</p></div><div class="card"><h3>Лимит объявлений</h3><p>Максимум 10 активных лотов на одного игрока.</p></div><div class="card"><h3>Покупка</h3><p>Нужен банковский счёт и достаточный баланс; замороженный счёт не может использоваться для обычной покупки.</p></div></div>
+  <div class="subsection"><h3>Административное управление</h3><div class="table-wrap"><table class="table"><thead><tr><th>Команда</th><th>Описание</th></tr></thead><tbody><tr><td><code>/ahadmin remove &lt;ID&gt;</code></td><td>Удалить лот по ID.</td></tr><tr><td><code>/ahadmin block &lt;игрок&gt;</code></td><td>Запретить игроку выставлять товары.</td></tr><tr><td><code>/ahadmin unblock &lt;игрок&gt;</code></td><td>Снять блокировку торговли.</td></tr><tr><td><code>/ahadmin clear</code></td><td>Очистить все лоты аукциона.</td></tr></tbody></table></div></div>
+  <div class="notice"><span class="nicon">ⓘ</span><div><strong>Примечание по ID.</strong> Команда снятия лота принимает идентификатор объявления. Если короткий ID из списка не принимается, проверьте формат ID в сообщении/списке текущей версии.</div></div>
+</section>
 
-      <div class="guide-block">
-        <h4><i class="fas fa-play"></i> Как продавать и покупать?</h4>
-        <ul>
-          <li><strong>Выставить товар:</strong> держите предмет в руке и <code>/ah sell &lt;цена&gt;</code> – продаёт 1 предмет.</li>
-          <li><strong>Продать стак:</strong> <code>/ah sellall &lt;цена&gt;</code> – продаёт весь стак.</li>
-          <li><strong>Продать N предметов:</strong> <code>/ah sellamount &lt;количество&gt; &lt;цена&gt;</code>.</li>
-          <li><strong>Список своих товаров:</strong> <code>/ah list</code>.</li>
-          <li><strong>Снять товар:</strong> <code>/ah remove &lt;ID&gt;</code> (ID виден в списке).</li>
-          <li><strong>Открыть маркетплейс:</strong> через телефон → приложение "Маркетплейс".</li>
-        </ul>
-      </div>
+<section class="section" id="garage">
+  <div class="section-head"><div><div class="kicker">14 / Vehicle storage</div><h2>Гараж и транспорт</h2><p>Сохранение транспорта, парковка, удалённое перемещение и торговля.</p></div></div>
+  <p class="lead">Гараж связывает транспортное средство с владельцем и игровым именем. Игрок может сохранить машину, вернуть её из хранения, переместить к себе за плату, переименовать и выставить на продажу, если торговля разрешена настройками.</p>
+  <div class="subsection"><h3>Основной рабочий цикл</h3><div class="steps"><div class="step">Сядьте в поддерживаемое транспортное средство и сохраните его командой <code class="inline-code">/garage park &lt;имя&gt;</code>.</div><div class="step">Посмотрите список машин: <code class="inline-code">/garage</code> или <code class="inline-code">/garage list</code>.</div><div class="step">Верните транспорт из гаража: <code class="inline-code">/garage unpark &lt;имя&gt;</code>. Для удалённого вызова используйте <code class="inline-code">/garage tp &lt;имя&gt;</code> — это может стоить денег и имеет отдельный cooldown.</div><div class="step">Для смены названия: <code class="inline-code">/garage rename &lt;старое&gt; &lt;новое&gt;</code>.</div><div class="step">Для продажи используйте <code class="inline-code">/garage sell &lt;имя&gt; &lt;цена&gt;</code>, затем другие игроки могут просматривать рынок и покупать выставленные машины.</div></div></div>
+  <div class="subsection"><h3>Команды игрока</h3><div class="table-wrap"><table class="table"><thead><tr><th>Команда</th><th>Назначение</th></tr></thead><tbody><tr><td><code>/garage</code> / <code>/garage list</code></td><td>Показать свой гараж.</td></tr><tr><td><code>/garage help</code></td><td>Показать справку.</td></tr><tr><td><code>/garage park &lt;имя&gt;</code></td><td>Сохранить текущий транспорт.</td></tr><tr><td><code>/garage unpark &lt;имя&gt;</code></td><td>Вернуть сохранённый транспорт.</td></tr><tr><td><code>/garage tp &lt;имя&gt;</code></td><td>Вызвать транспорт к себе с проверкой стоимости/cooldown.</td></tr><tr><td><code>/garage info &lt;имя&gt;</code></td><td>Показать тип, состояние, владельца и детали транспорта.</td></tr><tr><td><code>/garage rename &lt;старое&gt; &lt;новое&gt;</code></td><td>Переименовать транспорт.</td></tr><tr><td><code>/garage market</code></td><td>Посмотреть машины, выставленные на продажу.</td></tr><tr><td><code>/garage sell &lt;имя&gt; &lt;цена&gt;</code></td><td>Выставить свою машину на продажу.</td></tr><tr><td><code>/garage unsell &lt;имя&gt;</code></td><td>Снять объявление.</td></tr><tr><td><code>/garage buy &lt;имя&gt;</code></td><td>Купить машину.</td></tr><tr><td><code>/garage destroy &lt;имя&gt;</code></td><td>Удалить/уничтожить запись транспорта.</td></tr></tbody></table></div></div>
+  <div class="subsection"><h3>Настройки гаража по умолчанию</h3><div class="table-wrap"><table class="table"><thead><tr><th>Параметр</th><th>Значение</th><th>Описание</th></tr></thead><tbody><tr><td>max_vehicles_per_player</td><td>3</td><td>Максимум машин на игрока.</td></tr><tr><td>park_cooldown_seconds</td><td>5</td><td>Пауза между парковками.</td></tr><tr><td>unpark_cooldown_seconds</td><td>5</td><td>Пауза между выдачами из гаража.</td></tr><tr><td>teleport_cooldown_seconds</td><td>30</td><td>Пауза между удалёнными вызовами.</td></tr><tr><td>teleport_cost</td><td>500 ₽</td><td>Стоимость вызова транспорта.</td></tr><tr><td>allow_trading</td><td>true</td><td>Разрешить торговлю машинами.</td></tr><tr><td>max_sale_price</td><td>1 000 000 ₽</td><td>Максимальная цена продажи.</td></tr><tr><td>allow_capturing_unowned</td><td>false</td><td>Разрешить присвоение транспорта без владельца.</td></tr><tr><td>auto_recover_on_destroy</td><td>true</td><td>Автоматическое восстановление при уничтожении транспорта, если поддерживается типом.</td></tr></tbody></table></div></div>
+  <div class="notice info"><span class="nicon">ⓘ</span><div>Гараж поддерживает как entity-based транспорт, так и предметный транспорт отдельных модов. Действия с конкретным видом транспорта зависят от того, как этот транспорт представлен в мире.</div></div>
+</section>
 
-      <div class="table-wrap">
-        <table>
-          <thead><tr><th>Команда</th><th>Описание</th><th>Доступ</th></tr></thead>
-          <tbody>
-            <tr><td>/ah sell &lt;цена&gt;</td><td>Продать 1 предмет</td><td>Все игроки</td></tr>
-            <tr><td>/ah sellall &lt;цена&gt;</td><td>Продать весь стак</td><td>Все игроки</td></tr>
-            <tr><td>/ah sellamount &lt;кол-во&gt; &lt;цена&gt;</td><td>Продать N предметов</td><td>Все игроки</td></tr>
-            <tr><td>/ah list</td><td>Список своих товаров</td><td>Все игроки</td></tr>
-            <tr><td>/ah remove &lt;ID&gt;</td><td>Снять товар</td><td>Все игроки</td></tr>
-            <tr><td>/ahadmin remove &lt;ID&gt;</td><td>Удалить товар админом</td><td>Администратор</td></tr>
-            <tr><td>/ahadmin block &lt;игрок&gt;</td><td>Заблокировать продажи игроку</td><td>Администратор</td></tr>
-            <tr><td>/ahadmin unblock &lt;игрок&gt;</td><td>Разблокировать продажи</td><td>Администратор</td></tr>
-            <tr><td>/ahadmin clear</td><td>Удалить все товары</td><td>Администратор</td></tr>
-          </tbody>
-        </table>
-      </div>
-
-      <div class="note">
-        <strong>💰 Комиссия:</strong> 5% с каждой продажи.<br>
-        <strong>📦 Лимит:</strong> максимум 10 активных лотов на одного игрока.
-      </div>
-    </div>
+<section class="section" id="casino">
+  <div class="section-head"><div><div class="kicker">15 / Games of chance</div><h2>Казино и лотерея</h2><p>Орёл/решка, кости, дуэли и билеты разной редкости.</p></div></div>
+  <div class="subsection"><h3>Казино</h3><p>Система включает игру против казино и вызов другого игрока на дуэль. Для монетки выбирается сторона 1 или 2. Для костей игрок задаёт предполагаемую сумму двух кубиков — от 2 до 12. В дуэли второй участник принимает или отклоняет вызов.</p><div class="table-wrap"><table class="table"><thead><tr><th>Команда</th><th>Действие</th></tr></thead><tbody><tr><td><code>/coinflip &lt;ставка&gt; &lt;1|2&gt;</code></td><td>Орёл/решка против казино.</td></tr><tr><td><code>/coinflipp &lt;игрок&gt; &lt;ставка&gt; &lt;1|2&gt;</code></td><td>Вызвать игрока на монетку.</td></tr><tr><td><code>/coinaccept</code></td><td>Принять вызов.</td></tr><tr><td><code>/coindeny</code></td><td>Отклонить вызов.</td></tr><tr><td><code>/dice &lt;ставка&gt; &lt;число 2–12&gt;</code></td><td>Кости против казино.</td></tr><tr><td><code>/diceduel &lt;игрок&gt; &lt;ставка&gt;</code></td><td>Вызвать на дуэль в кости.</td></tr><tr><td><code>/diceaccept</code></td><td>Принять дуэль.</td></tr><tr><td><code>/dicedeny</code></td><td>Отклонить дуэль.</td></tr></tbody></table></div><p class="small">По умолчанию: казино включено, минимальная ставка 50 ₽, максимальная — 1 000 000 ₽. Итог игры зависит от результата случайного броска/выбора и логики выигрыша в исходниках.</p></div>
+  <div class="subsection"><h3>Лотерейные билеты</h3><p>Билет используется нажатием ПКМ. В зависимости от редкости определяется цена билета, вероятность проигрыша и набор возможных призов. Приз выдаётся в форме денежных предметов/денег по реализации лотереи.</p>
+    <div class="table-wrap"><table class="table"><thead><tr><th>Редкость</th><th>Цена</th><th>Шанс проигрыша</th><th>Возможные призы</th></tr></thead><tbody>
+    <tr><td>Обычный</td><td>50 ₽</td><td>70%</td><td>25 ₽ (15%), 50 ₽ (10%), 100 ₽ (5%)</td></tr>
+    <tr><td>Редкий</td><td>200 ₽</td><td>65%</td><td>100 ₽ (15%), 200 ₽ (10%), 500 ₽ (7%), 1 000 ₽ (3%)</td></tr>
+    <tr><td>Эпический</td><td>1 000 ₽</td><td>60%</td><td>500 ₽ (15%), 1 000 ₽ (10%), 2 500 ₽ (8%), 5 000 ₽ (5%), 10 000 ₽ (2%)</td></tr>
+    <tr><td>Легендарный</td><td>5 000 ₽</td><td>50%</td><td>1 000 ₽ (20%), 5 000 ₽ (12%), 10 000 ₽ (8%), 25 000 ₽ (5%), 50 000 ₽ (3%), 100 000 ₽ (2%)</td></tr>
+    </tbody></table></div>
+    <p class="small">Параметры взяты из значений по умолчанию ServerConfig. Конкретный баланс наград зависит от актуальной версии конфигурации сервера.</p><div class="notice danger"><span class="nicon">!</span><div><strong>Известная особенность выдачи приза.</strong> Алгоритм конвертирует выигрыш в купюры номиналом 50, 100, 200, 500, 1 000 и 5 000 ₽. Остаток меньше 50 ₽ не выдаётся отдельным предметом. Поэтому стандартный приз 25 ₽ указан как выигрыш, но в текущей реализации не превращается в наличные. Для корректной выдачи нужно добавить купюру меньшего номинала или изменить сумму приза на кратную 50.</div></div>
   </div>
+</section>
 
-  <!-- ========================================================== -->
-  <!-- 8. КАЗИНО -->
-  <div class="accordion-group">
-    <div class="accordion-header" onclick="toggleAccordion(this)">
-      <h2><i class="fas fa-dice"></i> Казино</h2>
-      <span class="arrow"><i class="fas fa-chevron-down"></i></span>
-    </div>
-    <div class="accordion-body">
-
-      <div class="guide-block">
-        <h4><i class="fas fa-play"></i> Как играть в казино?</h4>
-        <ul>
-          <li><strong>Орёл/Решка:</strong> <code>/coinflip &lt;ставка&gt; &lt;1|2&gt;</code> (1 – орёл, 2 – решка).</li>
-          <li><strong>Вызов на дуэль:</strong> <code>/coinflipp &lt;игрок&gt; &lt;ставка&gt; &lt;1|2&gt;</code>.</li>
-          <li><strong>Кости (соло):</strong> <code>/dice &lt;ставка&gt; &lt;число(2-12)&gt;</code>.</li>
-          <li><strong>Дуэль в кости:</strong> <code>/diceduel &lt;игрок&gt; &lt;ставка&gt;</code>.</li>
-        </ul>
-      </div>
-
-      <div class="table-wrap">
-        <table>
-          <thead><tr><th>Команда</th><th>Описание</th></tr></thead>
-          <tbody>
-            <tr><td>/coinflip &lt;ставка&gt; &lt;1|2&gt;</td><td>Орёл/Решка против казино</td></tr>
-            <tr><td>/coinflipp &lt;игрок&gt; &lt;ставка&gt; &lt;1|2&gt;</td><td>Вызов на дуэль</td></tr>
-            <tr><td>/coinaccept</td><td>Принять вызов</td></tr>
-            <tr><td>/coindeny</td><td>Отклонить вызов</td></tr>
-            <tr><td>/dice &lt;ставка&gt; &lt;число(2-12)&gt;</td><td>Кости против казино</td></tr>
-            <tr><td>/diceduel &lt;игрок&gt; &lt;ставка&gt;</td><td>Дуэль в кости</td></tr>
-            <tr><td>/diceaccept</td><td>Принять дуэль</td></tr>
-            <tr><td>/dicedeny</td><td>Отклонить дуэль</td></tr>
-          </tbody>
-        </table>
-      </div>
-      <div class="note">
-        <strong>🎲 Настройки казино:</strong> минимальная и максимальная ставка регулируются в конфиге.
-      </div>
-    </div>
+<section class="section" id="passport">
+  <div class="section-head"><div><div class="kicker">16 / Identity</div><h2>Паспорт и документы</h2><p>Игровой паспорт, проверка данных и записи нарушений.</p></div></div>
+  <p class="lead">Паспорт — отдельный предмет, открывающий профиль игрока. Система синхронизирует сведения о статусе, розыске, игровом времени, количестве заключений, штрафах и последних нарушениях.</p>
+  <div class="grid">
+    <div class="card"><h3>Паспорт игрока</h3><p>Предмет <code>pasport</code> открывает карточку. Команда <code>/passport</code> выводит собственные паспортные данные. Администратор может выдать паспорт командой <code>/givepassport &lt;игрок&gt;</code>.</p></div>
+    <div class="card"><h3>Проверка паспорта</h3><p><code>/passportcheck &lt;игрок&gt;</code> доступна администратору или полицейскому на смене. Для полицейского также проверяется дистанция до цели. В паспорте отображаются статус, звёзды розыска, часы игры, число заключений, сумма штрафов и до трёх последних нарушений.</p></div>
   </div>
+  <div class="subsection"><h3>Другие зарегистрированные документы и жетоны</h3><div class="item-grid">
+    <div class="item"><img src="assets/items/licenzi.png" alt="Лицензия"><b>Лицензия</b><code>licenzi</code></div>
+    <div class="item"><img src="assets/items/prava.png" alt="Права"><b>Водительские права</b><code>prava</code></div>
+    <div class="item"><img src="assets/items/zemla.png" alt="Земля"><b>Документ на землю</b><code>zemla</code></div>
+    <div class="item"><img src="assets/items/ydo_fsb.png" alt="Удостоверение ФСБ"><b>Удостоверение ФСБ</b><code>ydo_fsb</code></div>
+    <div class="item"><img src="assets/items/ydo_mvd.png" alt="Удостоверение МВД"><b>Удостоверение МВД</b><code>ydo_mvd</code></div>
+  </div></div>
+  <div class="notice"><span class="nicon">⚠</span><div><strong>Не все документы обладают отдельной механикой.</strong> Эти предметы зарегистрированы в каталоге мода. Наличие в реестре ещё не подтверждает интерактивную проверку или особые права; подробная логика указывается только для паспорта и тех предметов, для которых она реализована.</div></div>
+</section>
 
-  <!-- ========================================================== -->
-  <!-- 9. АДМИНИСТРИРОВАНИЕ -->
-  <div class="accordion-group">
-    <div class="accordion-header" onclick="toggleAccordion(this)">
-      <h2><i class="fas fa-tools"></i> Административные команды</h2>
-      <span class="arrow"><i class="fas fa-chevron-down"></i></span>
-    </div>
-    <div class="accordion-body">
-
-      <div class="table-wrap">
-        <table>
-          <thead><tr><th>Команда</th><th>Описание</th></tr></thead>
-          <tbody>
-            <tr><td>/rmreload</td><td>Перезагрузить все конфиги мода</td></tr>
-            <tr><td>/rmconfig</td><td>Показать текущие настройки</td></tr>
-            <tr><td>/payday</td><td>Принудительный PayDay</td></tr>
-            <tr><td>/paydaymode test/normal</td><td>Режим PayDay (тест раз в минуту / норма раз в час)</td></tr>
-            <tr><td>/setpolicespawn</td><td>Установить спавн-точку полиции</td></tr>
-            <tr><td>/spawnloader</td><td>Спавн бригадира грузчиков</td></tr>
-            <tr><td>/spawnminer</td><td>Спавн бригадира шахтёров</td></tr>
-            <tr><td>/spawnfarmer</td><td>Спавн бригадира фермеров</td></tr>
-            <tr><td>/spawntaxi</td><td>Спавн бригадира таксистов</td></tr>
-            <tr><td>/police spawnchief</td><td>Спавн начальника полиции</td></tr>
-          </tbody>
-        </table>
-      </div>
-    </div>
+<section class="section" id="notifications">
+  <div class="section-head"><div><div class="kicker">17 / HUD messages</div><h2>Система уведомлений</h2><p>Экранные уведомления для событий сервера.</p></div></div>
+  <p class="lead">Администратор может отправлять уведомление только себе или всем игрокам. Тип уведомления определяет визуальную категорию; доступны заголовок, подзаголовок и продолжительность показа.</p>
+  <div class="grid">
+    <div class="card"><h3>Для одного отправителя</h3><div class="codebox"><code>/notify &lt;тип&gt; &lt;заголовок&gt;</code><button class="copy">Копировать</button></div><div class="codebox"><code>/notify &lt;тип&gt; &lt;заголовок&gt; &lt;подзаголовок&gt; &lt;секунды&gt;</code><button class="copy">Копировать</button></div></div>
+    <div class="card"><h3>Для всего сервера</h3><div class="codebox"><code>/notifyall &lt;тип&gt; &lt;заголовок&gt;</code><button class="copy">Копировать</button></div><div class="codebox"><code>/notifyall &lt;тип&gt; &lt;заголовок&gt; &lt;подзаголовок&gt; &lt;секунды&gt;</code><button class="copy">Копировать</button></div></div>
   </div>
+  <div class="subsection"><h3>Категории уведомлений</h3><div class="pill-list"><span>INFO</span><span>SUCCESS</span><span>WARNING</span><span>ERROR</span><span>POLICE</span><span>CRIMINAL</span><span>BANK</span><span>CRYPTO</span><span>TAX</span><span>FACTION</span><span>MONEY</span><span>GIFT</span><span>STAR</span><span>HEART</span><span>FIRE</span><span>ROCKET</span><span>CROWN</span><span>DIAMOND</span><span>LIGHTNING</span><span>SKULL</span><span>GHOST</span><span>PARTY</span><span>MUSIC</span><span>GAME</span><span>PVP</span><span>FARM</span><span>MINING</span><span>BUILD</span></div><p class="small" style="margin-top:10px">Доступные типы перечислены в enum NotificationType текущего исходного кода.</p></div>
+  <div class="subsection"><h3>Управление</h3><div class="pill-list"><span>/notifyclear — очистить уведомления</span><span>/notifytypes — список типов</span></div><p>Команды уведомлений имеют требование уровня оператора. Максимальная явно заданная длительность — 60 секунд; диапазон duration в команде — 1–60 секунд.</p></div>
+</section>
 
-  <!-- ========================================================== -->
-  <!-- 10. КОНФИГУРАЦИЯ -->
-  <div class="accordion-group">
-    <div class="accordion-header" onclick="toggleAccordion(this)">
-      <h2><i class="fas fa-sliders-h"></i> Конфигурация</h2>
-      <span class="arrow"><i class="fas fa-chevron-down"></i></span>
-    </div>
-    <div class="accordion-body">
-
-      <p style="margin-bottom: 20px;">Все настройки хранятся в файле <code>config/FiercyMoney-Config.toml</code>. Основные параметры:</p>
-
-      <h3 style="color: #4a9eff; margin: 20px 0 10px;"><i class="fas fa-police"></i> Полиция</h3>
-      <div class="config-block">
-        <div class="config-item"><span class="config-key">base_salary</span><span class="config-value">1000</span><span class="config-desc">Базовая зарплата полицейского</span></div>
-        <div class="config-item"><span class="config-key">bonus_per_arrest</span><span class="config-value">500</span><span class="config-desc">Премия за арест</span></div>
-        <div class="config-item"><span class="config-key">jail_time_1_star</span><span class="config-value">20</span><span class="config-desc">Срок за 1 звезду (минуты)</span></div>
-        <div class="config-item"><span class="config-key">jail_time_6_star</span><span class="config-value">150</span><span class="config-desc">Срок за 6 звёзд (минуты)</span></div>
-      </div>
-
-      <h3 style="color: #4a9eff; margin: 20px 0 10px;"><i class="fas fa-gavel"></i> Тюрьма</h3>
-      <div class="config-block">
-        <div class="config-item"><span class="config-key">clicksNeeded</span><span class="config-value">20</span><span class="config-desc">Кликов для разрушения стены</span></div>
-        <div class="config-item"><span class="config-key">baseChance</span><span class="config-value">20</span><span class="config-desc">Базовый шанс отмычки (%)</span></div>
-        <div class="config-item"><span class="config-key">maxChance</span><span class="config-value">60</span><span class="config-desc">Максимальный шанс отмычки (%)</span></div>
-        <div class="config-item"><span class="config-key">cooldownMs</span><span class="config-value">300</span><span class="config-desc">Задержка между кликами (мс)</span></div>
-        <div class="config-item"><span class="config-key">max_cells</span><span class="config-value">50</span><span class="config-desc">Максимум камер</span></div>
-      </div>
-
-      <h3 style="color: #4a9eff; margin: 20px 0 10px;"><i class="fas fa-briefcase"></i> Работы</h3>
-      <div class="config-block">
-        <div class="config-item"><span class="config-key">reward_per_box</span><span class="config-value">250</span><span class="config-desc">Награда за коробку (грузчик)</span></div>
-        <div class="config-item"><span class="config-key">iron_price</span><span class="config-value">50</span><span class="config-desc">Цена железной руды</span></div>
-        <div class="config-item"><span class="config-key">diamond_price</span><span class="config-value">500</span><span class="config-desc">Цена алмазной руды</span></div>
-        <div class="config-item"><span class="config-key">reward_per_point</span><span class="config-value">100</span><span class="config-desc">Награда за точку таксиста</span></div>
-        <div class="config-item"><span class="config-key">reward_per_crop</span><span class="config-value">10</span><span class="config-desc">Награда за урожай</span></div>
-        <div class="config-item"><span class="config-key">harvest_time</span><span class="config-value">15</span><span class="config-desc">Время сбора урожая (сек)</span></div>
-        <div class="config-item"><span class="config-key">load_time_seconds</span><span class="config-value">60</span><span class="config-desc">Время загрузки (перевозчик)</span></div>
-        <div class="config-item"><span class="config-key">vehicle_escape_time</span><span class="config-value">120</span><span class="config-desc">Время на возвращение в транспорт (сек)</span></div>
-      </div>
-
-      <h3 style="color: #4a9eff; margin: 20px 0 10px;"><i class="fas fa-handcuffs"></i> Наручники</h3>
-      <div class="config-block">
-        <div class="config-item"><span class="config-key">pickpocket_time_seconds</span><span class="config-value">15</span><span class="config-desc">Время взлома наручников (сек)</span></div>
-        <div class="config-item"><span class="config-key">pickpocket_chance_percent</span><span class="config-value">75</span><span class="config-desc">Шанс взлома наручников (%)</span></div>
-        <div class="config-item"><span class="config-key">follow_teleport_distance</span><span class="config-value">8.0</span><span class="config-desc">Дистанция телепортации при ведении</span></div>
-        <div class="config-item"><span class="config-key">follow_pull_distance</span><span class="config-value">2.0</span><span class="config-desc">Дистанция подтягивания при ведении</span></div>
-      </div>
-
-      <h3 style="color: #4a9eff; margin: 20px 0 10px;"><i class="fas fa-dice"></i> Казино</h3>
-      <div class="config-block">
-        <div class="config-item"><span class="config-key">enabled</span><span class="config-value">true</span><span class="config-desc">Включить казино</span></div>
-        <div class="config-item"><span class="config-key">min_bet</span><span class="config-value">50</span><span class="config-desc">Минимальная ставка</span></div>
-        <div class="config-item"><span class="config-key">max_bet</span><span class="config-value">1000000</span><span class="config-desc">Максимальная ставка</span></div>
-      </div>
-
-      <div class="note">
-        <strong>📁 Расположение:</strong> <code>config/FiercyMoney-Config.toml</code>. После изменения используй <code>/rmreload</code>.
-      </div>
-    </div>
+<section class="section" id="items">
+  <div class="section-head"><div><div class="kicker">18 / Registry</div><h2>Каталог предметов</h2><p>Предметы, зарегистрированные в моде. Текстуры взяты из ресурсов мода.</p></div></div>
+  <p class="lead">Ниже приведены registry ID. Это стабильные идентификаторы для команд выдачи, конфигураций и интеграций. Для выдачи предмета используется пространство имён <code class="inline-code">russianmoneymod</code>.</p>
+  <h3>Наличные и финансовые предметы</h3><div class="item-grid">
+    <div class="item"><img src="assets/items/50_rubliei.png" alt="50 рублей"><b>50 рублей</b><code>50_rubliei</code></div>
+    <div class="item"><img src="assets/items/100_rubliei.png" alt="100 рублей"><b>100 рублей</b><code>100_rubliei</code></div>
+    <div class="item"><img src="assets/items/200_rubliei.png" alt="200 рублей"><b>200 рублей</b><code>200_rubliei</code></div>
+    <div class="item"><img src="assets/items/500_rubliei.png" alt="500 рублей"><b>500 рублей</b><code>500_rubliei</code></div>
+    <div class="item"><img src="assets/items/1000_rubliei.png" alt="1000 рублей"><b>1 000 рублей</b><code>1000_rubliei</code></div>
+    <div class="item"><img src="assets/items/5000_rubliei.png" alt="5000 рублей"><b>5 000 рублей</b><code>5000_rubliei</code></div>
+    <div class="item"><img src="assets/items/bank_card_standart.png" alt="Стандартная карта"><b>Стандартная карта</b><code>bank_card_standart</code></div>
+    <div class="item"><img src="assets/items/bank_card_gold.png" alt="Золотая карта"><b>Золотая карта</b><code>bank_card_gold</code></div>
+    <div class="item"><img src="assets/items/bank_card_platinum.png" alt="Платиновая карта"><b>Платиновая карта</b><code>bank_card_platinum</code></div>
+    <div class="item"><img src="assets/items/wallet.png" alt="Кошелёк"><b>Кошелёк</b><code>wallet</code></div>
+    <div class="item"><img src="assets/items/phone.png" alt="Телефон"><b>Телефон</b><code>phone</code></div>
   </div>
-
-  <!-- ========================================================== -->
-  <!-- 11. АДМИНИСТРАТИВНЫЕ ПРЕДМЕТЫ -->
-  <div class="accordion-group">
-    <div class="accordion-header" onclick="toggleAccordion(this)">
-      <h2><i class="fas fa-box"></i> Административные предметы</h2>
-      <span class="arrow"><i class="fas fa-chevron-down"></i></span>
-    </div>
-    <div class="accordion-body">
-      <p>В креативной вкладке доступны специальные предметы для управления:</p>
-      <ul style="list-style: none; padding: 10px 0;">
-        <li style="padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.04);">
-          <i class="fas fa-eraser" style="color: #ff6b6b; width: 30px;"></i>
-          <strong>npc_remover</strong> – удаляет любую сущность (ПКМ по ней).
-        </li>
-        <li style="padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.04);">
-          <i class="fas fa-cube" style="color: #ffa94d; width: 30px;"></i>
-          <strong>block_remover</strong> – удаляет любой блок (ПКМ по блоку).
-        </li>
-        <li style="padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.04);">
-          <i class="fas fa-egg" style="color: #ffd93d; width: 30px;"></i>
-          <strong>Яйца спавна NPC</strong> – для всех бригадиров и начальника полиции (ПКМ по блоку).
-        </li>
-        <li style="padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.04);">
-          <i class="fas fa-key" style="color: #4a9eff; width: 30px;"></i>
-          <strong>criminal_lockpick</strong> – криминальная отмычка (ПКМ по игроку в наручниках, активируется ПКМ по воздуху).
-        </li>
-        <li style="padding: 10px 0;">
-          <i class="fas fa-lock" style="color: #ff6b6b; width: 30px;"></i>
-          <strong>lockpick</strong> – тюремная отмычка (выпадает из стены в тюрьме, используется на двери).
-        </li>
-      </ul>
-    </div>
+  <h3 style="margin-top:26px">Работы и ресурсы</h3><div class="item-grid">
+    <div class="item"><img src="assets/items/cargo_box.png" alt="Грузовая коробка"><b>Грузовая коробка</b><code>cargo_box</code></div>
+    <div class="item"><img src="assets/items/lockpick.png" alt="Отмычка"><b>Отмычка</b><code>lockpick</code><p>Элемент механики побега.</p></div>
+    <div class="item"><img src="assets/items/criminal_lockpick.png" alt="Криминальная отмычка"><b>Криминальная отмычка</b><code>criminal_lockpick</code></div>
+    <div class="item"><div style="font-size:48px;line-height:64px">⛓</div><b>Добытое железо</b><code>mined_iron</code></div>
+    <div class="item"><div style="font-size:48px;line-height:64px">🟨</div><b>Добытое золото</b><code>mined_gold</code></div>
+    <div class="item"><div style="font-size:48px;line-height:64px">💎</div><b>Добытый алмаз</b><code>mined_diamond</code></div>
   </div>
-
-  <!-- ПОДВАЛ -->
-  <div style="border-top: 1px solid rgba(255,255,255,0.05); margin-top: 50px; padding-top: 30px; text-align: center; color: rgba(255,255,255,0.25); font-size: 0.85rem;">
-    <p>© 2026 Fiercy Money · Версия 1.21.1 · <i class="fas fa-heart" style="color: #ff6b6b;"></i> Made with love</p>
-    <p style="margin-top: 6px;">
-      <i class="fab fa-discord" style="margin: 0 8px;"></i>
-      <i class="fab fa-telegram" style="margin: 0 8px;"></i>
-      <i class="fab fa-github" style="margin: 0 8px;"></i>
-      <i class="fab fa-youtube" style="margin: 0 8px;"></i>
-    </p>
+  <h3 style="margin-top:26px">Полиция, криминал и документы</h3><div class="item-grid">
+    <div class="item"><img src="assets/items/handcuffs.png" alt="Наручники"><b>Наручники</b><code>handcuffs</code></div>
+    <div class="item"><img src="assets/items/handcuff_key.png" alt="Ключ"><b>Ключ от наручников</b><code>handcuff_key</code></div>
+    <div class="item"><img src="assets/items/rope.png" alt="Верёвка"><b>Верёвка</b><code>rope</code></div>
+    <div class="item"><img src="assets/items/bandit_bag.png" alt="Мешок"><b>Бандитский мешок</b><code>bandit_bag</code></div>
+    <div class="item"><img src="assets/items/pasport.png" alt="Паспорт"><b>Паспорт</b><code>pasport</code></div>
+    <div class="item"><img src="assets/items/licenzi.png" alt="Лицензия"><b>Лицензия</b><code>licenzi</code></div>
+    <div class="item"><img src="assets/items/prava.png" alt="Права"><b>Права</b><code>prava</code></div>
+    <div class="item"><img src="assets/items/zemla.png" alt="Земля"><b>Документ на землю</b><code>zemla</code></div>
+    <div class="item"><img src="assets/items/ydo_fsb.png" alt="Удостоверение ФСБ"><b>Удостоверение ФСБ</b><code>ydo_fsb</code></div>
+    <div class="item"><img src="assets/items/ydo_mvd.png" alt="Удостоверение МВД"><b>Удостоверение МВД</b><code>ydo_mvd</code></div>
+    <div class="item"><div style="font-size:48px;line-height:64px">🧭</div><b>Полицейский компас</b><code>police_compass</code></div>
+    <div class="item"><img src="assets/items/doshirakc.png" alt="Доширак"><b>Доширак</b><code>doshirakc</code></div>
+    <div class="item"><img src="assets/items/npc_remover.png" alt="Удалитель NPC"><b>Удалитель NPC</b><code>npc_remover</code></div>
+    <div class="item"><img src="assets/items/block_remover.png" alt="Удалитель блоков"><b>Удалитель блоков</b><code>block_remover</code></div>
   </div>
+  <h3 style="margin-top:26px">Лотерейные билеты</h3><div class="item-grid">
+    <div class="item"><img src="assets/items/lottery_ticket_common.png" alt="Обычный билет"><b>Обычный билет</b><code>lottery_ticket_common</code></div>
+    <div class="item"><img src="assets/items/lottery_ticket_rare.png" alt="Редкий билет"><b>Редкий билет</b><code>lottery_ticket_rare</code></div>
+    <div class="item"><img src="assets/items/lottery_ticket_epic.png" alt="Эпический билет"><b>Эпический билет</b><code>lottery_ticket_epic</code></div>
+    <div class="item"><img src="assets/items/lottery_ticket_legendary.png" alt="Легендарный билет"><b>Легендарный билет</b><code>lottery_ticket_legendary</code></div>
+  </div>
+  <h3 style="margin-top:26px">Яйца призыва NPC</h3><div class="table-wrap"><table class="table"><thead><tr><th>Registry ID</th><th>NPC / роль</th></tr></thead><tbody><tr><td><code>loader_npc_spawn_egg</code></td><td>NPC бригадира грузчиков.</td></tr><tr><td><code>miner_npc_spawn_egg</code></td><td>NPC бригадира шахтёров.</td></tr><tr><td><code>farmer_npc_spawn_egg</code></td><td>NPC бригадира фермеров.</td></tr><tr><td><code>taxi_npc_spawn_egg</code></td><td>NPC таксиста/диспетчера.</td></tr><tr><td><code>police_chief_spawn_egg</code></td><td>NPC начальника полиции.</td></tr></tbody></table></div>
+  <p class="small">Идентификаторы предметов, их типы и stack size определяются регистрацией в ModItems. Для предметов без индивидуальной игровой логики выше указано только наличие в реестре — функциональность не подразумевается автоматически.</p>
+</section>
 
+<section class="section" id="blocks">
+  <div class="section-head"><div><div class="kicker">19 / Block registry</div><h2>Каталог блоков</h2><p>Блоки, создающие точки работы, операции банка и элементы тюрьмы.</p></div></div>
+  <div class="grid three">
+    <div class="card"><img src="assets/blocks/atm.png" alt="Банкомат" style="width:100%;height:130px;object-fit:contain;background:#0a111c;border-radius:10px;margin-bottom:12px"><h3>Банкомат</h3><p><code>russianmoneymod:atm</code><br>Открывает GUI ATM для операций с банковской картой и балансом.</p></div>
+    <div class="card"><img src="assets/blocks/loader_start.png" alt="Старт грузчика" style="width:100%;height:130px;object-fit:contain;background:#0a111c;border-radius:10px;margin-bottom:12px"><h3>Точка старта грузчика</h3><p><code>loader_start</code><br>Обозначает стартовую точку задания грузчика.</p></div>
+    <div class="card"><img src="assets/blocks/loader_end.png" alt="Финиш грузчика" style="width:100%;height:130px;object-fit:contain;background:#0a111c;border-radius:10px;margin-bottom:12px"><h3>Точка финиша грузчика</h3><p><code>loader_end</code><br>Обозначает сдачу груза и завершение маршрута.</p></div>
+    <div class="card"><div style="font-size:64px;text-align:center;padding:25px;background:#0a111c;border-radius:10px;margin-bottom:12px">🧱</div><h3>Стена тюрьмы</h3><p><code>prison_wall</code><br>Участвует в механике побега; заключённый взаимодействует с ней нужное число раз.</p></div>
+    <div class="card"><div style="font-size:64px;text-align:center;padding:25px;background:#0a111c;border-radius:10px;margin-bottom:12px">🚪</div><h3>Дверь тюрьмы</h3><p><code>prison_door</code><br>Специальная дверь, открываемая отмычкой при побеге.</p></div>
+    <div class="card"><div style="font-size:64px;text-align:center;padding:25px;background:#0a111c;border-radius:10px;margin-bottom:12px">⛏</div><h3>Точки добычи руды</h3><p><code>mining_spot_iron</code>, <code>mining_spot_gold</code>, <code>mining_spot_diamond</code><br>Три типа интерактивных точек для работы шахтёра.</p></div>
+  </div>
+  <p class="small">В реестре также сохранён устаревший Java-алиас <code>MINING_SPOT</code>, который указывает на железную точку. Это не отдельный блок с новым registry ID.</p>
+</section>
+
+<section class="section" id="commands">
+  <div class="section-head"><div><div class="kicker">20 / Command reference</div><h2>Полный справочник команд</h2><p>Команды, подключённые в текущем коде проекта. Введите часть команды или описания, чтобы отфильтровать список.</p></div><span class="tag" id="commandCounter">Загрузка…</span></div>
+  <div class="notice info"><span class="nicon">⌘</span><div><strong>Как пользоваться.</strong> Символы <code>&lt;...&gt;</code> обозначают обязательный аргумент; <code>[...]</code> — необязательный. Команды с пометкой «Оператор» требуют права уровня 2 или соответствующей административной проверки. Некоторые действия доступны только в определённом состоянии (например, на смене или в заключении).</div></div>
+  <div class="command-tools"><input id="commandSearch" type="search" placeholder="Поиск: /bank transfer, создать налог, гараж…"><select id="commandCategory"><option value="">Все разделы</option></select><select id="commandAccess"><option value="">Любой доступ</option><option value="Игрок">Игрок</option><option value="Условный">Условный / по роли</option><option value="Оператор">Оператор / администратор</option></select><span class="command-count" id="commandCount"></span></div>
+  <div class="table-wrap" style="margin-top:0"><div id="commandList"></div><div class="no-results" id="noCommands" hidden>По этому запросу команд не найдено.</div></div>
+  <p class="small">Справочник отражает команды, регистрация которых включена в <code>RussianMoneyMod.registerCommands()</code>. Криптокоманды исключены: регистрация <code>CryptoCommand</code> закомментирована. Административные проверки могут дополнительно зависеть от роли, смены, расстояния или состояния игрока.</p>
+</section>
+
+<section class="section" id="config">
+  <div class="section-head"><div><div class="kicker">21 / Server settings</div><h2>Конфигурация сервера</h2><p>Основные параметры ServerConfig и значения по умолчанию в текущем коде.</p></div></div>
+  <p class="lead">Файл конфигурации создаётся NeoForge в каталоге <code class="inline-code">config/FiercyMoney-Config.toml</code>. Настройки сгруппированы по подсистемам. Список ниже — удобная выжимка наиболее важных параметров, а не замена полному TOML-файлу: полный набор значений и комментарии всегда следует сверять с файлом именно установленной версии.</p>
+  <div class="notice info"><span class="nicon">⚙</span><div><strong>Перезагрузка конфигурации.</strong> После правок остановите сервер перед редактированием файла. В игре администратор может использовать <code>/rmreload</code> для параметров, которые поддерживают перезагрузку, и <code>/rmconfig</code> для просмотра текущих настроек.</div></div>
+  <div class="subsection"><h3>Полиция</h3><div class="config-row"><code>npc_name</code><span>Начальник полиции</span><span>Имя NPC начальника.</span></div><div class="config-row"><code>npc_invulnerable</code><span>true</span><span>Неуязвимость NPC начальника.</span></div><div class="config-row"><code>min_rank_for_arrest</code><span>1</span><span>Минимальный ранг для ареста (диапазон 1–5).</span></div><div class="config-row"><code>arrest_cooldown</code><span>30 сек</span><span>Задержка между арестами.</span></div><div class="config-row"><code>base_salary</code><span>1 000 ₽</span><span>Базовая зарплата.</span></div><div class="config-row"><code>bonus_per_arrest</code><span>500 ₽</span><span>Премия за арест.</span></div><div class="config-row"><code>jail_time_1_star … jail_time_6_star</code><span>20 / 40 / 60 / 90 / 120 / 150</span><span>Время заключения в минутах по количеству звёзд.</span></div>
+  </div>
+  <div class="subsection"><h3>Тюрьма и зарплаты</h3><div class="config-row"><code>max_cells</code><span>50</span><span>Максимальное количество камер.</span></div><div class="config-row"><code>default_jail_time</code><span>10 мин</span><span>Время по умолчанию для административной посадки.</span></div><div class="config-row"><code>notify_on_jail / notify_on_release</code><span>true / true</span><span>Уведомления при посадке и освобождении.</span></div><div class="config-row"><code>salary_interval_minutes</code><span>60</span><span>Интервал регулярных выплат.</span></div><div class="config-row"><code>payday_normal_mode</code><span>true</span><span>Обычный режим PayDay.</span></div>
+  </div>
+  <div class="subsection"><h3>Казино и лотерея</h3><div class="config-row"><code>casino.enabled</code><span>true</span><span>Включает игровые команды казино.</span></div><div class="config-row"><code>casino.min_bet</code><span>50 ₽</span><span>Минимальная ставка.</span></div><div class="config-row"><code>casino.max_bet</code><span>1 000 000 ₽</span><span>Максимальная ставка.</span></div><div class="config-row"><code>lottery.*</code><span>Несколько наборов</span><span>Для common / rare / epic / legendary задаются цена, шанс проигрыша и призы.</span></div>
+  </div>
+  <div class="subsection"><h3>Фракции и работы</h3><div class="config-row"><code>faction.min_name_length / max_name_length</code><span>3 / 20</span><span>Границы длины имени фракции.</span></div><div class="config-row"><code>faction.min_salary / max_salary</code><span>1 000 / 100 000 ₽</span><span>Допустимые значения зарплаты.</span></div><div class="config-row"><code>faction.salary_interval_minutes</code><span>60</span><span>Интервал выплат фракции.</span></div><div class="config-row"><code>jobs.max_level</code><span>10</span><span>Общий предел уровня для системы работ.</span></div><div class="config-row"><code>courier.enabled / base_reward</code><span>true / 200 ₽</span><span>Флаг и базовая награда курьерской ветки, если она используется сборкой.</span></div>
+  </div>
+  <div class="subsection"><h3>Шахтёр, грузчик и перевозчик</h3><div class="config-row"><code>miner.iron_respawn_seconds</code><span>180</span><span>Восстановление точки железа.</span></div><div class="config-row"><code>miner.gold_respawn_seconds</code><span>360</span><span>Восстановление точки золота.</span></div><div class="config-row"><code>miner.diamond_respawn_seconds</code><span>720</span><span>Восстановление точки алмаза.</span></div><div class="config-row"><code>miner.iron_price / gold_price / diamond_price</code><span>50 / 150 / 500 ₽</span><span>Цены ресурсов при сдаче.</span></div><div class="config-row"><code>loader.level_up_requirements</code><span>[150, 300]</span><span>Порог прогресса для повышения уровня грузчика.</span></div><div class="config-row"><code>loader.level_rewards</code><span>[250, 300, 400]</span><span>Награды уровней в рублях.</span></div><div class="config-row"><code>loader.max_level</code><span>3</span><span>Максимальный уровень этой системы.</span></div><div class="config-row"><code>transport.load_time / unload_time</code><span>60 / 60 сек</span><span>Время загрузки и разгрузки.</span></div><div class="config-row"><code>transport.base_reward</code><span>1 000 ₽</span><span>Базовая награда перевозчика.</span></div><div class="config-row"><code>transport.require_vehicle</code><span>true</span><span>Требуется транспортное средство.</span></div><div class="config-row"><code>transport.vehicle_escape_time</code><span>120 сек</span><span>Время на возвращение к транспорту.</span></div><div class="config-row"><code>taxi.reward_per_point</code><span>100 ₽</span><span>Награда за точку маршрута.</span></div><div class="config-row"><code>farm.reward_per_crop / harvest_time</code><span>10 ₽ / 15 сек</span><span>Награда за сбор и время сбора.</span></div>
+  </div>
+  <div class="subsection"><h3>Наручники и бандиты</h3><div class="config-row"><code>handcuffs.pickpocket_time_seconds</code><span>15</span><span>Время попытки взлома наручников.</span></div><div class="config-row"><code>handcuffs.pickpocket_chance_percent</code><span>75%</span><span>Шанс успешного взлома.</span></div><div class="config-row"><code>handcuffs.remove_lockpick_on_pickpocket</code><span>true</span><span>Удалять ли отмычку после использования.</span></div><div class="config-row"><code>handcuffs.follow_pull_distance</code><span>2.0</span><span>Дистанция подтягивания при конвоировании.</span></div><div class="config-row"><code>handcuffs.follow_teleport_distance</code><span>8.0</span><span>Дистанция телепортации при отставании.</span></div><div class="config-row"><code>bandit.untie_time_seconds</code><span>15</span><span>Время самостоятельной попытки освобождения.</span></div><div class="config-row"><code>bandit.untie_chance_percent</code><span>5%</span><span>Шанс самостоятельного освобождения.</span></div><div class="config-row"><code>bandit.scissors_untie_time_seconds</code><span>5</span><span>Время освобождения ножницами.</span></div><div class="config-row"><code>bandit.clicks_per_second</code><span>10</span><span>Норматив кликов в секунду, ограниченный допустимым диапазоном.</span></div>
+  </div>
+  <div class="subsection"><h3>Банк, карты, офшор и маркетплейс</h3><div class="config-row"><code>bank.offshore_commission_percent</code><span>10%</span><span>Общая ставка/значение по умолчанию.</span></div><div class="config-row"><code>bank.payday_amount</code><span>500 ₽</span><span>Значение выплаты PayDay, если используется соответствующей подсистемой.</span></div><div class="config-row"><code>bank_cards.enabled</code><span>true</span><span>Включает банковские карты.</span></div><div class="config-row"><code>bank_cards.cards</code><span>Standart 10 / Gold 7 / Platinum 5</span><span>Настройки типов и комиссий карт.</span></div><div class="config-row"><code>offshore.enabled</code><span>true</span><span>Включает офшор.</span></div><div class="config-row"><code>phone.enabled</code><span>true</span><span>Включает телефон.</span></div><div class="config-row"><code>phone.card_price_*</code><span>0 / 5 000 / 15 000 ₽</span><span>Цены карт в приложении.</span></div><div class="config-row"><code>market.enabled</code><span>true</span><span>Включает маркетплейс.</span></div>
+  </div>
+  <div class="subsection"><h3>Налоги, криптовалюта и гараж</h3><div class="config-row"><code>tax.enabled</code><span>true</span><span>Флаг налоговой системы.</span></div><div class="config-row"><code>tax.tax_interval_hours</code><span>3</span><span>Конфигурационное значение; не все активные таймеры читаются из TOML.</span></div><div class="config-row"><code>tax.warn_minutes / block_minutes</code><span>20 / 30</span><span>Поля присутствуют в конфигурации; фактические константы цикла отмечены выше.</span></div><div class="config-row"><code>crypto.max_daily_change_percent</code><span>20</span><span>Ограничитель в конфиге криптовалютной подсистемы; сама подсистема сейчас отключена.</span></div><div class="config-row"><code>crypto.min_price_multiplier / max_price_multiplier</code><span>0.05 / 20.0</span><span>Нижний и верхний множитель цены; актуальная торговля отключена.</span></div><div class="config-row"><code>garage.max_vehicles_per_player</code><span>3</span><span>Лимит транспортных средств владельца.</span></div><div class="config-row"><code>garage.park_cooldown_seconds / unpark_cooldown_seconds</code><span>5 / 5</span><span>Пауза парковки и возвращения машины.</span></div><div class="config-row"><code>garage.teleport_cooldown_seconds / teleport_cost</code><span>30 сек / 500 ₽</span><span>Пауза и стоимость удалённого вызова транспорта.</span></div><div class="config-row"><code>garage.allow_trading</code><span>true</span><span>Разрешить торговлю транспортом.</span></div><div class="config-row"><code>garage.max_sale_price</code><span>1 000 000 ₽</span><span>Максимальная цена объявления.</span></div></div>
+  <div class="notice danger"><span class="nicon">!</span><div><strong>Обратите внимание.</strong> Некоторые старые значения из страницы wiki могут отличаться от реальной конфигурации или не влиять на действующий код. Проверяйте `FiercyMoney-Config.toml` именно той сборки, которая запущена на сервере. Особенно это важно для таймеров ФНС и отключённой криптовалютной подсистемы.</div></div>
+</section>
+
+<section class="section" id="technical">
+  <div class="section-head"><div><div class="kicker">22 / Developer notes</div><h2>Техническая информация и заметки</h2><p>Что полезно знать администратору сервера и разработчику.</p></div></div>
+  <div class="grid">
+    <div class="card"><h3>Идентификаторы проекта</h3><p><b>Mod ID:</b> <code>russianmoneymod</code><br><b>Имя:</b> FiercyMoney<br><b>Версия Minecraft:</b> 1.21.1<br><b>Платформа:</b> NeoForge<br><b>Java:</b> 21<br><b>Версия проекта в репозитории:</b> 1.0.0.</p></div>
+    <div class="card"><h3>Конфигурация</h3><p>Серверный файл зарегистрирован NeoForge как <code>FiercyMoney-Config.toml</code>. Его расположение — <code>config/FiercyMoney-Config.toml</code>. Команды администрирования: <code>/rmreload</code> и <code>/rmconfig</code>.</p></div>
+    <div class="card"><h3>Сохранение данных</h3><p>Ряд систем используют SavedData мира (например, банковская система/данные фракций и другие менеджеры), а состояние отдельных игроков — persistent data и NBT. Делайте копию мира перед миграцией или заменой JAR.</p></div>
+    <div class="card"><h3>Интерфейсы и сеть</h3><p>GUI телефона, банкомата, кошелька, аукциона, обыска и других экранов используют меню/сетевые пакеты. Для многопользовательской игры проверяйте работу на выделенном сервере, а не только в одиночном мире.</p></div>
+  </div>
+  <div class="subsection"><h3>Что в текущей версии отключено или требует оговорки</h3>
+    <div class="table-wrap"><table class="table"><thead><tr><th>Функция</th><th>Состояние</th><th>Почему так указано</th></tr></thead><tbody>
+    <tr><td>Криптовалютная торговля</td><td><span class="tag red">Отключена</span></td><td>Регистрация CryptoCommand выключена; при запуске сервера список валют очищается; переход к экрану криптовалюты из телефона отключён.</td></tr>
+    <tr><td>Кнопка «Крипта» в меню телефона</td><td><span class="tag gold">Неактивна</span></td><td>Ярлык/идентификатор присутствует, но обработчик перехода закомментирован.</td></tr>
+    <tr><td>Отдельные документы из каталога</td><td><span class="tag gold">Только предмет</span></td><td>Регистрация в ModItems не гарантирует отдельную прикладную механику; для паспорта механика реализована отдельно.</td></tr>
+    <tr><td>Защита участка от разрушения</td><td><span class="tag gold">Не подтверждена</span></td><td>В изученной реализации PlotSystem присутствуют данные владения/цены и налог, но нельзя обещать полноценный региональный claim без соответствующего кода.</td></tr>
+    </tbody></table></div>
+  </div>
+  <div class="subsection"><h3>Обратная связь и обновление документации</h3><p>Если в новой сборке изменились названия команд, аргументы, значения конфига или поведение GUI, обновляйте wiki вместе с изменением исходников. Самый надёжный источник истины — код зарегистрированной команды, конфигурационная спецификация и активные обработчики событий, а не старое описание или рекламная карточка.</p><div class="hero-actions"><a class="btn secondary" href="https://github.com/MENDI213/FiercyMoney/issues" target="_blank" rel="noopener">Сообщить об ошибке ↗</a><a class="btn secondary" href="https://github.com/MENDI213/FiercyMoney" target="_blank" rel="noopener">Открыть GitHub ↗</a></div></div>
+</section>
+
+<footer class="footer"><strong>FiercyMoney Wiki</strong> · Документация проекта <span style="float:right">Minecraft 1.21.1 · NeoForge</span><br><span>Составлено по текущему исходному коду репозитория и ресурсам мода. Параметры, помеченные как значения по умолчанию, могут быть изменены серверной конфигурацией.</span></footer>
+</main>
 </div>
-
+<button class="backtop" id="backtop" aria-label="Наверх">↑</button>
 <script>
-  function toggleAccordion(header) {
-    const group = header.closest('.accordion-group');
-    if (group) group.classList.toggle('open');
-  }
+const COMMANDS = [
+  ['/money','Показать сумму наличных купюр в инвентаре.','Экономика','Игрок'],
+  ['/createaccount','Создать личный банковский счёт, если он ещё не создан.','Банк','Игрок'],
+  ['/bank balance','Посмотреть баланс своего банковского счёта.','Банк','Игрок'],
+  ['/bank balanceof <игрок>','Посмотреть баланс другого игрока; поддерживается поиск по имени офлайн-игрока.','Банк','Игрок'],
+  ['/bank transfer <игрок> <сумма>','Перевести деньги на банковский счёт другого игрока. Сумма 1–1 000 000 ₽ за операцию.','Банк','Игрок'],
+  ['/bank info','Показать подробную информацию о своём счёте.','Банк','Игрок'],
+  ['/bank top [лимит]','Показать рейтинг богатейших банковских счетов; лимит 1–50, по умолчанию 10.','Банк','Игрок'],
+  ['/issuecard [игрок]','Выдать банковскую карту себе или указанному игроку.','Банк','Оператор'],
+  ['/givecard <игрок> <тип>','Выдать карту указанного типа: Standart, Gold или Platinum.','Банк','Оператор'],
+  ['/setbalance <игрок> <сумма>','Установить банковский баланс игрока; поддерживается имя офлайн-игрока.','Банк','Оператор'],
+  ['/bank givemoney <игрок> <сумма>','Начислить деньги на банковский счёт игрока.','Банк','Оператор'],
+  ['/bank take <игрок> <сумма>','Списать указанную сумму с банковского счёта игрока.','Банк','Оператор'],
+  ['/bank freeze <игрок> <часы> <причина>','Заморозить банковский счёт на 1–720 часов с записью причины.','Банк','Оператор'],
+  ['/bank unfreeze <игрок>','Снять административную заморозку счёта.','Банк','Оператор'],
+  ['/offshore balance','Посмотреть остаток на офшорном счёте.','Банк','Игрок'],
+  ['/offshore deposit <сумма>','Внести деньги на офшорный счёт с учётом комиссии.','Банк','Игрок'],
+  ['/offshore withdraw <сумма>','Вывести деньги с офшорного счёта с учётом комиссии.','Банк','Игрок'],
+  ['/f join <фракция>','Вступить во фракцию после приглашения.','Фракции','Условный'],
+  ['/f leave','Покинуть текущую фракцию.','Фракции','Игрок'],
+  ['/f my','Посмотреть сведения о своей фракции.','Фракции','Игрок'],
+  ['/faction create <название> <зарплата>','Создать фракцию и задать размер зарплаты.','Фракции','Оператор'],
+  ['/faction delete <название>','Удалить фракцию.','Фракции','Оператор'],
+  ['/faction invite <игрок> <фракция>','Пригласить игрока во фракцию.','Фракции','Оператор'],
+  ['/faction kick <игрок> <фракция>','Исключить игрока из фракции.','Фракции','Оператор'],
+  ['/faction setsalary <фракция> <сумма>','Изменить размер зарплаты фракции.','Фракции','Оператор'],
+  ['/faction list','Вывести зарегистрированные фракции.','Фракции','Оператор'],
+  ['/faction info <фракция>','Показать сведения о фракции.','Фракции','Оператор'],
+  ['/faction paysalaries','Запустить выплату зарплат участникам фракций.','Фракции','Оператор'],
+  ['/plotcreate <название> <цена>','Создать участок с именем и стоимостью.','Участки','Оператор'],
+  ['/plotdel <название>','Удалить участок из системы.','Участки','Оператор'],
+  ['/plotbuy <название>','Купить доступный участок.','Участки','Игрок'],
+  ['/plotsell <название>','Продать собственный участок системе.','Участки','Игрок'],
+  ['/coinflip <ставка> <1|2>','Сыграть в орёл/решку против казино.','Казино','Игрок'],
+  ['/coinflipp <игрок> <ставка> <1|2>','Вызвать другого игрока на дуэль в орёл/решку.','Казино','Игрок'],
+  ['/coinaccept','Принять приглашение на дуэль в монетку.','Казино','Условный'],
+  ['/coindeny','Отклонить приглашение на дуэль в монетку.','Казино','Условный'],
+  ['/dice <ставка> <число 2–12>','Сыграть в кости против казино, указав сумму двух кубиков.','Казино','Игрок'],
+  ['/diceduel <игрок> <ставка>','Вызвать игрока на дуэль в кости.','Казино','Игрок'],
+  ['/diceaccept','Принять приглашение на дуэль в кости.','Казино','Условный'],
+  ['/dicedeny','Отклонить приглашение на дуэль в кости.','Казино','Условный'],
+  ['/spawnloader','Создать NPC бригадира грузчиков.','Работы','Оператор'],
+  ['/spawnminer','Создать NPC бригадира шахтёров.','Работы','Оператор'],
+  ['/spawnfarmer','Создать NPC бригадира фермеров.','Работы','Оператор'],
+  ['/spawntaxi','Создать NPC такси/диспетчера.','Работы','Оператор'],
+  ['/sell','Сдать добытые ресурсы шахтёра; требуется активная работа/смена.','Работы','Условный'],
+  ['/farmaddcrop','Установить точку урожая на текущей позиции.','Работы','Оператор'],
+  ['/farmaddmill','Установить точку мельницы на текущей позиции.','Работы','Оператор'],
+  ['/farminfo','Показать информацию о настройке фермы.','Работы','Условный'],
+  ['/farmstart','Начать фермерский цикл.','Работы','Условный'],
+  ['/farmcancel','Отменить текущий фермерский цикл.','Работы','Условный'],
+  ['/taxiroute <название>','Создать маршрут такси.','Работы','Оператор'],
+  ['/taxiaddpoint <маршрут> <название>','Добавить точку маршрута в текущей позиции.','Работы','Оператор'],
+  ['/taxiremovepoint <маршрут> <индекс>','Удалить точку маршрута по индексу.','Работы','Оператор'],
+  ['/taxiroutes','Показать список маршрутов такси.','Работы','Оператор'],
+  ['/taxideleteroute <название>','Удалить маршрут такси.','Работы','Оператор'],
+  ['/taxitake','Взять доступный маршрут такси. Для маршрута требуется не менее двух точек.','Работы','Игрок'],
+  ['/taxiend','Завершить поездку и получить начисленную награду.','Работы','Условный'],
+  ['/taxicancel','Отменить поездку без выплаты за маршрут.','Работы','Условный'],
+  ['/setloadzone','Установить рабочую зону загрузки перевозчика.','Работы','Оператор'],
+  ['/setdeliverypoint <название> <награда>','Создать точку доставки и назначить награду.','Работы','Оператор'],
+  ['/removedeliverypoint <название>','Удалить точку доставки.','Работы','Оператор'],
+  ['/listdeliverypoints','Показать созданные точки доставки.','Работы','Оператор'],
+  ['/loaderconfig','Показать параметры системы грузчика/перевозчика.','Работы','Оператор'],
+  ['/loaderlevel <игрок> <уровень>','Установить уровень грузчика/перевозчика игроку.','Работы','Оператор'],
+  ['/loadercd <игрок>','Сбросить/управлять таймером работы игрока.','Работы','Оператор'],
+  ['/loaderinfo [игрок]','Показать статистику грузчика игрока или вызывающего.','Работы','Условный'],
+  ['/loadertake','Начать задание перевозчика; требуется 3-й уровень и соблюдение условий транспорта.','Работы','Условный'],
+  ['/loadercancel','Отменить текущее задание грузчика/перевозчика.','Работы','Условный'],
+  ['/police info','Показать информацию о полицейской службе/смене.','Полиция','Условный'],
+  ['/police list','Показать список сотрудников полиции.','Полиция','Игрок'],
+  ['/police salaries','Просмотреть зарплаты/ранги полиции.','Полиция','Игрок'],
+  ['/police wantedlist','Показать игроков в розыске.','Полиция','Игрок'],
+  ['/police shift','Показать статистику текущей смены.','Полиция','Условный'],
+  ['/police arrest <игрок>','Арестовать цель в наручниках: требуется активная смена и зона КПЗ.','Полиция','Условный'],
+  ['/police track <игрок>','Настроить полицейский компас на игрока в розыске.','Полиция','Условный'],
+  ['/police su <игрок> <звёзды> <причина>','Выдать розыск от 0 до 6 звёзд с причиной.','Полиция','Условный'],
+  ['/police join <игрок>','Принять игрока в полицию.','Полиция','Оператор'],
+  ['/police setchief <игрок>','Назначить начальника полиции.','Полиция','Оператор'],
+  ['/police promote <игрок>','Повысить ранг сотрудника.','Полиция','Оператор'],
+  ['/police demote <игрок>','Понизить ранг сотрудника.','Полиция','Оператор'],
+  ['/police fire <игрок>','Уволить сотрудника полиции.','Полиция','Оператор'],
+  ['/police setsalary <ранг> <сумма>','Установить зарплату для ранга 1–5 (100–100 000 ₽).','Полиция','Оператор'],
+  ['/police paysalaries','Запустить выплату зарплат полицейским.','Полиция','Оператор'],
+  ['/police spawnchief','Создать NPC начальника полиции.','Полиция','Оператор'],
+  ['/police removechief','Удалить NPC начальника полиции.','Полиция','Оператор'],
+  ['/su <игрок> <звёзды> <причина>','Сокращённая команда назначения розыска.','Полиция','Условный'],
+  ['/wantedlist','Короткий вызов списка разыскиваемых.','Полиция','Игрок'],
+  ['/arrest <игрок>','Короткий вызов команды ареста; действуют те же проверки, что у /police arrest.','Полиция','Условный'],
+  ['/policeinfo','Показать личную информацию о службе полиции.','Полиция','Условный'],
+  ['/leavepolice','Выйти из полиции при соблюдении условий (например, не быть начальником и не находиться на смене).','Полиция','Условный'],
+  ['/setpolicespawn','Установить точку спавна полиции.','Полиция','Оператор'],
+  ['/handcuff <игрок>','Административно надеть наручники на игрока.','Ограничения','Оператор'],
+  ['/unhandcuff <игрок>','Административно снять наручники.','Ограничения','Оператор'],
+  ['/tie <игрок>','Административно связать игрока верёвкой.','Ограничения','Оператор'],
+  ['/untie <игрок>','Снять верёвку с игрока.','Ограничения','Оператор'],
+  ['/bag <игрок>','Надеть бандитский мешок/повязку на игрока.','Ограничения','Оператор'],
+  ['/unbag <игрок>','Снять мешок/повязку.','Ограничения','Оператор'],
+  ['/search <игрок>','Открыть интерфейс обыска; нужны права и соблюдение дистанции/измерения.','Обыск','Условный'],
+  ['/returnitem <itemId>','Вернуть предмет из хранилища изъятого.','Обыск','Оператор'],
+  ['/returnall <игрок>','Вернуть все изъятые вещи указанному игроку.','Обыск','Оператор'],
+  ['/seizedlist <игрок>','Показать изъятые предметы игрока.','Обыск','Оператор'],
+  ['/seizedall','Показать общий список изъятого.','Обыск','Оператор'],
+  ['/clearseized <игрок>','Очистить записи/предметы изъятого для игрока.','Обыск','Оператор'],
+  ['/jailadmin createcell <id> <название>','Создать камеру тюрьмы.','Тюрьма','Оператор'],
+  ['/jailadmin deletecell <id>','Удалить камеру.','Тюрьма','Оператор'],
+  ['/jailadmin cells','Показать список камер.','Тюрьма','Оператор'],
+  ['/jailadmin settransferzone','Установить зону перевода заключённых.','Тюрьма','Оператор'],
+  ['/jailadmin setreleasepoint','Установить точку освобождения.','Тюрьма','Оператор'],
+  ['/jailadmin jail <игрок> <минуты> [причина]','Посадить игрока административно на заданный срок.','Тюрьма','Оператор'],
+  ['/jailadmin release <игрок>','Освободить заключённого.','Тюрьма','Оператор'],
+  ['/jailadmin cellinfo <id>','Показать данные камеры.','Тюрьма','Оператор'],
+  ['/jailadmin settime <игрок> <минуты>','Изменить оставшееся время заключения.','Тюрьма','Оператор'],
+  ['/jailadmin prisoners','Показать текущих заключённых.','Тюрьма','Оператор'],
+  ['/jailadmin info','Показать состояние системы тюрьмы.','Тюрьма','Оператор'],
+  ['/jailadmin setescapepoint','Установить точку, связанную с побегом.','Тюрьма','Оператор'],
+  ['/jailadmin resetescapestats','Сбросить статистику побегов.','Тюрьма','Оператор'],
+  ['/transferprisoner <игрок>','Перевести заключённого по настроенной логике/зоне перевода.','Тюрьма','Условный'],
+  ['/jailtime','Показать оставшееся время заключения.','Тюрьма','Условный'],
+  ['/setjailzone','Задать зону КПЗ вокруг текущей позиции.','Тюрьма','Оператор'],
+  ['/prison setclicks <число>','Установить требуемое число кликов по стене (1–1000).','Побег','Оператор'],
+  ['/prison setbasechance <процент>','Установить базовый шанс взлома отмычкой.','Побег','Оператор'],
+  ['/prison setmaxchance <процент>','Установить максимальный шанс взлома.','Побег','Оператор'],
+  ['/prison setcooldown <мс>','Установить задержку кликов 50–5000 мс.','Побег','Оператор'],
+  ['/prison info','Показать настройки механики побега.','Побег','Оператор'],
+  ['/prison resetplayer <игрок>','Сбросить прогресс/статистику побега игрока.','Побег','Оператор'],
+  ['/prison playerinfo <игрок>','Показать данные побега конкретного игрока.','Побег','Оператор'],
+  ['/taxadmin create <сумма> <причина>','Создать налоговое начисление.','ФНС','Оператор'],
+  ['/taxadmin list <игрок>','Просмотреть начисления игрока.','ФНС','Оператор'],
+  ['/taxadmin forceoverdueall <игрок>','Принудительно перевести налоги игрока в состояние просрочки.','ФНС','Оператор'],
+  ['/taxadmin forcepay <игрок> <taxId>','Принудительно оплатить отдельный налог.','ФНС','Оператор'],
+  ['/taxadmin forcepayall <игрок>','Принудительно оплатить все налоги игрока.','ФНС','Оператор'],
+  ['/taxadmin remove <игрок> <taxId>','Удалить конкретное начисление.','ФНС','Оператор'],
+  ['/taxadmin clear <игрок>','Очистить налоги одного игрока.','ФНС','Оператор'],
+  ['/taxadmin clearall','Очистить налоговые записи всех игроков.','ФНС','Оператор'],
+  ['/taxadmin testplot <игрок> <участок> <цена>','Создать/проверить начисление, связанное с налогом на участок.','ФНС','Оператор'],
+  ['/taxadmin reset','Сбросить статистику/состояние налоговой системы по логике команды.','ФНС','Оператор'],
+  ['/taxadmin extend <игрок> <taxId>','Продлить срок отдельного налога.','ФНС','Оператор'],
+  ['/taxadmin stats','Показать статистику ФНС.','ФНС','Оператор'],
+  ['/taxadmin give <игрок> <сумма>','Добавить налоговое начисление конкретному игроку.','ФНС','Оператор'],
+  ['/taxadmin testmass <игрок> <количество>','Создать тестовые массовые налоговые записи (1–20).','ФНС','Оператор'],
+  ['/taxinspector add <игрок>','Назначить инспектора ФНС.','ФНС','Оператор'],
+  ['/taxinspector remove <игрок>','Снять права инспектора.','ФНС','Оператор'],
+  ['/taxinspector list','Показать список инспекторов.','ФНС','Оператор'],
+  ['/taxcase list','Показать открытые дела.','ФНС','Условный'],
+  ['/taxcase inspect <игрок>','Посмотреть дело игрока.','ФНС','Условный'],
+  ['/taxcase assign <игрок>','Взять налоговое дело в работу.','ФНС','Условный'],
+  ['/taxcase notice <игрок> <причина>','Отправить уведомление о необходимости оплаты.','ФНС','Условный'],
+  ['/taxcase freeze <игрок> <причина>','Заморозить банковский счёт на стандартный срок.','ФНС','Условный'],
+  ['/taxcase freezehours <игрок> <часы> <причина>','Заморозить счёт на 1–6 часов.','ФНС','Условный'],
+  ['/taxcase unfreeze <игрок>','Снять налоговую заморозку.','ФНС','Условный'],
+  ['/taxcase collect <игрок>','Взыскать налоговую задолженность.','ФНС','Условный'],
+  ['/taxcase forceoverdue <игрок> <taxId>','Принудительно сделать налог просроченным.','ФНС','Условный'],
+  ['/taxinfo','Показать налоговую информацию игрока.','ФНС','Игрок'],
+  ['/taxpayall','Оплатить доступные налоги.','ФНС','Игрок'],
+  ['/ah sell <цена>','Выставить предмет из руки как лот (один предмет).','Аукцион','Игрок'],
+  ['/ah sellall <цена>','Выставить весь стак предмета.','Аукцион','Игрок'],
+  ['/ah sellamount <количество> <цена>','Выставить указанное количество (1–64).','Аукцион','Игрок'],
+  ['/ah list','Показать собственные объявления.','Аукцион','Игрок'],
+  ['/ah remove <ID>','Снять собственный лот с продажи.','Аукцион','Игрок'],
+  ['/ahadmin remove <ID>','Удалить лот административно.','Аукцион','Оператор'],
+  ['/ahadmin block <игрок>','Запретить игроку торговать на аукционе.','Аукцион','Оператор'],
+  ['/ahadmin unblock <игрок>','Снять запрет на торговлю.','Аукцион','Оператор'],
+  ['/ahadmin clear','Удалить все активные лоты.','Аукцион','Оператор'],
+  ['/garage','Показать свой гараж.','Гараж','Игрок'],
+  ['/garage list','Показать список своих транспортных средств.','Гараж','Игрок'],
+  ['/garage help','Показать подсказки по гаражу.','Гараж','Игрок'],
+  ['/garage park <имя>','Сохранить текущий транспорт в гараж.','Гараж','Игрок'],
+  ['/garage market','Показать транспорт, выставленный на продажу.','Гараж','Игрок'],
+  ['/garage unpark <имя>','Вернуть транспорт из гаража.','Гараж','Игрок'],
+  ['/garage tp <имя>','Удалённо вызвать транспорт к игроку; действует цена и cooldown.','Гараж','Игрок'],
+  ['/garage info <имя>','Показать владельца, тип и состояние транспорта.','Гараж','Игрок'],
+  ['/garage rename <старое> <новое>','Переименовать транспорт.','Гараж','Игрок'],
+  ['/garage sell <имя> <цена>','Выставить собственный транспорт на продажу.','Гараж','Игрок'],
+  ['/garage unsell <имя>','Снять транспорт с продажи.','Гараж','Игрок'],
+  ['/garage buy <имя>','Купить транспорт из рыночного списка.','Гараж','Игрок'],
+  ['/garage destroy <имя>','Удалить транспорт из гаража.','Гараж','Игрок'],
+  ['/garageadmin give <игрок> <имя>','Выдать игроку поддерживаемое транспортное средство для гаража.','Гараж','Оператор'],
+  ['/garageadmin listall <игрок>','Показать все машины игрока.','Гараж','Оператор'],
+  ['/garageadmin remove <игрок> <имя>','Удалить транспорт у указанного игрока.','Гараж','Оператор'],
+  ['/garageadmin stats','Показать общую статистику гаража.','Гараж','Оператор'],
+  ['/givepassport <игрок>','Выдать игроку паспорт.','Документы','Оператор'],
+  ['/passport','Показать свой паспорт/профиль.','Документы','Игрок'],
+  ['/passportcheck <игрок>','Проверить паспорт игрока; для полицейского требуется активная смена и малая дистанция.','Документы','Условный'],
+  ['/passportreset <игрок>','Сбросить паспортные данные игрока.','Документы','Оператор'],
+  ['/passportresetall','Сбросить все паспортные данные.','Документы','Оператор'],
+  ['/notify <тип> <заголовок> [подзаголовок] [секунды]','Отправить экранное уведомление вызывающему; заданная длительность — 1–60 секунд.','Уведомления','Оператор'],
+  ['/notifyall <тип> <заголовок> [подзаголовок] [секунды]','Отправить уведомление всем игрокам; длительность — 1–60 секунд.','Уведомления','Оператор'],
+  ['/notifyclear','Очистить экранные уведомления.','Уведомления','Оператор'],
+  ['/notifytypes','Показать допустимые типы уведомлений.','Уведомления','Оператор'],
+  ['/rmreload','Перезагрузить поддерживаемые конфигурации мода.','Администрирование','Оператор'],
+  ['/rmconfig','Показать текущие значения конфигурации.','Администрирование','Оператор'],
+  ['/payday','Запустить PayDay вручную.','Администрирование','Оператор'],
+  ['/paydaymode test','Переключить тестовый режим PayDay (ускоренный интервал).','Администрирование','Оператор'],
+  ['/paydaymode normal','Вернуть обычный режим PayDay.','Администрирование','Оператор']
+];
+const $ = (s, r=document) => r.querySelector(s);
+const $$ = (s, r=document) => [...r.querySelectorAll(s)];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function renderCommands(){
+  const list=$('#commandList'), q=$('#commandSearch').value.trim().toLowerCase(), cat=$('#commandCategory').value, access=$('#commandAccess').value;
+  const found=COMMANDS.filter(c=>(!cat||c[2]===cat)&&(!access||c[3]===access)&&(!q||c.join(' ').toLowerCase().includes(q)));
+  list.innerHTML=found.map(c=>`<div class="command-row"><div class="command-name"><code>${esc(c[0])}</code><button data-copy="${esc(c[0])}">⧉ копировать</button></div><div class="command-desc">${esc(c[1])}</div><div class="command-access"><span class="tag ${c[3]==='Оператор'?'gold':c[3]==='Условный'?'purple':'green'}">${esc(c[3])}</span><br>${esc(c[2])}</div></div>`).join('');
+  $('#commandCounter').textContent=COMMANDS.length+' команд'; $('#commandCount').textContent=`Показано ${found.length} из ${COMMANDS.length}`; $('#noCommands').hidden=found.length!==0;
+}
+const catSelect=$('#commandCategory');
+[...new Set(COMMANDS.map(c=>c[2]))].sort((a,b)=>a.localeCompare(b,'ru')).forEach(c=>{const o=document.createElement('option');o.value=c;o.textContent=c;catSelect.append(o)});
+$('#commandSearch').addEventListener('input',renderCommands);$('#commandCategory').addEventListener('change',renderCommands);$('#commandAccess').addEventListener('change',renderCommands);renderCommands();
+function copyText(t, btn){if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(()=>{if(btn){let old=btn.textContent;btn.textContent='Готово ✓';setTimeout(()=>btn.textContent=old,1200)}}).catch(()=>fallbackCopy(t,btn))}else fallbackCopy(t,btn)}
+function fallbackCopy(t,btn){const el=document.createElement('textarea');el.value=t;document.body.append(el);el.select();try{document.execCommand('copy');if(btn){let old=btn.textContent;btn.textContent='Готово ✓';setTimeout(()=>btn.textContent=old,1200)}}catch(e){}el.remove()}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-copy],.copy');if(!b)return;const t=b.dataset.copy||b.closest('.codebox')?.querySelector('code')?.textContent;if(t)copyText(t,b)});
+const search=$('#wikiSearch'), results=$('#searchResults');
+function wikiSearch(q){results.innerHTML='';if(!q.trim()){results.classList.remove('show');return}const needle=q.toLowerCase();const candidates=$$('.section').map(sec=>({sec,title:sec.querySelector('h2')?.textContent||'',text:sec.innerText}));const matches=candidates.map(x=>({...x,score:(x.title.toLowerCase().includes(needle)?5:0)+(x.text.toLowerCase().includes(needle)?1:0)})).filter(x=>x.score).sort((a,b)=>b.score-a.score).slice(0,9);if(!matches.length){results.innerHTML='<div class="search-result">Ничего не найдено</div>'}else results.innerHTML=matches.map(x=>`<a class="search-result" href="#${x.sec.id}">${esc(x.title)}<small>${esc(x.text.replace(/\s+/g,' ').slice(0,118))}…</small></a>`).join('');results.classList.add('show')}
+search.addEventListener('input',()=>wikiSearch(search.value));search.addEventListener('keydown',e=>{if(e.key==='Enter'){const first=$('.search-result[href]',results);if(first){location.hash=first.getAttribute('href');results.classList.remove('show');search.blur()}}if(e.key==='Escape')results.classList.remove('show')});document.addEventListener('click',e=>{if(!e.target.closest('.side-search'))results.classList.remove('show')});
+document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();search.focus();search.select()}if(e.key==='/'&&!['INPUT','TEXTAREA'].includes(document.activeElement.tagName)){e.preventDefault();search.focus()}});
+const sidebar=$('#sidebar'), mobileToggle=$('#mobileToggle');mobileToggle.addEventListener('click',()=>sidebar.classList.toggle('open'));$('#nav').addEventListener('click',e=>{if(e.target.closest('a'))sidebar.classList.remove('open')});
+const links=$$('#nav a'), sections=links.map(a=>$(a.getAttribute('href'))).filter(Boolean);if('IntersectionObserver'in window){const obs=new IntersectionObserver(entries=>entries.forEach(en=>{if(en.isIntersecting){links.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+en.target.id))}}),{rootMargin:'-20% 0px -70% 0px'});sections.forEach(s=>obs.observe(s))}
+const progress=$('#progress'),backtop=$('#backtop');window.addEventListener('scroll',()=>{const max=document.documentElement.scrollHeight-innerHeight;progress.style.width=(max>0?scrollY/max*100:0)+'%';backtop.classList.toggle('show',scrollY>500)});backtop.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
 </script>
-
 </body>
 </html>
